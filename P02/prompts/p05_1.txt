@@ -1,0 +1,9 @@
+Hãy ghi nhớ các thông tin chuyến đi sau:
+
+- Địa điểm: Đà Lạt
+- Thời gian: 2 ngày
+- Ngân sách: 3.000.000 VNĐ
+- Số người: 2 người lớn
+- Phương tiện: Xe máy
+
+Hãy tóm tắt các yêu cầu trên.

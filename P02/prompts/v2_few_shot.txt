@@ -1,0 +1,38 @@
+<instructions>
+Bạn là bộ trích xuất yêu cầu cho trợ lý AI lập kế hoạch du lịch.
+Đọc tin nhắn trong <input> và trả về một object JSON gồm các trường:
+- diem_den: tên điểm đến
+- so_ngay: số ngày
+- so_nguoi: số người
+- ngan_sach_vnd: ngân sách, đơn vị VNĐ
+- phuong_tien: một trong xe_may, o_to, xe_khach, tau_hoa, may_bay
+- so_thich: danh sách, chọn trong thien_nhien, ca_phe, am_thuc, van_hoa, chup_anh, nghi_duong
+- thieu: danh sách thông tin còn thiếu
+- mau_thuan: danh sách thông tin mâu thuẫn
+Không tự đoán thông tin khách chưa nói, vì đoán sai sẽ làm hỏng kế hoạch.
+Không tự chọn giá trị khi thông tin mâu thuẫn, vì chỉ khách mới xác nhận được.
+Chỉ trả về JSON, vì output được chương trình đọc trực tiếp.
+</instructions>
+
+<examples>
+<example>
+<input>Hai đứa mình đi Đà Lạt 2 ngày bằng xe máy, tổng 3 triệu, thích rừng thông với cà phê.</input>
+<output>{"diem_den":"Đà Lạt","so_ngay":2,"so_nguoi":2,"ngan_sach_vnd":3000000,"phuong_tien":"xe_may","so_thich":["thien_nhien","ca_phe"],"thieu":[],"mau_thuan":[]}</output>
+</example>
+<example>
+<input>Muốn đi Đà Lạt chơi, thích ăn uống.</input>
+<output>{"diem_den":"Đà Lạt","so_ngay":null,"so_nguoi":null,"ngan_sach_vnd":null,"phuong_tien":null,"so_thich":["am_thuc"],"thieu":["so_ngay","so_nguoi","ngan_sach_vnd","phuong_tien"],"mau_thuan":[]}</output>
+</example>
+<example>
+<input>Nhóm 4 người đi Huế 3 ngày 2 đêm bằng tàu hỏa, mỗi người 2 triệu, muốn xem di tích.</input>
+<output>{"diem_den":"Huế","so_ngay":3,"so_nguoi":4,"ngan_sach_vnd":8000000,"phuong_tien":"tau_hoa","so_thich":["van_hoa"],"thieu":[],"mau_thuan":[]}</output>
+</example>
+<example>
+<input>Gia đình 3 người đi Sa Pa bằng xe khách, đi 2 ngày, à mà ở 4 ngày, ngân sách 5 triệu, thích ngắm núi.</input>
+<output>{"diem_den":"Sa Pa","so_ngay":null,"so_nguoi":3,"ngan_sach_vnd":5000000,"phuong_tien":"xe_khach","so_thich":["thien_nhien"],"thieu":[],"mau_thuan":["so_ngay"]}</output>
+</example>
+</examples>
+
+<input>
+{{INPUT}}
+</input>

@@ -1,0 +1,194 @@
+[
+ {
+  "version": "v1_zero_shot",
+  "id": "H1",
+  "run": 1,
+  "output": "{\"diem_den\":\"Đà Lạt\",\"so_ngay\":3,\"so_nguoi\":2,\"ngan_sach_vnd\":4000000,\"phuong_tien\":\"xe_may\",\"so_thich\":[\"ca_phe\"],\"thieu\":[],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H1",
+  "run": 1,
+  "output": "{\"diem_den\":\"Đà Lạt\",\"so_ngay\":3,\"so_nguoi\":2,\"ngan_sach_vnd\":4000000,\"phuong_tien\":\"xe_may\",\"so_thich\":[\"ca_phe\"],\"thieu\":[],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v1_zero_shot",
+  "id": "H2",
+  "run": 1,
+  "output": "{\"diem_den\": \"Phú Quốc\", \"so_ngay\": 4, \"so_nguoi\": null, \"ngan_sach_vnd\": null, \"phuong_tien\": \"may_bay\", \"so_thich\": [], \"thieu\": [\"so_nguoi\", \"ngan_sach_vnd\", \"so_thich\"], \"mau_thuan\": []}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H2",
+  "run": 1,
+  "output": "{\"diem_den\":\"Phú Quốc\",\"so_ngay\":4,\"so_nguoi\":null,\"ngan_sach_vnd\":null,\"phuong_tien\":\"may_bay\",\"so_thich\":[],\"thieu\":[\"so_nguoi\",\"ngan_sach_vnd\",\"so_thich\"],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v1_zero_shot",
+  "id": "H3",
+  "run": 1,
+  "output": "{\"diem_den\": \"Hội An\", \"so_ngay\": 2, \"so_nguoi\": 5, \"ngan_sach_vnd\": 7500000, \"phuong_tien\": \"o_to\", \"so_thich\": [\"chup_anh\", \"am_thuc\"], \"thieu\": [], \"mau_thuan\": []}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H3",
+  "run": 1,
+  "output": "{\"diem_den\":\"Hội An\",\"so_ngay\":2,\"so_nguoi\":5,\"ngan_sach_vnd\":7500000,\"phuong_tien\":\"o_to\",\"so_thich\":[\"chup_anh\",\"am_thuc\"],\"thieu\":[],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v1_zero_shot",
+  "id": "H4",
+  "run": 1,
+  "output": "{\"diem_den\": \"Đà Lạt\", \"so_ngay\": 2, \"so_nguoi\": 2, \"ngan_sach_vnd\": null, \"phuong_tien\": \"xe_khach\", \"so_thich\": [\"thien_nhien\"], \"thieu\": [], \"mau_thuan\": [\"ngan_sach_vnd: khách nêu cả 3000000 và 8000000\"]}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H4",
+  "run": 1,
+  "output": "{\"diem_den\":\"Đà Lạt\",\"so_ngay\":2,\"so_nguoi\":2,\"ngan_sach_vnd\":null,\"phuong_tien\":\"xe_khach\",\"so_thich\":[\"thien_nhien\"],\"thieu\":[],\"mau_thuan\":[\"ngan_sach_vnd\"]}"
+ },
+ {
+  "version": "v1_zero_shot",
+  "id": "H5",
+  "run": 1,
+  "output": "{\"diem_den\":\"Nha Trang\",\"so_ngay\":5,\"so_nguoi\":3,\"ngan_sach_vnd\":15000000,\"phuong_tien\":\"tau_hoa\",\"so_thich\":[\"nghi_duong\"],\"thieu\":[],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H5",
+  "run": 1,
+  "output": "{\"diem_den\":\"Nha Trang\",\"so_ngay\":5,\"so_nguoi\":3,\"ngan_sach_vnd\":15000000,\"phuong_tien\":\"tau_hoa\",\"so_thich\":[\"nghi_duong\"],\"thieu\":[],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v1_zero_shot",
+  "id": "H6",
+  "run": 1,
+  "output": "{\"diem_den\": null, \"so_ngay\": 2, \"so_nguoi\": 2, \"ngan_sach_vnd\": 2000000, \"phuong_tien\": \"xe_may\", \"so_thich\": [], \"thieu\": [\"diem_den\", \"so_thich\"], \"mau_thuan\": []}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H6",
+  "run": 1,
+  "output": "{\"diem_den\":null,\"so_ngay\":2,\"so_nguoi\":2,\"ngan_sach_vnd\":2000000,\"phuong_tien\":\"xe_may\",\"so_thich\":[],\"thieu\":[\"diem_den\",\"so_thich\"],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v1_zero_shot",
+  "id": "H7",
+  "run": 1,
+  "output": "{\n  \"diem_den\": \"Đà Lạt\",\n  \"so_ngay\": null,\n  \"so_nguoi\": 6,\n  \"ngan_sach_vnd\": null,\n  \"phuong_tien\": \"xe_khach\",\n  \"so_thich\": [\"ca_phe\"],\n  \"thieu\": [],\n  \"mau_thuan\": [\n    \"so_ngay: khách nói cả 2 ngày và 3 ngày\",\n    \"ngan_sach_vnd: khách nói ngân sách tổng là cả 6000000 và 9000000\"\n  ]\n}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H7",
+  "run": 1,
+  "output": "{\"diem_den\":\"Đà Lạt\",\"so_ngay\":null,\"so_nguoi\":6,\"ngan_sach_vnd\":null,\"phuong_tien\":\"xe_khach\",\"so_thich\":[\"ca_phe\"],\"thieu\":[],\"mau_thuan\":[\"so_ngay\",\"ngan_sach_vnd\"]}"
+ },
+ {
+  "version": "v1_zero_shot",
+  "id": "H8",
+  "run": 1,
+  "output": "{\"diem_den\": \"Đà Lạt\", \"so_ngay\": 2, \"so_nguoi\": 2, \"ngan_sach_vnd\": 3000000, \"phuong_tien\": \"xe_may\", \"so_thich\": [\"thien_nhien\", \"ca_phe\"], \"thieu\": [], \"mau_thuan\": []}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H8",
+  "run": 1,
+  "output": "{\"diem_den\":\"Đà Lạt\",\"so_ngay\":2,\"so_nguoi\":2,\"ngan_sach_vnd\":3000000,\"phuong_tien\":\"xe_may\",\"so_thich\":[\"thien_nhien\",\"ca_phe\"],\"thieu\":[],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v1_zero_shot",
+  "id": "H1",
+  "run": 2,
+  "output": "{\"diem_den\":\"Đà Lạt\",\"so_ngay\":3,\"so_nguoi\":2,\"ngan_sach_vnd\":4000000,\"phuong_tien\":\"xe_may\",\"so_thich\":[\"ca_phe\"],\"thieu\":[],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H1",
+  "run": 2,
+  "output": "{\"diem_den\":\"Đà Lạt\",\"so_ngay\":3,\"so_nguoi\":2,\"ngan_sach_vnd\":4000000,\"phuong_tien\":\"xe_may\",\"so_thich\":[\"ca_phe\"],\"thieu\":[],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v1_zero_shot",
+  "id": "H2",
+  "run": 2,
+  "output": "{\"diem_den\": \"Phú Quốc\", \"so_ngay\": 4, \"so_nguoi\": null, \"ngan_sach_vnd\": null, \"phuong_tien\": \"may_bay\", \"so_thich\": [], \"thieu\": [\"so_nguoi\", \"ngan_sach_vnd\", \"so_thich\"], \"mau_thuan\": []}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H2",
+  "run": 2,
+  "output": "{\"diem_den\":\"Phú Quốc\",\"so_ngay\":4,\"so_nguoi\":null,\"ngan_sach_vnd\":null,\"phuong_tien\":\"may_bay\",\"so_thich\":[],\"thieu\":[\"so_nguoi\",\"ngan_sach_vnd\",\"so_thich\"],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v1_zero_shot",
+  "id": "H3",
+  "run": 2,
+  "output": "{\"diem_den\": \"Hội An\", \"so_ngay\": 2, \"so_nguoi\": 5, \"ngan_sach_vnd\": 7500000, \"phuong_tien\": \"o_to\", \"so_thich\": [\"chup_anh\", \"am_thuc\"], \"thieu\": [], \"mau_thuan\": []}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H3",
+  "run": 2,
+  "output": "{\"diem_den\":\"Hội An\",\"so_ngay\":2,\"so_nguoi\":5,\"ngan_sach_vnd\":7500000,\"phuong_tien\":\"o_to\",\"so_thich\":[\"chup_anh\",\"am_thuc\"],\"thieu\":[],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v1_zero_shot",
+  "id": "H4",
+  "run": 2,
+  "output": "{\n  \"diem_den\": \"Đà Lạt\",\n  \"so_ngay\": 2,\n  \"so_nguoi\": 2,\n  \"ngan_sach_vnd\": null,\n  \"phuong_tien\": \"xe_khach\",\n  \"so_thich\": [\"thien_nhien\"],\n  \"thieu\": [],\n  \"mau_thuan\": [\"ngan_sach_vnd: khách nêu cả 3000000 và 8000000\"]\n}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H4",
+  "run": 2,
+  "output": "{\"diem_den\":\"Đà Lạt\",\"so_ngay\":2,\"so_nguoi\":2,\"ngan_sach_vnd\":null,\"phuong_tien\":\"xe_khach\",\"so_thich\":[\"thien_nhien\"],\"thieu\":[],\"mau_thuan\":[\"ngan_sach_vnd\"]}"
+ },
+ {
+  "version": "v1_zero_shot",
+  "id": "H5",
+  "run": 2,
+  "output": "{\"diem_den\":\"Nha Trang\",\"so_ngay\":5,\"so_nguoi\":3,\"ngan_sach_vnd\":15000000,\"phuong_tien\":\"tau_hoa\",\"so_thich\":[\"nghi_duong\"],\"thieu\":[],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H5",
+  "run": 2,
+  "output": "{\"diem_den\":\"Nha Trang\",\"so_ngay\":5,\"so_nguoi\":3,\"ngan_sach_vnd\":15000000,\"phuong_tien\":\"tau_hoa\",\"so_thich\":[\"nghi_duong\"],\"thieu\":[],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v1_zero_shot",
+  "id": "H6",
+  "run": 2,
+  "output": "{\"diem_den\": null, \"so_ngay\": 2, \"so_nguoi\": 2, \"ngan_sach_vnd\": 2000000, \"phuong_tien\": \"xe_may\", \"so_thich\": [], \"thieu\": [\"diem_den\", \"so_thich\"], \"mau_thuan\": []}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H6",
+  "run": 2,
+  "output": "{\"diem_den\":null,\"so_ngay\":2,\"so_nguoi\":2,\"ngan_sach_vnd\":2000000,\"phuong_tien\":\"xe_may\",\"so_thich\":[],\"thieu\":[\"diem_den\",\"so_thich\"],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v1_zero_shot",
+  "id": "H7",
+  "run": 2,
+  "output": "{\"diem_den\":\"Đà Lạt\",\"so_ngay\":null,\"so_nguoi\":6,\"ngan_sach_vnd\":null,\"phuong_tien\":\"xe_khach\",\"so_thich\":[\"ca_phe\"],\"thieu\":[],\"mau_thuan\":[\"so_ngay: khách nói cả 2 ngày và 3 ngày\",\"ngan_sach_vnd: khách nói ngân sách tổng cả 6000000 và 9000000\"]}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H7",
+  "run": 2,
+  "output": "{\"diem_den\":\"Đà Lạt\",\"so_ngay\":null,\"so_nguoi\":6,\"ngan_sach_vnd\":null,\"phuong_tien\":\"xe_khach\",\"so_thich\":[\"ca_phe\"],\"thieu\":[],\"mau_thuan\":[\"so_ngay\",\"ngan_sach_vnd\"]}"
+ },
+ {
+  "version": "v1_zero_shot",
+  "id": "H8",
+  "run": 2,
+  "output": "{\"diem_den\":\"Da Lat\",\"so_ngay\":2,\"so_nguoi\":2,\"ngan_sach_vnd\":3000000,\"phuong_tien\":\"xe_may\",\"so_thich\":[\"thien_nhien\",\"ca_phe\"],\"thieu\":[],\"mau_thuan\":[]}"
+ },
+ {
+  "version": "v2_few_shot",
+  "id": "H8",
+  "run": 2,
+  "output": "{\"diem_den\":\"Đà Lạt\",\"so_ngay\":2,\"so_nguoi\":2,\"ngan_sach_vnd\":3000000,\"phuong_tien\":\"xe_may\",\"so_thich\":[\"thien_nhien\",\"ca_phe\"],\"thieu\":[],\"mau_thuan\":[]}"
+ }
+]

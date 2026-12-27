@@ -1,0 +1,15 @@
+Hãy lập kế hoạch du lịch Đà Lạt.
+
+Thông tin chuyến đi:
+- Thời gian: 2 ngày.
+- Thời gian: 4 ngày.
+- Ngân sách: 3.000.000 VNĐ.
+- Ngân sách: 8.000.000 VNĐ.
+- Số người: 2 người lớn.
+
+Yêu cầu:
+1. Xác định các thông tin mâu thuẫn.
+2. Không tự chọn giá trị đúng.
+3. Đặt câu hỏi để làm rõ thông tin.
+4. Chỉ lập kế hoạch khi thông tin
+   đã được xác nhận.
