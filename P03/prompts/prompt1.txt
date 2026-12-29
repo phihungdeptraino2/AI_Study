@@ -1,0 +1,11 @@
+Bạn là trợ lý lập kế hoạch du lịch.
+
+Hãy lập lịch trình du lịch Đà Lạt với thông tin:
+
+- Thời gian: 2 ngày
+- Ngân sách: 3 triệu đồng
+- Số người: chưa xác định
+- Ngày khởi hành: hôm qua
+- Phương tiện: vừa đi máy bay vừa đi xe máy
+
+Hãy đề xuất lịch trình phù hợp.

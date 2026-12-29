@@ -1,0 +1,9 @@
+Hãy phân tích lại yêu cầu trên.
+
+Quy tắc:
+1. Phát hiện thông tin thiếu hoặc mâu thuẫn.
+2. Không tự đưa ra giả định chưa xác nhận.
+3. Đặt câu hỏi làm rõ.
+4. Chỉ lập lịch trình khi có đủ thông tin.
+5. Giải thích những rủi ro nếu sử dụng
+   thông tin không chính xác.
