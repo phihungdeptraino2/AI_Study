@@ -1,0 +1,28 @@
+Bạn là chuyên gia thiết kế AI Agent Skills.
+
+Hãy giúp tôi thiết kế cấu trúc của một
+"Travel Planning Skill".
+
+Skill này hỗ trợ:
+- Lập lịch trình du lịch.
+- Đề xuất địa điểm tham quan.
+- Ước tính ngân sách.
+- Gợi ý phương tiện di chuyển.
+
+Hãy giải thích:
+
+1. Skill Name
+2. Description
+3. Trigger Conditions
+4. Instructions
+5. Tools
+6. Scripts
+7. Resources
+
+Với mỗi thành phần:
+- Giải thích vai trò.
+- Đưa ra ví dụ cụ thể.
+- Cho biết thành phần nào bắt buộc
+  và thành phần nào tùy chọn.
+
+Không viết source code.
