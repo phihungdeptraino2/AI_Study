@@ -1,0 +1,17 @@
+Bạn là chuyên gia thiết kế AI Agent Skills.
+ 
+Tôi có một Skill tên "Travel Planning".
+ 
+Skill hỗ trợ lập kế hoạch du lịch,
+không thực hiện đặt vé hoặc thanh toán.
+ 
+Hãy đề xuất:
+ 
+1. Skill Description.
+2. Trigger Conditions.
+3. 5 ví dụ nên kích hoạt Skill.
+4. 5 ví dụ không nên kích hoạt Skill.
+5. Những trường hợp dễ kích hoạt nhầm.
+ 
+Giải thích vì sao mỗi ví dụ
+nên hoặc không nên kích hoạt.

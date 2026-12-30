@@ -1,0 +1,1 @@
+Travel Planning Skill có nên được kích hoạt không? Giải thích dựa trên Description và Trigger Conditions đã thiết kế.

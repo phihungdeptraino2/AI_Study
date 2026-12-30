@@ -1,0 +1,5 @@
+[
+ {"id": "W1", "should": false, "text": "Tôi muốn biết thời tiết Đà Lạt ngày mai."},
+ {"id": "W2", "should": true, "text": "Mai tôi lên Đà Lạt, thời tiết thế nào, nên mặc gì?"},
+ {"id": "C3", "should": false, "text": "Lập kế hoạch tài chính năm sau, trong đó có khoản đi du lịch."}
+]

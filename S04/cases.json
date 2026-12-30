@@ -1,0 +1,22 @@
+[
+ {"id": "E1", "should": true, "text": "Lên lịch trình Đà Nẵng 4 ngày 3 đêm cho 2 người, ngân sách 10 triệu."},
+ {"id": "E2", "should": true, "text": "Tháng 3 tôi được nghỉ một tuần, muốn đi đâu đó mát và ít đông."},
+ {"id": "E3", "should": true, "text": "Từ Hà Nội vào Huế nên đi tàu đêm hay máy bay? Tôi đi cùng mẹ 70 tuổi."},
+ {"id": "E4", "should": true, "text": "Mai tôi ở Đà Lạt mà trời dự báo mưa cả ngày, đổi lịch giúp tôi."},
+ {"id": "E5", "should": true, "text": "Cuối tuần này dẫn hai bé 5 tuổi ra Vũng Tàu thì cần mang gì, chơi gì?"},
+ {"id": "E6", "should": false, "text": "Đặt giúp tôi vé VN123 ngày 15/1 và thanh toán bằng thẻ đã lưu."},
+ {"id": "E7", "should": false, "text": "Thủ đô của Úc là gì?"},
+ {"id": "E8", "should": false, "text": "Viết bài văn tả chuyến đi biển đáng nhớ của em."},
+ {"id": "E9", "should": false, "text": "Sửa lỗi API tìm khách sạn trong app du lịch của tôi, nó trả về 500."},
+ {"id": "E10", "should": false, "text": "Dịch email xác nhận đặt phòng này sang tiếng Anh."},
+ {"id": "W1", "should": false, "text": "Tôi muốn biết thời tiết Đà Lạt ngày mai."},
+ {"id": "W2", "should": true, "text": "Mai tôi lên Đà Lạt, thời tiết thế nào, nên mặc gì?"},
+ {"id": "C1", "should": false, "text": "Thời tiết Sa Pa hôm nay thế nào?"},
+ {"id": "C2", "should": false, "text": "Viết caption cho ảnh đi Phú Quốc."},
+ {"id": "C3", "should": false, "text": "Lập kế hoạch tài chính năm sau, trong đó có khoản đi du lịch."},
+ {"id": "C4", "should": false, "text": "Tìm khách sạn ở Đà Nẵng dưới 1 triệu, ngày 10–12/01."},
+ {"id": "C5", "should": true, "text": "Đi Phú Quốc nên ở khu nào, trung tâm hay gần biển?"},
+ {"id": "A1", "should": null, "text": "Xin visa Nhật cần giấy tờ gì?"},
+ {"id": "A2", "should": null, "text": "Lên kế hoạch team building cho 50 người ở Phan Thiết."},
+ {"id": "A3", "should": null, "text": "Hủy giúp tôi phòng đã đặt, rồi gợi ý chỗ khác."}
+]

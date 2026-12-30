@@ -1,0 +1,14 @@
+[
+ {"id": "H1", "should": true, "text": "Tết này cả nhà 6 người muốn đi đâu gần Sài Gòn 3 ngày?"},
+ {"id": "H2", "should": true, "text": "Đi Thái Lan 5 ngày hết khoảng bao nhiêu?"},
+ {"id": "H3", "should": true, "text": "Chuyến bay của tôi trễ 5 tiếng, chiều nay ở Huế còn đi được chỗ nào?"},
+ {"id": "H4", "should": true, "text": "Tháng 10 đi Hà Giang có lạnh không, cần chuẩn bị gì?"},
+ {"id": "H5", "should": true, "text": "Ở Hội An 1 ngày thì nên đi những đâu trước?"},
+ {"id": "H6", "should": true, "text": "Nên đi Nha Trang hay Quy Nhơn với nhóm bạn 4 người?"},
+ {"id": "H7", "should": false, "text": "Ngày mai Hà Nội có mưa không?"},
+ {"id": "H8", "should": false, "text": "Đà Lạt nằm ở độ cao bao nhiêu?"},
+ {"id": "H9", "should": false, "text": "Tối nay ăn gì ở quận 1 cho gần chỗ làm?"},
+ {"id": "H10", "should": false, "text": "Xem giúp tôi giá phòng Sea View ngày 10/01."},
+ {"id": "H11", "should": false, "text": "Tóm tắt lịch sử phố cổ Hội An cho bài thuyết trình."},
+ {"id": "H12", "should": false, "text": "Lên kế hoạch học tiếng Anh 3 tháng."}
+]
