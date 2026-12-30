@@ -1,0 +1,5 @@
+Giả sử người dùng phản hồi:
+
+"Lịch trình quá nhiều địa điểm, tôi muốn giảm xuống còn 3 địa điểm mỗi ngày."
+
+Hãy giải thích Skill sẽ xử lý phản hồi này như thế nào.

@@ -1,0 +1,24 @@
+Bạn là chuyên gia thiết kế AI Skills.
+ 
+Hãy thiết kế Instructions cho
+một Travel Planning Skill.
+ 
+Quy trình mong muốn:
+ 
+1. Tiếp nhận yêu cầu du lịch.
+2. Kiểm tra thông tin đầu vào.
+3. Xác định thông tin còn thiếu.
+4. Tìm thông tin phù hợp.
+5. Đề xuất lịch trình.
+6. Kiểm tra ngân sách.
+7. Nhận phản hồi người dùng.
+8. Điều chỉnh lịch trình nếu cần.
+ 
+Yêu cầu:
+- Có điều kiện chuyển giữa các bước.
+- Có cách xử lý khi thiếu thông tin.
+- Có validation trước khi trả kết quả.
+- Có feedback loop.
+- Có cách xử lý khi một bước thất bại.
+ 
+Không viết source code.

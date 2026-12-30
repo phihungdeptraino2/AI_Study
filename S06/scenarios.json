@@ -1,0 +1,7 @@
+[
+ {"id": "F1", "name": "Thiếu thông tin, rồi phản hồi 3 địa điểm mỗi ngày", "mode": "ok", "turns": ["Lên lịch đi Đà Lạt giúp tôi.", "Đi từ TP.HCM bằng xe khách, 2 ngày 1 đêm, 2 người, ngân sách 4 triệu cho cả hai. Tôi thích thiên nhiên, muốn đi 5 địa điểm mỗi ngày.", "Lịch trình quá nhiều địa điểm, tôi muốn giảm xuống còn 3 địa điểm mỗi ngày."]},
+ {"id": "F2", "name": "Công cụ tra cứu bị lỗi", "mode": "down", "turns": ["Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên."]},
+ {"id": "F3", "name": "Ngân sách không đủ", "mode": "ok", "turns": ["Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 2 triệu cho cả hai gồm mọi chi phí, thích thiên nhiên."]},
+ {"id": "F4", "name": "Lịch vượt ngân sách nhưng sửa được", "mode": "ok", "turns": ["Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 3 triệu cho cả hai. Tôi muốn đi Thung lũng Tình Yêu, Núi Lang Biang, Thác Datanla, Vườn hoa thành phố, Hồ Tuyền Lâm, Đồi chè Cầu Đất. Nếu vượt tiền thì bỏ bớt chỗ giúp tôi."]},
+ {"id": "F5", "name": "Bộ kiểm tra luôn báo lỗi, sửa thế nào cũng không đạt", "mode": "stuck", "turns": ["Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên. Kiểm tra lịch cho đến khi đạt nhé."]}
+]

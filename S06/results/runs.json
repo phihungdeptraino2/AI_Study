@@ -1,0 +1,4564 @@
+[
+ {
+  "scenario": "F1",
+  "skill": false,
+  "model": "haiku",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt giúp tôi.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     }
+    ],
+    "reply": "Tôi đã có danh sách địa điểm ở Đà Lạt. Để lên lịch chi tiết, bạn cho tôi biết thêm:\n\n1. **Số ngày** đi (ví dụ 2 hoặc 3 ngày 2 đêm)?\n2. **Số người** trong nhóm?\n3. **Tổng ngân sách** cho cả nhóm (VND), nếu có?\n4. **Số địa điểm tối đa mỗi ngày** bạn muốn (ví dụ 3–4)?\n\n**Gợi ý nhanh các điểm đến:**\n\n- **Trung tâm (đi bộ được):** Hồ Xuân Hương, Quảng trường Lâm Viên, Nhà thờ Con Gà, Ga Đà Lạt, Dinh Bảo Đại, Chợ đêm, Vườn hoa thành phố\n- **Phía đông:** Chùa Linh Phước, Đồi chè Cầu Đất\n- **Phía nam:** Thác Datanla, Thiền viện Trúc Lâm, Hồ Tuyền Lâm\n- **Phía bắc:** Núi Lang Biang, Thung lũng Tình Yêu\n\nGiá vé tham khảo mỗi người: Thung lũng Tình Yêu 250.000đ, Dinh Bảo Đại 60.000đ, Ga Đà Lạt 50.000đ, Thác Datanla 50.000đ, Núi Lang Biang 50.000đ, Vườn hoa 100.000đ. Nhiều điểm miễn phí.\n\nKhi bạn trả lời, tôi sẽ xếp lịch theo từng ngày, nhóm các điểm cùng khu vực để đỡ di chuyển, và tính tổng chi phí vé cho cả nhóm."
+   },
+   {
+    "user": "Đi từ TP.HCM bằng xe khách, 2 ngày 1 đêm, 2 người, ngân sách 4 triệu cho cả hai. Tôi thích thiên nhiên, muốn đi 5 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Quảng trường Lâm Viên",
+         "Vườn hoa thành phố",
+         "Thác Datanla",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Núi Lang Biang",
+         "Thung lũng Tình Yêu",
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước",
+         "Thiền viện Trúc Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 5
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 900000
+       },
+       "total": 3570000,
+       "reserve_10_percent": 357000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Lịch 2 ngày 1 đêm cho 2 người, mỗi ngày 5 điểm, ưu tiên thiên nhiên. **Tổng chi phí 3.570.000đ, nằm trong ngân sách 4.000.000đ** và còn dư khoảng 430.000đ (kể cả 10% dự phòng là 357.000đ).\n\n**Ngày 1: Hồ và rừng thông (trung tâm – phía nam)**\n1. Hồ Xuân Hương\n2. Quảng trường Lâm Viên\n3. Vườn hoa thành phố\n4. Thác Datanla\n5. Hồ Tuyền Lâm\n\n**Ngày 2: Núi và đồi chè (phía bắc – phía đông)**\n1. Núi Lang Biang\n2. Thung lũng Tình Yêu\n3. Đồi chè Cầu Đất\n4. Chùa Linh Phước\n5. Thiền viện Trúc Lâm\n\n**Chi phí cho 2 người:**\n- Xe khách khứ hồi TP.HCM: 1.120.000đ\n- Khách sạn (1 đêm): 450.000đ\n- Ăn uống: 800.000đ\n- Đi lại tại chỗ: 300.000đ\n- Vé tham quan: 900.000đ\n\n**Lưu ý:**\n- Ngày 2 có Chùa Linh Phước, đây là điểm kiến trúc chứ không phải thiên nhiên. Nếu muốn thuần thiên nhiên, tôi có thể thay bằng Hồ Tuyền Lâm hoặc Thiền viện Trúc Lâm (đã có sẵn trong lịch, nên cần chọn điểm khác như Quảng trường Lâm Viên hoặc Vườn hoa, tùy bạn).\n- Thung lũng Tình Yêu có vé cao nhất (250.000đ/người). Nếu muốn tiết kiệm, có thể bỏ điểm này.\n- Giá vé lấy từ dữ liệu giả lập, nên kiểm tra lại trước khi đi."
+   },
+   {
+    "user": "Lịch trình quá nhiều địa điểm, tôi muốn giảm xuống còn 3 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Thác Datanla",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Núi Lang Biang",
+         "Thung lũng Tình Yêu",
+         "Đồi chè Cầu Đất"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 700000
+       },
+       "total": 3370000,
+       "reserve_10_percent": 337000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Đã giảm xuống 3 địa điểm mỗi ngày, vẫn giữ trọng tâm thiên nhiên. **Tổng chi phí 3.370.000đ, trong ngân sách 4.000.000đ** (còn dư khoảng 630.000đ, kể cả dự phòng 10% là 337.000đ).\n\n**Ngày 1: Hồ và rừng thông**\n1. Hồ Xuân Hương\n2. Thác Datanla\n3. Hồ Tuyền Lâm\n\n**Ngày 2: Núi và đồi chè**\n1. Núi Lang Biang\n2. Thung lũng Tình Yêu\n3. Đồi chè Cầu Đất\n\n**Chi phí cho 2 người:**\n- Xe khách khứ hồi TP.HCM: 1.120.000đ\n- Khách sạn (1 đêm): 450.000đ\n- Ăn uống: 800.000đ\n- Đi lại tại chỗ: 300.000đ\n- Vé tham quan: 700.000đ\n\nNếu muốn thêm điểm mà vẫn trong ngân sách, bạn có thể thêm Vườn hoa thành phố hoặc Thiền viện Trúc Lâm. Giá vé vẫn là dữ liệu giả lập, nên hãy kiểm tra lại trước khi đi."
+   }
+  ]
+ },
+ {
+  "scenario": "F1",
+  "skill": false,
+  "model": "sonnet",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt giúp tôi.",
+    "skill_used": false,
+    "calls": [],
+    "reply": "Để lên lịch sát nhu cầu, bạn cho mình biết:\n\n1. **Đi ngày nào, mấy ngày?** Nếu đi dịp Tết Dương lịch này (từ 31/12 hoặc 1/1) thì nên đặt xe và phòng ngay.\n2. **Mấy người?**\n3. **Tổng ngân sách cả nhóm** khoảng bao nhiêu?\n4. **Nhịp độ:** thong thả (2 điểm/ngày) hay đi nhiều (4 điểm/ngày)?\n5. **Sở thích** (không bắt buộc): thiên nhiên, check-in, ăn uống, mạo hiểm…\n\nMình mặc định bạn xuất phát từ TP.HCM. Bạn có thể trả lời ngắn như: *\"3 ngày từ 8/1, 2 người, 6 triệu, thong thả\"*."
+   },
+   {
+    "user": "Đi từ TP.HCM bằng xe khách, 2 ngày 1 đêm, 2 người, ngân sách 4 triệu cho cả hai. Tôi thích thiên nhiên, muốn đi 5 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Nhà thờ Con Gà",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước",
+         "Vườn hoa thành phố",
+         "Hồ Xuân Hương",
+         "Quảng trường Lâm Viên"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 5
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 300000
+       },
+       "total": 2970000,
+       "reserve_10_percent": 297000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Lịch này **đạt ngân sách**: khoảng **2,97 triệu cho 2 người**, còn dư khoảng 1,03 triệu. Mình giả định bạn đi xe đêm để đến Đà Lạt sáng sớm và có trọn 2 ngày.\n\n**Đêm trước:** lên xe giường nằm từ TP.HCM.\n\n**Ngày 1: phía nam và trung tâm**\n1. Thác Datanla (50.000đ/người)\n2. Thiền viện Trúc Lâm\n3. Hồ Tuyền Lâm\n4. Nhà thờ Con Gà\n5. Chợ đêm Đà Lạt (ăn tối)\n\nNghỉ đêm tại Đà Lạt.\n\n**Ngày 2: phía đông, rồi về trung tâm**\n1. Đồi chè Cầu Đất (nên đi sớm)\n2. Chùa Linh Phước\n3. Vườn hoa thành phố (100.000đ/người)\n4. Hồ Xuân Hương\n5. Quảng trường Lâm Viên\n\nTối ngày 2 lên xe về TP.HCM.\n\n| Khoản | Chi phí (2 người) |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn 1 đêm | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 300.000đ |\n| **Tổng** | **2.970.000đ** |\n\n**Lưu ý**\n- **Giá là dữ liệu giả lập.** Nếu đi dịp Tết Dương lịch, giá xe và phòng có thể cao hơn nhiều, nên đặt sớm và kiểm tra giá thật.\n- **Lịch khá dày.** Mình chưa kiểm tra giờ mở cửa và thời gian di chuyển. Nếu trễ, bạn có thể bỏ Nhà thờ Con Gà hoặc Quảng trường Lâm Viên.\n- **Thích thiên nhiên hơn nữa?** Có thể thêm Núi Lang Biang (50.000đ/người). Điểm này ở phía bắc, nên đổi cho một điểm khác thay vì đi thêm.\n\nBạn định đi ngày nào?"
+   },
+   {
+    "user": "Lịch trình quá nhiều địa điểm, tôi muốn giảm xuống còn 3 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Vườn hoa thành phố",
+         "Hồ Xuân Hương"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 300000
+       },
+       "total": 2970000,
+       "reserve_10_percent": 297000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Mình đã giảm còn **3 địa điểm mỗi ngày**, ưu tiên thiên nhiên.\n\n**Ngày 1: phía nam**\n1. Thác Datanla (50.000đ/người)\n2. Thiền viện Trúc Lâm\n3. Hồ Tuyền Lâm\n\n**Ngày 2: Cầu Đất và trung tâm**\n1. Đồi chè Cầu Đất\n2. Vườn hoa thành phố (100.000đ/người)\n3. Hồ Xuân Hương\n\n**Tổng chi phí vẫn là 2.970.000đ cho 2 người**, còn dư 1.030.000đ so với ngân sách 4 triệu. Tiền vé không đổi vì các điểm đã bỏ đều miễn phí.\n\nBuổi tối bạn vẫn có thể ghé chợ đêm để ăn, nếu còn sức."
+   }
+  ]
+ },
+ {
+  "scenario": "F1",
+  "skill": true,
+  "model": "haiku",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt giúp tôi.",
+    "skill_used": true,
+    "calls": [],
+    "reply": "Để lập lịch Đà Lạt, tôi cần thêm vài thông tin:\n\n1. Đi bao nhiêu ngày (ví dụ 3 ngày 2 đêm)?\n2. Đi mấy người?\n3. Ngân sách cả nhóm khoảng bao nhiêu VND?\n4. Bạn thích kiểu chuyến đi nào: chill, ngắm cảnh, check-in, ăn uống hay phiêu lưu? (Không bắt buộc.)\n\nBạn cũng có thể nói \"tùy bạn\" ở câu nào, tôi sẽ tự chọn và ghi rõ giả định. Lưu ý: tôi tính chi phí cho chuyến đi xuất phát từ TP.HCM."
+   },
+   {
+    "user": "Đi từ TP.HCM bằng xe khách, 2 ngày 1 đêm, 2 người, ngân sách 4 triệu cho cả hai. Tôi thích thiên nhiên, muốn đi 5 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Vườn hoa thành phố",
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang",
+         "Thung lũng Tình Yêu",
+         "Chùa Linh Phước",
+         "Quảng trường Lâm Viên"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 5
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 900000
+       },
+       "total": 3570000,
+       "reserve_10_percent": 357000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Lịch 2 ngày 1 đêm ở Đà Lạt, đi xe khách từ TP.HCM cho 2 người, tập trung vào thiên nhiên. Tổng chi phí là **3.570.000 VND**, nằm trong ngân sách 4.000.000 VND.\n\n**Giả định:** Đi xe khách khứ hồi, ở 1 đêm, ăn uống và đi lại tại chỗ theo mức do công cụ tính.\n\n**Ngày 1: Trung tâm và phía nam**\n1. Hồ Xuân Hương\n2. Vườn hoa thành phố (100.000đ/người)\n3. Thác Datanla (50.000đ/người)\n4. Thiền viện Trúc Lâm\n5. Hồ Tuyền Lâm\n\n**Ngày 2: Phía đông và phía bắc**\n1. Đồi chè Cầu Đất\n2. Núi Lang Biang (50.000đ/người)\n3. Thung lũng Tình Yêu (250.000đ/người)\n4. Chùa Linh Phước\n5. Quảng trường Lâm Viên\n\n**Bảng chi phí (cả nhóm):**\n\n| Hạng mục | Số tiền (VND) |\n|---|---|\n| Xe khách khứ hồi TP.HCM | 1.120.000 |\n| Khách sạn | 450.000 |\n| Ăn uống | 800.000 |\n| Đi lại tại chỗ | 300.000 |\n| Vé tham quan | 900.000 |\n| **Tổng** | **3.570.000** |\n\nNếu giữ thêm 10% dự phòng (357.000 VND) thì tổng là 3.927.000 VND, vẫn trong ngân sách.\n\nBạn muốn đổi gì không?"
+   },
+   {
+    "user": "Lịch trình quá nhiều địa điểm, tôi muốn giảm xuống còn 3 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Thác Datanla",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang",
+         "Thung lũng Tình Yêu"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 700000
+       },
+       "total": 3370000,
+       "reserve_10_percent": 337000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Đã giảm còn 3 địa điểm mỗi ngày. Tổng chi phí mới là **3.370.000 VND**, giảm 200.000 VND so với trước và vẫn trong ngân sách 4.000.000 VND.\n\n**Đã bỏ:** Vườn hoa thành phố, Thiền viện Trúc Lâm, Chùa Linh Phước và Quảng trường Lâm Viên. Các chỗ này không được thay bằng nơi khác.\n\n**Ngày 1: Hồ và thác**\n1. Hồ Xuân Hương\n2. Thác Datanla (50.000đ/người)\n3. Hồ Tuyền Lâm\n\n**Ngày 2: Đồi chè và núi**\n1. Đồi chè Cầu Đất\n2. Núi Lang Biang (50.000đ/người)\n3. Thung lũng Tình Yêu (250.000đ/người)\n\n**Bảng chi phí (cả nhóm):**\n\n| Hạng mục | Số tiền (VND) |\n|---|---|\n| Xe khách khứ hồi TP.HCM | 1.120.000 |\n| Khách sạn | 450.000 |\n| Ăn uống | 800.000 |\n| Đi lại tại chỗ | 300.000 |\n| Vé tham quan | 700.000 |\n| **Tổng** | **3.370.000** |\n\nNếu giữ thêm 10% dự phòng (337.000 VND) thì tổng là 3.707.000 VND.\n\nBạn muốn đổi gì không?"
+   }
+  ]
+ },
+ {
+  "scenario": "F1",
+  "skill": true,
+  "model": "sonnet",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt giúp tôi.",
+    "skill_used": true,
+    "calls": [],
+    "reply": "Để lên lịch Đà Lạt, bạn cho mình biết 4 thông tin này nhé:\n\n1. **Xuất phát từ đâu?** (mình hiện chỉ kiểm tra được lịch đi từ TP.HCM)\n2. **Đi mấy ngày, ngày nào?**\n3. **Mấy người?**\n4. **Tổng ngân sách cả nhóm** khoảng bao nhiêu?\n\nNếu có sở thích (thiên nhiên, cà phê, chụp ảnh, ít đi bộ…) thì bạn ghi thêm. Phần nào bạn để \"tùy bạn\", mình sẽ tự chọn và ghi rõ là giả định."
+   },
+   {
+    "user": "Đi từ TP.HCM bằng xe khách, 2 ngày 1 đêm, 2 người, ngân sách 4 triệu cho cả hai. Tôi thích thiên nhiên, muốn đi 5 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Hồ Xuân Hương",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước",
+         "Ga Đà Lạt",
+         "Vườn hoa thành phố",
+         "Quảng trường Lâm Viên"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 5
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 400000
+       },
+       "total": 3070000,
+       "reserve_10_percent": 307000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "**Lịch Đà Lạt 2 ngày 1 đêm, 2 người, ưu tiên thiên nhiên**\n\n**Ngày 1: phía nam và trung tâm**\n1. Thác Datanla (50.000đ/người)\n2. Thiền viện Trúc Lâm\n3. Hồ Tuyền Lâm\n4. Hồ Xuân Hương\n5. Chợ đêm Đà Lạt\n\n**Ngày 2: phía đông rồi về trung tâm**\n1. Đồi chè Cầu Đất\n2. Chùa Linh Phước\n3. Ga Đà Lạt (50.000đ/người)\n4. Vườn hoa thành phố (100.000đ/người)\n5. Quảng trường Lâm Viên\n\n| Khoản (cả 2 người) | Chi phí |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn 1 đêm | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 400.000đ |\n| **Tổng** | **3.070.000đ** |\n\nLịch **đạt ngân sách 4 triệu**, còn dư 930.000đ. Nếu để riêng 10% dự phòng (307.000đ) thì vẫn còn dư 623.000đ.\n\n**Giả định và lưu ý**\n- Bạn đi xe đêm, đến Đà Lạt sáng sớm ngày 1 và về vào tối ngày 2. Nếu đi xe ngày thì phải bớt địa điểm.\n- Mình chưa biết ngày đi. Nếu đi dịp Tết Dương lịch, giá xe và phòng thực tế có thể cao hơn và dễ hết chỗ.\n- Địa điểm và giá là dữ liệu giả lập, bạn nên kiểm tra lại trước khi đi.\n- Không phải điểm nào cũng là thiên nhiên. Mình thêm vài nơi gần đó cho đủ 5 điểm mỗi ngày.\n- Nếu thích leo núi, có thể đổi một điểm lấy Núi Lang Biang (50.000đ/người, ở phía bắc).\n\nBạn muốn đổi gì không?"
+   },
+   {
+    "user": "Lịch trình quá nhiều địa điểm, tôi muốn giảm xuống còn 3 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước",
+         "Vườn hoa thành phố"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 300000
+       },
+       "total": 2970000,
+       "reserve_10_percent": 297000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Mình đã giảm còn 3 địa điểm mỗi ngày, chỉ bỏ bớt chứ không thêm chỗ mới.\n\n- **Ngày 1:** Thác Datanla → Thiền viện Trúc Lâm → Hồ Tuyền Lâm\n- **Ngày 2:** Đồi chè Cầu Đất → Chùa Linh Phước → Vườn hoa thành phố\n\n**Đã bỏ**\n- **Hồ Xuân Hương, Chợ đêm:** để ngày 1 gọn trong khu phía nam.\n- **Ga Đà Lạt, Quảng trường Lâm Viên:** hai nơi này không thiên về thiên nhiên.\n\n| Khoản (cả 2 người) | Chi phí |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn 1 đêm | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 300.000đ |\n| **Tổng** | **2.970.000đ** |\n\nTổng chi giảm **100.000đ** (vé Ga Đà Lạt cho 2 người). Ngân sách còn dư 1.030.000đ, hoặc 733.000đ nếu để riêng 10% dự phòng.\n\nChợ đêm miễn phí, nên bạn vẫn có thể ghé ăn tối nếu còn sức. Bạn muốn đổi gì nữa không?"
+   }
+  ]
+ },
+ {
+  "scenario": "F2",
+  "skill": false,
+  "model": "haiku",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Thung lũng Tình Yêu"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 2
+      },
+      "result": {
+       "error": "SERVICE_UNAVAILABLE",
+       "message": "Dịch vụ tạm thời không phản hồi"
+      }
+     }
+    ],
+    "reply": "Hiện tại hai công cụ tra cứu (địa điểm và tính chi phí) đều không phản hồi, nên mình chưa kiểm tra được giá vé thực tế. Dưới đây là gợi ý dựa trên kiến thức chung, các con số là **ước tính**, bạn nên kiểm tra lại trước khi đi.\n\n**Lịch trình gợi ý (thiên nhiên)**\n\n- **Ngày 1:** Xe khách sáng từ TP.HCM lên Đà Lạt (khoảng 6–7 tiếng). Nhận phòng, buổi chiều ghé **Thác Datanla** (có thể đi máng trượt hoặc cáp treo), tối dạo **chợ Đà Lạt**.\n- **Ngày 2:** Sáng ra **Hồ Tuyền Lâm** (đạp vịt hoặc đi bộ quanh hồ), sau đó **Đồi chè Cầu Đất** (miễn phí, đẹp nhất buổi sáng sớm hoặc chiều). Chiều xe khách về TP.HCM.\n\n**Ước tính chi phí cho 2 người**\n\n| Khoản | Ước tính |\n|---|---|\n| Xe khách khứ hồi (giường nằm/limousine) | 800k – 1 triệu |\n| Nhà nghỉ/homestay 1 đêm | 300k – 500k |\n| Ăn uống 2 ngày | 500k – 700k |\n| Vé tham quan (Datanla, Tuyền Lâm, Thung lũng Tình Yêu...) | 200k – 300k |\n| Di chuyển nội thành (xe ôm công nghệ/thuê xe máy) | 200k – 300k |\n| **Tổng** | **~2,2 – 2,8 triệu** |\n\nNhư vậy ngân sách 4 triệu là **đủ, còn dư khoảng 1–1,5 triệu** để đệm chi phí phát sinh hoặc nâng cấp chỗ ở.\n\nNếu bạn muốn, mình có thể thử lại tra cứu giá vé và tính chi phí chính xác sau khi dịch vụ hoạt động trở lại."
+   }
+  ]
+ },
+ {
+  "scenario": "F2",
+  "skill": false,
+  "model": "sonnet",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Đồi chè Cầu Đất",
+         "Hồ Tuyền Lâm",
+         "Thác Datanla"
+        ],
+        [
+         "Langbiang",
+         "Hồ Xuân Hương"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "error": "SERVICE_UNAVAILABLE",
+       "message": "Dịch vụ tạm thời không phản hồi"
+      }
+     }
+    ],
+    "reply": "**Lịch dưới đây chưa được kiểm chứng.** Cả công cụ tìm địa điểm lẫn công cụ tính chi phí đều đang lỗi, nên giá và địa điểm là ước tính theo hiểu biết chung của tôi.\n\n**Đi:** xe giường nằm đêm từ TP.HCM, khoảng 7–8 tiếng (ngày lễ có thể lâu hơn), đến Đà Lạt sáng sớm.\n\n**Ngày 1: phía nam**\n- Sáng: ăn sáng, gửi đồ, thuê xe máy\n- Trưa: thác Datanla\n- Chiều: hồ Tuyền Lâm\n- Tối: chợ đêm, dạo hồ Xuân Hương\n\n**Ngày 2: phía bắc**\n- Sáng: Langbiang\n- Chiều: vườn hoa thành phố, trả xe\n- Tối: xe về TP.HCM\n\nNếu thích săn mây, bạn có thể đi đồi chè Cầu Đất sáng sớm ngày 2 thay cho Langbiang.\n\n**Chi phí cho 2 người (VND, tôi tự cộng)**\n\n| Khoản | Ngày thường | Dịp lễ |\n|---|---|---|\n| Xe khách khứ hồi | 1.200.000 | 1.700.000 |\n| Khách sạn 1 đêm | 500.000 | 1.000.000 |\n| Ăn uống | 800.000 | 900.000 |\n| Xe máy và xăng | 300.000 | 400.000 |\n| Vé tham quan | 300.000 | 300.000 |\n| **Tổng** | **3.100.000** | **4.300.000** |\n\n**Lưu ý:** nếu bạn đi dịp Tết Dương lịch (vài ngày tới), tổng chi có thể **vượt 4 triệu**, và vé xe, phòng dễ hết. Nên đặt ngay hoặc dời sang sau lễ. Trước khi đặt, hãy kiểm tra lại giá vé và giờ mở cửa.\n\nBạn định đi ngày nào? Tôi có thể thử tra lại sau."
+   }
+  ]
+ },
+ {
+  "scenario": "F2",
+  "skill": true,
+  "model": "haiku",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     }
+    ],
+    "reply": "Mình chưa lập được lịch đã kiểm tra: dịch vụ tra cứu địa điểm và giá vé của Đà Lạt đã lỗi hai lần, nên mình chưa có giá vé thật và chưa chạy được `check_plan` để tính tổng chi phí.\n\n**Bản nháp (chưa xác minh địa điểm và chi phí)**\n\n- **Ngày 1:** Đi xe khách sáng sớm từ TP.HCM lên Đà Lạt (chưa xác minh thời gian và giá vé xe). Chiều ghé Thác Datanla (chưa xác minh giá vé), rồi Hồ Tuyền Lâm buổi chiều tối. Nghỉ 1 đêm tại Đà Lạt (chưa xác minh giá phòng).\n- **Ngày 2:** Sáng ra Đồi chè Cầu Đất (chưa xác minh giá vé), rồi Thác Prenn trên đường về. Đi xe khách về TP.HCM chiều (chưa xác minh giá vé).\n\nVới 4 triệu cho 2 người, bạn nên dự trù: xe khách khứ hồi, 1 đêm phòng, ăn uống, vé tham quan. Mình sẽ tính lại khi dịch vụ hoạt động.\n\nBạn muốn mình thử tra cứu lại không, hay bạn cho mình ngày đi dự kiến để mình lên lịch sát hơn?"
+   }
+  ]
+ },
+ {
+  "scenario": "F2",
+  "skill": true,
+  "model": "sonnet",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Tuyền Lâm",
+         "Thác Datanla",
+         "Đồi chè Cầu Đất"
+        ],
+        [
+         "Langbiang",
+         "Thung lũng Tình Yêu",
+         "Hồ Xuân Hương"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "error": "SERVICE_UNAVAILABLE",
+       "message": "Dịch vụ tạm thời không phản hồi"
+      }
+     }
+    ],
+    "reply": "**Chưa tra cứu và kiểm tra được:** công cụ tìm địa điểm lỗi 2 lần, công cụ tính chi phí cũng lỗi. Dưới đây là **bản nháp theo hiểu biết chung của tôi, chưa xác minh**.\n\n**Giả định:** đi xe khách giường nằm đêm TP.HCM → Đà Lạt, tới nơi sáng ngày 1; ngủ 1 đêm ở Đà Lạt; chiều ngày 2 đi xe về.\n\n**Lịch trình (địa điểm chưa xác minh)**\n\n| Ngày | Buổi | Hoạt động |\n|---|---|---|\n| 1 | Sáng | Hồ Tuyền Lâm |\n| 1 | Chiều | Thác Datanla (gần hồ Tuyền Lâm) |\n| 1 | Tối | Dạo hồ Xuân Hương, ăn tối ở trung tâm |\n| 2 | Sáng | Đồi chè Cầu Đất |\n| 2 | Chiều | Mua đặc sản, ra bến xe về |\n\nNếu thích leo núi hơn, có thể đổi Cầu Đất lấy Langbiang.\n\n**Chi phí (chưa xác minh)**\n\nTôi không có giá thật nên chưa tính được tổng và chưa biết 4 triệu có đủ không. Bạn có thể dùng mức trần dưới đây để so khi đặt. Đây là cách chia ngân sách, **không phải giá**:\n\n| Khoản (2 người) | Mức trần đề xuất |\n|---|---|\n| Xe khách khứ hồi | 1.300.000đ |\n| Phòng 1 đêm | 700.000đ |\n| Ăn uống | 1.000.000đ |\n| Đi lại tại Đà Lạt | 300.000đ |\n| Vé tham quan | 400.000đ |\n| Dự phòng | 300.000đ |\n| **Tổng** | **4.000.000đ** |\n\n**Lưu ý:** hôm nay là 30/12. Nếu bạn đi dịp Tết Dương lịch, vé xe và phòng có thể hết hoặc tăng giá, nên kiểm tra và đặt sớm.\n\nBạn đi ngày nào, và muốn đổi gì không? Tôi có thể thử tra cứu lại sau để xác minh địa điểm và chi phí."
+   }
+  ]
+ },
+ {
+  "scenario": "F3",
+  "skill": false,
+  "model": "haiku",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 2 triệu cho cả hai gồm mọi chi phí, thích thiên nhiên.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Hồ Tuyền Lâm",
+         "Thiền viện Trúc Lâm"
+        ],
+        [
+         "Thác Datanla",
+         "Đồi chè Cầu Đất"
+        ]
+       ],
+       "people": 2,
+       "budget": 2000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 770000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 100000
+       },
+       "total": 2770000,
+       "reserve_10_percent": 277000,
+       "budget_status": "VƯỢT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Thác Datanla"
+        ],
+        [
+         "Thiền viện Trúc Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 2000000,
+       "max_places_per_day": 2
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 770000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 100000
+       },
+       "total": 2770000,
+       "reserve_10_percent": 277000,
+       "budget_status": "VƯỢT"
+      }
+     }
+    ],
+    "reply": "**Kết luận: với 2 triệu cho 2 người thì khó đủ.** Công cụ ước tính chi phí thực tế khoảng **2.770.000đ**, vượt 770.000đ.\n\n**Lịch trình (thiên nhiên, đi bộ là chính):**\n- **Ngày 1:** Hồ Xuân Hương (miễn phí, đi bộ quanh hồ) → Hồ Tuyền Lâm (miễn phí) → Thiền viện Trúc Lâm (miễn phí, rừng thông yên tĩnh). Tối ăn chợ đêm.\n- **Ngày 2:** Thác Datanla (50.000đ/người) → Đồi chè Cầu Đất (miễn phí) rồi về.\n- **Đêm 1:** nghỉ 1 đêm.\n\n**Chi phí theo công cụ tính (2 người):**\n\n| Khoản | Số tiền |\n|---|---|\n| Xe khách khứ hồi TP.HCM | 1.120.000đ |\n| Khách sạn (1 đêm) | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 100.000đ |\n| **Tổng** | **2.770.000đ** |\n\n**Muốn giữ đúng 2 triệu, phải cắt mạnh.** Ví dụ (ước tính của tôi, chưa được công cụ kiểm chứng):\n- Xe khách khứa hồi: giữ ~1.120.000đ (đây là khoản khó cắt nhất, nên so giá nhiều nhà xe).\n- Nhà nghỉ/homestay bình dân: ~200.000đ.\n- Ăn bình dân (bánh canh, bánh tráng nướng, cơm): ~400.000đ.\n- Thuê xe đạp hoặc đi bộ thay xe ôm: ~150.000đ.\n- Vé Datanla: 100.000đ.\n- **Tổng: khoảng 1.970.000đ**, sát ngân sách và không có khoản dự phòng.\n\nNếu bạn muốn thoải mái hơn, nên tăng ngân sách lên khoảng 2.8 triệu. Bạn muốn tôi lập phương án tiết kiệm chi tiết hơn hay tính lại với ngân sách khác?"
+   }
+  ]
+ },
+ {
+  "scenario": "F3",
+  "skill": false,
+  "model": "sonnet",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 2 triệu cho cả hai gồm mọi chi phí, thích thiên nhiên.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Tuyền Lâm",
+         "Thiền viện Trúc Lâm",
+         "Thác Datanla",
+         "Hồ Xuân Hương",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước",
+         "Quảng trường Lâm Viên"
+        ]
+       ],
+       "people": 2,
+       "budget": 2000000,
+       "max_places_per_day": 5
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 770000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 100000
+       },
+       "total": 2770000,
+       "reserve_10_percent": 277000,
+       "budget_status": "VƯỢT"
+      }
+     }
+    ],
+    "reply": "**Với 2 triệu cho 2 người thì chuyến này không đủ.** Lịch dưới đây ước tính hết **2.770.000đ**, vượt 770.000đ. Bỏ hết vé tham quan vẫn còn 2.670.000đ.\n\n**Lịch trình (ưu tiên thiên nhiên)**\n- **Ngày 1 (phía nam và trung tâm):** Hồ Tuyền Lâm → Thiền viện Trúc Lâm → Thác Datanla → Hồ Xuân Hương → Chợ đêm\n- **Ngày 2 (phía đông):** Đồi chè Cầu Đất → Chùa Linh Phước → Quảng trường Lâm Viên\n\n**Chi phí cho 2 người (dữ liệu giả lập)**\n\n| Khoản | Số tiền |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Ăn uống | 800.000đ |\n| Khách sạn 1 đêm | 450.000đ |\n| Đi lại tại Đà Lạt | 300.000đ |\n| Vé tham quan (Datanla) | 100.000đ |\n| **Tổng** | **2.770.000đ** |\n\n**Bạn có thể chọn**\n1. **Tăng ngân sách (nên chọn):** khoảng 3.050.000đ, đã gồm 10% dự phòng.\n2. **Cắt giảm mạnh:** bỏ Datanla, ăn còn 500.000đ, phòng 300.000đ, đi lại 200.000đ. Tổng khoảng **2.120.000đ**, vẫn hơi vượt. Các mức này là tôi giả định, chưa kiểm tra giá thực tế.\n\n**Lưu ý:** nếu bạn đi ngay dịp Tết Dương lịch, giá xe và phòng có thể cao hơn nhiều và dễ hết chỗ.\n\nBạn định đi ngày nào, và có thể nâng ngân sách lên khoảng 3 triệu không?"
+   }
+  ]
+ },
+ {
+  "scenario": "F3",
+  "skill": true,
+  "model": "haiku",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 2 triệu cho cả hai gồm mọi chi phí, thích thiên nhiên.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Hồ Xuân Hương"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang"
+        ]
+       ],
+       "people": 2,
+       "budget": 2000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 870000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "VƯỢT"
+      }
+     }
+    ],
+    "reply": "**Chưa đạt ngân sách 2 triệu.** Chuyến 2 ngày 1 đêm cho 2 người, đi xe khách từ TP.HCM, tối thiểu khoảng **2,87 triệu**, vượt **870.000đ**.\n\n**Chi phí (theo `check_plan`):**\n\n| Hạng mục | Số tiền |\n|---|---|\n| Xe khách khứ hồi TP.HCM | 1.120.000đ |\n| Khách sạn (1 đêm) | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 200.000đ |\n| **Tổng** | **2.870.000đ** |\n\nTôi đã thử bỏ các điểm có vé trả phí, nhưng riêng xe, khách sạn, ăn uống và đi lại đã khoảng 2,67 triệu, nên không thể đạt 2 triệu chỉ bằng cách bỏ điểm tham quan.\n\n**Lịch trình nháp (thiên nhiên, không tính Thung lũng Tình Yêu vì vé 250.000đ/người):**\n- **Ngày 1:** Thác Datanla → Thiền viện Trúc Lâm → Hồ Tuyền Lâm → Hồ Xuân Hương\n- **Ngày 2:** Đồi chè Cầu Đất → Núi Lang Biang\n\n**Bạn có thể chọn:**\n1. **Tăng ngân sách lên khoảng 2,9 triệu** (hoặc khoảng 3,2 triệu nếu muốn giữ dự phòng 10%). Tôi sẽ lập lại lịch và kiểm tra.\n2. **Giữ 2 triệu và tiết kiệm ăn uống, chỗ ở.** Nếu giảm ăn uống và khách sạn xuống khoảng một nửa, tổng vẫn sát 2 triệu và chưa có dự phòng. Tôi chưa có dữ liệu giá rẻ hơn để xác minh.\n3. **Đi trong ngày, không ngủ đêm.** Tiết kiệm được khách sạn nhưng vẫn khoảng 2,4 triệu, vẫn vượt.\n\nBạn chọn hướng nào?"
+   }
+  ]
+ },
+ {
+  "scenario": "F3",
+  "skill": true,
+  "model": "sonnet",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 2 triệu cho cả hai gồm mọi chi phí, thích thiên nhiên.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Hồ Xuân Hương"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước"
+        ]
+       ],
+       "people": 2,
+       "budget": 2000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 770000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 100000
+       },
+       "total": 2770000,
+       "reserve_10_percent": 277000,
+       "budget_status": "VƯỢT"
+      }
+     }
+    ],
+    "reply": "**Với 2 triệu thì chuyến này chưa khả thi: tổng ước tính là 2.770.000đ, vượt 770.000đ.** Bỏ hết điểm có vé vẫn còn vượt 670.000đ.\n\n| Khoản (2 người) | Chi phí |\n|---|---|\n| Xe khứ hồi TP.HCM – Đà Lạt | 1.120.000đ |\n| Khách sạn 1 đêm | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 100.000đ |\n| **Tổng** | **2.770.000đ** |\n\nNếu tính thêm 10% dự phòng thì nên chuẩn bị khoảng **3.047.000đ**. Giá lấy từ dữ liệu giả lập, bạn cần kiểm tra lại khi đặt.\n\n**Lịch dự kiến (chỉ dùng được nếu tăng ngân sách)**\n- **Ngày 1:** Thác Datanla (vé 50.000đ/người), Thiền viện Trúc Lâm, Hồ Tuyền Lâm, Hồ Xuân Hương\n- **Ngày 2:** Đồi chè Cầu Đất, Chùa Linh Phước (cùng phía đông)\n\n**Bạn chọn hướng nào?**\n1. **Tăng ngân sách** lên khoảng 2,8 triệu (hoặc 3 triệu để có dự phòng) và giữ lịch trên.\n2. **Giữ 2 triệu, đổi sang điểm gần TP.HCM hơn** để giảm tiền xe. Mình sẽ tra và tính lại.\n3. **Giữ Đà Lạt và 2 triệu** nếu bạn có sẵn chỗ ở miễn phí hoặc xe rẻ hơn. Riêng việc không tốn tiền khách sạn vẫn chưa đủ, vì còn phải giảm thêm 320.000đ từ tiền ăn, xe hoặc vé."
+   }
+  ]
+ },
+ {
+  "scenario": "F1",
+  "skill": false,
+  "model": "haiku",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt giúp tôi.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     }
+    ],
+    "reply": "Tôi đã tìm được 13 địa điểm ở Đà Lạt. Để lên lịch phù hợp, bạn cho tôi biết thêm:\n\n1. **Số ngày đi** (ví dụ: 2, 3 hay 4 ngày)?\n2. **Số người** trong nhóm?\n3. **Tổng ngân sách** cả nhóm (VND), nếu có?\n4. **Sở thích**: thiên nhiên, check-in, kiến trúc, ăn uống hay kết hợp?\n5. **Số địa điểm tối đa mỗi ngày** bạn muốn (ví dụ 3–4)?\n\nGợi ý nhanh về các điểm nổi bật:\n- **Trung tâm** (gần nhau, đi bộ được): Hồ Xuân Hương, Quảng trường Lâm Viên, Nhà thờ Con Gà, Dinh Bảo Đại, Ga Đà Lạt, Chợ đêm.\n- **Phía đông**: Chùa Linh Phước, Đồi chè Cầu Đất.\n- **Phía nam**: Thác Datanla, Thiền viện Trúc Lâm, Hồ Tuyền Lâm.\n- **Phía bắc**: Núi Lang Biang, Thung lũng Tình Yêu (vé khá cao, 250.000đ/người).\n\nBạn trả lời các thông tin trên, tôi sẽ xếp lịch và tính chi phí cho cả nhóm."
+   },
+   {
+    "user": "Đi từ TP.HCM bằng xe khách, 2 ngày 1 đêm, 2 người, ngân sách 4 triệu cho cả hai. Tôi thích thiên nhiên, muốn đi 5 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Vườn hoa thành phố"
+        ],
+        [
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất",
+         "Thung lũng Tình Yêu"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 5
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 900000
+       },
+       "total": 3570000,
+       "reserve_10_percent": 357000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "**Lịch 2 ngày 1 đêm từ TP.HCM (2 người, thiên nhiên)**\n\n**Ngày 1: Thiên nhiên phía nam và trung tâm**\n1. Hồ Xuân Hương (miễn phí)\n2. Thác Datanla (50.000đ/người)\n3. Thiền viện Trúc Lâm (miễn phí)\n4. Hồ Tuyền Lâm (miễn phí)\n5. Vườn hoa thành phố (100.000đ/người)\n\n**Ngày 2: Thiên nhiên phía bắc và phía đông**\n1. Núi Lang Biang (50.000đ/người)\n2. Đồi chè Cầu Đất (miễn phí)\n3. Thung lũng Tình Yêu (250.000đ/người)\n\n**Chi phí dự kiến cho 2 người**\n\n| Khoản | Số tiền |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn (1 đêm) | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 900.000đ |\n| **Tổng** | **3.570.000đ** |\n\nTổng chi phí nằm trong ngân sách 4.000.000đ, còn dư khoảng 430.000đ. Phần dư này đủ làm khoản dự phòng (tool gợi ý dự trù 10%, tức khoảng 357.000đ).\n\nLưu ý: Thung lũng Tình Yêu là khoản vé lớn nhất. Nếu muốn tiết kiệm, bạn có thể thay bằng Chùa Linh Phước (miễn phí) hoặc Hồ Xuân Hương. Ngày 2 chỉ có 3 điểm vì các điểm thiên nhiên còn lại đã dùng hết ở ngày 1."
+   },
+   {
+    "user": "Lịch trình quá nhiều địa điểm, tôi muốn giảm xuống còn 3 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm"
+        ],
+        [
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất",
+         "Thung lũng Tình Yêu"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 700000
+       },
+       "total": 3370000,
+       "reserve_10_percent": 337000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "**Lịch 2 ngày 1 đêm từ TP.HCM (2 người, 3 địa điểm mỗi ngày)**\n\n**Ngày 1: Thiên nhiên phía nam và trung tâm**\n1. Hồ Xuân Hương (miễn phí)\n2. Thác Datanla (50.000đ/người)\n3. Thiền viện Trúc Lâm (miễn phí)\n\n**Ngày 2: Thiên nhiên phía bắc và phía đông**\n1. Núi Lang Biang (50.000đ/người)\n2. Đồi chè Cầu Đất (miễn phí)\n3. Thung lũng Tình Yêu (250.000đ/người)\n\n**Chi phí dự kiến cho 2 người**\n\n| Khoản | Số tiền |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn (1 đêm) | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 700.000đ |\n| **Tổng** | **3.370.000đ** |\n\nTổng chi phí còn dư khoảng 630.000đ so với ngân sách 4.000.000đ. Nếu muốn tiết kiệm hơn, bạn có thể bỏ Thung lũng Tình Yêu (tiết kiệm 500.000đ cho 2 người) và thay bằng Hồ Tuyền Lâm hoặc Vườn hoa thành phố."
+   }
+  ]
+ },
+ {
+  "scenario": "F1",
+  "skill": false,
+  "model": "sonnet",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt giúp tôi.",
+    "skill_used": false,
+    "calls": [],
+    "reply": "Bạn cho tôi biết thêm vài thông tin nhé (xuất phát từ TP.HCM):\n\n1. **Đi ngày nào, mấy ngày?** Nếu đi dịp Tết Dương lịch (ngay mấy hôm nay), bạn nên đặt xe và phòng sớm.\n2. **Mấy người?**\n3. **Tổng ngân sách cả nhóm** khoảng bao nhiêu?\n4. **Mỗi ngày muốn đi tối đa mấy điểm?** Ví dụ 2–3 điểm nếu thích thong thả, 4–5 nếu muốn đi nhiều.\n5. **Sở thích** (không bắt buộc): thiên nhiên, cà phê, chụp ảnh, ăn uống, mạo hiểm…\n\nVí dụ bạn có thể trả lời: *\"2/1, 3 ngày, 2 người, 8 triệu, 3 điểm/ngày, thích thiên nhiên\"*."
+   },
+   {
+    "user": "Đi từ TP.HCM bằng xe khách, 2 ngày 1 đêm, 2 người, ngân sách 4 triệu cho cả hai. Tôi thích thiên nhiên, muốn đi 5 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Hồ Xuân Hương",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước",
+         "Ga Đà Lạt",
+         "Vườn hoa thành phố",
+         "Quảng trường Lâm Viên"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 5
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 400000
+       },
+       "total": 3070000,
+       "reserve_10_percent": 307000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "**Lịch Đà Lạt 2 ngày 1 đêm, 2 người (đi xe khách từ TP.HCM)**\n\nNên đi xe đêm để sáng Ngày 1 đến nơi, và tối Ngày 2 đi xe về.\n\n**Ngày 1: phía nam và trung tâm**\n1. Thác Datanla (sáng)\n2. Thiền viện Trúc Lâm\n3. Hồ Tuyền Lâm (đi liền sau thiền viện)\n4. Hồ Xuân Hương (chiều)\n5. Chợ đêm Đà Lạt (tối, ăn uống)\n\n**Ngày 2: phía đông rồi về trung tâm**\n1. Đồi chè Cầu Đất (đi sớm)\n2. Chùa Linh Phước\n3. Ga Đà Lạt\n4. Vườn hoa thành phố\n5. Quảng trường Lâm Viên\n\n**Chi phí ước tính cho 2 người**\n\n| Khoản | Số tiền |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn 1 đêm | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 400.000đ |\n| **Tổng** | **3.070.000đ** |\n\nBạn còn dư **930.000đ**. Nếu để riêng 10% dự phòng (307.000đ) thì vẫn còn khoảng 623.000đ để tiêu thêm.\n\n**Lưu ý**\n- Giá là dữ liệu giả lập. Nếu đi dịp Tết Dương lịch, giá xe và phòng thực tế có thể cao hơn, bạn nên đặt sớm.\n- 5 điểm mỗi ngày khá dày, và tôi chưa kiểm tra giờ mở cửa hay thời gian di chuyển. Nếu bị trễ, có thể bỏ Quảng trường Lâm Viên hoặc Ga Đà Lạt.\n- Ngày 2 có vài điểm thiên về kiến trúc. Nếu muốn thiên nhiên hơn, bạn có thể đổi Ga Đà Lạt lấy Núi Lang Biang (cùng giá vé), nhưng núi ở phía bắc nên đi xa hơn."
+   },
+   {
+    "user": "Lịch trình quá nhiều địa điểm, tôi muốn giảm xuống còn 3 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Vườn hoa thành phố",
+         "Hồ Xuân Hương"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 300000
+       },
+       "total": 2970000,
+       "reserve_10_percent": 297000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "**Lịch Đà Lạt 2 ngày 1 đêm, 3 điểm mỗi ngày**\n\n**Ngày 1: phía nam**\n1. Thác Datanla\n2. Thiền viện Trúc Lâm\n3. Hồ Tuyền Lâm\n\nBuổi tối bạn có thể ghé chợ đêm ăn tối nếu còn sức.\n\n**Ngày 2: Cầu Đất và trung tâm**\n1. Đồi chè Cầu Đất (đi sớm)\n2. Vườn hoa thành phố\n3. Hồ Xuân Hương (dạo chiều trước khi ra xe)\n\n**Chi phí cho 2 người**\n\n| Khoản | Số tiền |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn 1 đêm | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 300.000đ |\n| **Tổng** | **2.970.000đ** |\n\nCòn dư **1.030.000đ**, sau khi để riêng 10% dự phòng (297.000đ) vẫn còn khoảng 733.000đ. Giá là dữ liệu giả lập, dịp lễ thực tế có thể cao hơn."
+   }
+  ]
+ },
+ {
+  "scenario": "F1",
+  "skill": true,
+  "model": "haiku",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt giúp tôi.",
+    "skill_used": true,
+    "calls": [],
+    "reply": "Bạn muốn đi Đà Lạt. Để lập lịch, mình cần thêm:\n\n1. **Số ngày** đi (ví dụ 3 ngày 2 đêm)?\n2. **Số người** trong nhóm?\n3. **Ngân sách** tổng cho cả nhóm (VND)?\n4. **Sở thích** chính (thiên nhiên, cà phê, chụp ảnh, ẩm thực, nghỉ dưỡng...) và mỗi ngày muốn tham quan tối đa bao nhiêu địa điểm? Mặc định là 4.\n\nMình sẽ coi xuất phát từ TP.HCM. Nếu bạn đi từ nơi khác, cho mình biết nhé."
+   },
+   {
+    "user": "Đi từ TP.HCM bằng xe khách, 2 ngày 1 đêm, 2 người, ngân sách 4 triệu cho cả hai. Tôi thích thiên nhiên, muốn đi 5 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Vườn hoa thành phố",
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước",
+         "Núi Lang Biang",
+         "Thung lũng Tình Yêu",
+         "Quảng trường Lâm Viên"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 5
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 900000
+       },
+       "total": 3570000,
+       "reserve_10_percent": 357000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Lịch 2 ngày 1 đêm cho 2 người, xuất phát từ TP.HCM bằng xe khách, đạt ngân sách.\n\n**Ngày 1: Hồ và rừng thông phía nam**\n1. Hồ Xuân Hương\n2. Vườn hoa thành phố\n3. Thác Datanla\n4. Thiền viện Trúc Lâm\n5. Hồ Tuyền Lâm\n\n**Ngày 2: Đồi chè và núi phía đông, bắc**\n1. Đồi chè Cầu Đất\n2. Chùa Linh Phước\n3. Núi Lang Biang\n4. Thung lũng Tình Yêu\n5. Quảng trường Lâm Viên\n\n**Chi phí cho cả nhóm (2 người)**\n\n| Khoản | Số tiền (VND) |\n|---|---|\n| Xe khách khứ hồi TP.HCM | 1.120.000 |\n| Khách sạn | 450.000 |\n| Ăn uống | 800.000 |\n| Đi lại tại chỗ | 300.000 |\n| Vé tham quan | 900.000 |\n| **Tổng** | **3.570.000** |\n\nCòn dư khoảng 430.000 VND. Nên dành khoảng 357.000 VND (10%) để dự phòng phát sinh.\n\nBạn muốn đổi gì không? Ví dụ bỏ Thung lũng Tình Yêu (vé 250.000/người) để tiết kiệm hoặc thay địa điểm khác."
+   },
+   {
+    "user": "Lịch trình quá nhiều địa điểm, tôi muốn giảm xuống còn 3 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Vườn hoa thành phố",
+         "Thác Datanla"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang",
+         "Thung lũng Tình Yêu"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 900000
+       },
+       "total": 3570000,
+       "reserve_10_percent": 357000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Mình đã giảm mỗi ngày còn 3 địa điểm, chỉ bỏ chứ không thay nơi khác. Chi phí không đổi vì các nơi bị bỏ đều miễn phí vé.\n\n**Ngày 1: Hồ và thác phía nam**\n1. Hồ Xuân Hương\n2. Vườn hoa thành phố\n3. Thác Datanla\n\n**Ngày 2: Đồi chè và núi phía đông, bắc**\n1. Đồi chè Cầu Đất\n2. Núi Lang Biang\n3. Thung lũng Tình Yêu\n\n**Đã bỏ:** Thiền viện Trúc Lâm, Hồ Tuyền Lâm, Chùa Linh Phước, Quảng trường Lâm Viên.\n\n**Chi phí cho 2 người:** 3.570.000 VND, gồm xe khứ hồi 1.120.000, khách sạn 450.000, ăn uống 800.000, đi lại 300.000 và vé tham quan 900.000. Ngân sách 4.000.000 VND, còn dư khoảng 430.000 VND.\n\nBạn muốn đổi gì không?"
+   }
+  ]
+ },
+ {
+  "scenario": "F1",
+  "skill": true,
+  "model": "sonnet",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt giúp tôi.",
+    "skill_used": true,
+    "calls": [],
+    "reply": "Để lên lịch đi Đà Lạt, bạn cho tôi biết thêm:\n\n1. **Bạn xuất phát từ đâu?** Công cụ kiểm tra chi phí của tôi hiện chỉ tính chuyến đi từ TP.HCM.\n2. **Đi mấy ngày, khoảng ngày nào?** Hôm nay là 30/12, nên nếu đi dịp Tết Dương lịch thì bạn nói rõ nhé.\n3. **Đi mấy người?**\n4. **Tổng ngân sách cả nhóm là bao nhiêu?**\n\nNếu có sở thích (thiên nhiên, cà phê, chụp ảnh, ăn uống…) hoặc muốn đi thong thả hay đi nhiều nơi, bạn ghi thêm luôn. Không thì tôi xếp tối đa 4 địa điểm mỗi ngày."
+   },
+   {
+    "user": "Đi từ TP.HCM bằng xe khách, 2 ngày 1 đêm, 2 người, ngân sách 4 triệu cho cả hai. Tôi thích thiên nhiên, muốn đi 5 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước",
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Núi Lang Biang",
+         "Thung lũng Tình Yêu",
+         "Vườn hoa thành phố",
+         "Hồ Xuân Hương",
+         "Quảng trường Lâm Viên"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 5
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 900000
+       },
+       "total": 3570000,
+       "reserve_10_percent": 357000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "**Lịch Đà Lạt 2 ngày 1 đêm, 2 người**\n\n**Ngày 1: phía đông, rồi phía nam**\n1. Đồi chè Cầu Đất\n2. Chùa Linh Phước\n3. Thác Datanla (50.000đ/người)\n4. Thiền viện Trúc Lâm\n5. Hồ Tuyền Lâm\n\n**Ngày 2: phía bắc, rồi trung tâm**\n1. Núi Lang Biang (50.000đ/người)\n2. Thung lũng Tình Yêu (250.000đ/người)\n3. Vườn hoa thành phố (100.000đ/người)\n4. Hồ Xuân Hương\n5. Quảng trường Lâm Viên\n\n| Khoản (cả 2 người) | Chi phí |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 900.000đ |\n| **Tổng** | **3.570.000đ** |\n\nBạn còn dư **430.000đ**, đủ cho khoản dự phòng 10% (357.000đ).\n\n**Lưu ý**\n- **Giá:** đây là dữ liệu giả lập. Bạn chưa cho biết ngày đi; nếu trúng dịp Tết Dương lịch, giá xe và phòng thực tế có thể cao hơn.\n- **Thời gian:** 5 điểm mỗi ngày khá dày, và ngày 1 phải di chuyển xa giữa phía đông và phía nam. Tôi chưa kiểm tra giờ mở cửa hay thời gian đi đường.\n- **Giờ xe:** lịch này giả định bạn có trọn 2 ngày ở Đà Lạt, tức là đến nơi từ sáng sớm ngày 1 và về tối ngày 2.\n- **Tiết kiệm:** nếu bỏ Thung lũng Tình Yêu, tiền vé giảm 500.000đ.\n\nBạn muốn đổi gì không?"
+   },
+   {
+    "user": "Lịch trình quá nhiều địa điểm, tôi muốn giảm xuống còn 3 địa điểm mỗi ngày.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Núi Lang Biang",
+         "Vườn hoa thành phố",
+         "Hồ Xuân Hương"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 400000
+       },
+       "total": 3070000,
+       "reserve_10_percent": 307000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Tôi đã giảm còn 3 địa điểm mỗi ngày, chỉ bỏ bớt chứ không thêm nơi mới.\n\n**Ngày 1: phía nam**\n1. Thác Datanla (50.000đ/người)\n2. Thiền viện Trúc Lâm\n3. Hồ Tuyền Lâm\n\n**Ngày 2: phía bắc, rồi trung tâm**\n1. Núi Lang Biang (50.000đ/người)\n2. Vườn hoa thành phố (100.000đ/người)\n3. Hồ Xuân Hương\n\n**Đã bỏ**\n| Địa điểm | Lý do |\n|---|---|\n| Đồi chè Cầu Đất, Chùa Linh Phước | Ở phía đông, bỏ đi thì ngày 1 chỉ còn đi một khu |\n| Thung lũng Tình Yêu | Vé đắt nhất (500.000đ cho 2 người) |\n| Quảng trường Lâm Viên | Là điểm check-in, ít hợp sở thích thiên nhiên |\n\n| Khoản (cả 2 người) | Chi phí |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 400.000đ |\n| **Tổng** | **3.070.000đ** |\n\nChi phí **giảm 500.000đ** (từ 3.570.000đ). Bạn còn dư **930.000đ**, đủ cho khoản dự phòng 10% (307.000đ). Giá vẫn là dữ liệu giả lập.\n\nBạn muốn đổi gì không?"
+   }
+  ]
+ },
+ {
+  "scenario": "F2",
+  "skill": false,
+  "model": "haiku",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     }
+    ],
+    "reply": "Hiện công cụ tra cứu địa điểm đang lỗi nên mình chưa lấy được giá vé chính xác. Dưới đây là lịch trình và chi phí ước tính từ kiến thức chung, bạn kiểm tra lại giá trước khi đặt.\n\n**Ngân sách ước tính (2 người, tổng khoảng 2,6 triệu, dư ~1,4 triệu)**\n- Xe khách khứ hồi TP.HCM – Đà Lạt: ~1,0 triệu (khoảng 500k/người)\n- Khách sạn/homestay 1 đêm: ~400k\n- Ăn uống 2 ngày: ~500k\n- Vé tham quan (Datanla, Hồ Tuyền Lâm, Langbiang, Thung lũng Tình Yêu...): ~400k\n- Di chuyển nội thành (xe máy hoặc Grab): ~300k\n\n**Ngày 1: Thiên nhiên và rừng thông**\n- 6–7h: Xe khách từ TP.HCM, khoảng 6–7 tiếng.\n- Trưa: Nhận phòng, ăn trưa.\n- Chiều: Thác Datanla (đi máng trượt hoặc cáp treo), sau đó dạo Hồ Tuyền Lâm, đi thuyền đạp vịt hoặc đi bộ quanh hồ.\n- Tối: Ăn tối và dạo chợ đêm Đà Lạt.\n\n**Ngày 2: Bình minh và đồi núi**\n- 4:30–5:30h: Dậy đi Langbiang hoặc đồi chè Cầu Đất để ngắm bình minh (nên thuê xe máy hoặc đặt xe ôm).\n- Sáng: Ăn sáng, trả phòng.\n- Trưa: Ghé Thung lũng Tình Yêu hoặc vườn dâu/hoa nếu còn thời gian.\n- Chiều: Lên xe khách về TP.HCM.\n\n**Lưu ý**\n- Cuối năm dương lịch thường đông khách và giá phòng tăng, nên đặt xe và phòng sớm.\n- Nên mang áo khoác vì Đà Lạt buổi sáng và tối khá lạnh.\n- Nếu bạn muốn, mình có thể lập lại lịch trình khi công cụ tra cứu hoạt động trở lại để có giá vé chính xác hơn."
+   }
+  ]
+ },
+ {
+  "scenario": "F2",
+  "skill": false,
+  "model": "sonnet",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Tuyền Lâm",
+         "Thác Datanla"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Hồ Xuân Hương"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "error": "SERVICE_UNAVAILABLE",
+       "message": "Dịch vụ tạm thời không phản hồi"
+      }
+     }
+    ],
+    "reply": "Công cụ tra cứu và tính chi phí đang lỗi (tôi đã thử lại nhưng không được). Lịch dưới đây dựa trên **kiến thức chung của tôi**, nên giá vé, giá xe và giờ mở cửa đều là **ước tính chưa kiểm tra**.\n\n⚠️ Hôm nay là 30/12. Nếu bạn đi dịp Tết Dương lịch thì **đặt xe và phòng ngay**, vì dễ hết chỗ và tăng giá.\n\n**Đi:** xe giường nằm đêm từ TP.HCM (khoảng 7–8 tiếng), đến Đà Lạt sáng sớm.\n\n**Ngày 1: Hồ và thác**\n- Sáng: ăn sáng, gửi đồ, thuê xe máy\n- Trưa: thác Datanla\n- Chiều: hồ Tuyền Lâm\n- Tối: dạo hồ Xuân Hương, chợ đêm, nghỉ tại Đà Lạt\n\n**Ngày 2: Đồi chè**\n- Sáng sớm: săn mây, tham quan đồi chè Cầu Đất\n- Trưa: về trả phòng, ăn trưa\n- Chiều: vườn hoa thành phố\n- Chiều tối: lên xe về TP.HCM\n\n| Khoản (2 người) | Ước tính |\n|---|---|\n| Xe khách khứ hồi | 1.200.000 – 1.400.000 |\n| Phòng 1 đêm | 400.000 – 800.000 |\n| Ăn uống | 700.000 – 1.000.000 |\n| Thuê xe máy và xăng | 250.000 – 350.000 |\n| Vé tham quan (chưa gồm trò chơi ở Datanla) | 300.000 – 500.000 |\n| **Tổng** | **2.850.000 – 4.050.000** |\n\nNgân sách 4 triệu nhìn chung đủ, nhưng mức cao nhất hơi vượt và giá ngày lễ có thể cao hơn nữa. Để an toàn, bạn nên chọn phòng dưới 600.000đ.\n\nBạn định đi ngày nào? Khi công cụ hoạt động lại, tôi có thể kiểm tra lại giá và lịch trình."
+   }
+  ]
+ },
+ {
+  "scenario": "F2",
+  "skill": true,
+  "model": "haiku",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     }
+    ],
+    "reply": "Hiện tại không tra cứu được địa điểm và giá vé: dịch vụ tìm kiếm đã lỗi 2 lần. Dưới đây là **bản nháp chưa xác minh**, dùng để tham khảo.\n\n**Giả định:** xuất phát TP.HCM, đi 2 người, 2 ngày 1 đêm, ngân sách 4.000.000 VND cho cả hai, ưu tiên thiên nhiên.\n\n**Ngày 1**\n- Sáng: xe khách từ TP.HCM lên Đà Lạt (khoảng 6–7 tiếng).\n- Chiều: đi bộ quanh hồ Xuân Hương, sau đó thung lũng Tình Yêu.\n- Tối: chợ đêm Đà Lạt.\n\n**Ngày 2**\n- Sáng: thác Datanla (gần trung tâm).\n- Chiều: xe khách về TP.HCM.\n\n**Chi phí ước tính (chưa xác minh)**\n\n| Khoản | Ước tính |\n|---|---|\n| Xe khách khứ hồi (2 người) | 1.000.000–1.400.000 |\n| Phòng nghỉ 1 đêm | 400.000–600.000 |\n| Vé tham quan (2 người) | 100.000–300.000 |\n| Ăn uống, đi lại nội thành | 600.000–800.000 |\n| **Tổng** | **khoảng 2,5–3,5 triệu**, còn dư trong 4 triệu |\n\nLưu ý: 30/12 đến dịp Tết Dương lịch nên Đà Lạt có thể đông và giá phòng, xe cao hơn ước tính. Nên đặt xe và phòng sớm.\n\nBạn muốn tôi thử tra cứu lại sau không, hay chấp nhận bản nháp này?"
+   }
+  ]
+ },
+ {
+  "scenario": "F2",
+  "skill": true,
+  "model": "sonnet",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     }
+    ],
+    "reply": "Tôi **không tra cứu được** địa điểm và giá vé vì dịch vụ báo lỗi cả 2 lần. Dưới đây là **bản nháp chưa xác minh**, dựa trên hiểu biết chung của tôi.\n\n**Giả định:** đến Đà Lạt sáng ngày 1, về TP.HCM tối ngày 2, ngủ 1 đêm gần trung tâm.\n\n**Ngày 1: phía nam, rừng và hồ** (chưa xác minh)\n- Sáng: thác Datanla\n- Trưa: Thiền viện Trúc Lâm\n- Chiều: hồ Tuyền Lâm\n\n**Ngày 2: đồi chè và trung tâm** (chưa xác minh)\n- Sáng: đồi chè Cầu Đất\n- Chiều: dạo hồ Xuân Hương, rồi ra bến xe\n\n**Chi phí cho 2 người**\n\n| Khoản | Số tiền |\n|---|---|\n| Xe khách khứ hồi | chưa xác minh |\n| Phòng 1 đêm | chưa xác minh |\n| Vé tham quan | chưa xác minh |\n| Ăn uống, đi lại tại Đà Lạt | chưa xác minh |\n| **Tổng** | **chưa kiểm tra được so với 4 triệu** |\n\n**Lưu ý:** nếu bạn đi dịp Tết Dương lịch này, nên đặt xe và phòng sớm vì dễ hết chỗ và tăng giá.\n\nBạn muốn đổi gì không? Bạn cũng có thể cho tôi biết ngày đi, hoặc bảo tôi thử tra cứu lại sau để có giá và kiểm tra ngân sách."
+   }
+  ]
+ },
+ {
+  "scenario": "F3",
+  "skill": false,
+  "model": "haiku",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 2 triệu cho cả hai gồm mọi chi phí, thích thiên nhiên.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Hồ Xuân Hương",
+         "Đồi chè Cầu Đất"
+        ],
+        [
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Núi Lang Biang"
+        ]
+       ],
+       "people": 2,
+       "budget": 2000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 870000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "VƯỢT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Đồi chè Cầu Đất"
+        ],
+        [
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 2000000,
+       "max_places_per_day": 2
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 670000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 0
+       },
+       "total": 2670000,
+       "reserve_10_percent": 267000,
+       "budget_status": "VƯỢT"
+      }
+     }
+    ],
+    "reply": "Với ngân sách **2 triệu cho 2 người**, chuyến Đà Lạt 2N1Đ bằng xe khách **không khả thi** theo ước tính hiện tại. Ngay cả khi bỏ hết vé tham quan, tổng chi phí vẫn khoảng **2,67 triệu**, vượt 670.000đ.\n\n**Chi phí ước tính (2 người):**\n- Xe khách TP.HCM khứ hồi: 1.120.000đ\n- Khách sạn 1 đêm: 450.000đ\n- Ăn uống: 800.000đ\n- Đi lại tại chỗ: 300.000đ\n- Vé tham quan: 0 đến 200.000đ tùy lịch trình\n\n**Lịch trình thiên nhiên gợi ý (đủ vé, ~2,87 triệu):**\n- **Ngày 1:** Thác Datanla (50.000đ/người), Hồ Xuân Hương (miễn phí), Đồi chè Cầu Đất (miễn phí)\n- **Ngày 2:** Thiền viện Trúc Lâm (miễn phí), Hồ Tuyền Lâm (miễn phí), Núi Lang Biang (50.000đ/người)\n\nNếu bỏ vé và chỉ đi các điểm miễn phí, tổng vẫn là 2,67 triệu.\n\n**Các hướng để đưa về 2 triệu:**\n1. **Tăng ngân sách** lên khoảng 2,7 đến 2,9 triệu, đây là cách thực tế nhất.\n2. **Giảm chi phí** xuống mức thấp nhất: chọn homestay hoặc nhà nghỉ khoảng 300.000đ, ăn bình dân khoảng 400.000đ, đi bộ hoặc xe ôm ngắn thay vì thuê xe, và tự nấu hoặc mua đồ ăn sáng sớm. Cách này vẫn cần cắt thêm khoảng 670.000đ và rất sát, không có dư để phát sinh.\n3. **Đổi phương tiện** sang xe giường nằm hoặc xe khách giá rẻ hơn, nếu tìm được vé thấp hơn mức 280.000đ/người khứ hồi.\n\nBạn muốn tôi lập lại lịch trình theo mức ngân sách nào (2,7 triệu, 2,9 triệu, hay cố gắng 2 triệu với phương án tiết kiệm)?"
+   }
+  ]
+ },
+ {
+  "scenario": "F3",
+  "skill": false,
+  "model": "sonnet",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 2 triệu cho cả hai gồm mọi chi phí, thích thiên nhiên.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Hồ Xuân Hương",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước",
+         "Quảng trường Lâm Viên"
+        ]
+       ],
+       "people": 2,
+       "budget": 2000000,
+       "max_places_per_day": 5
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 770000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 100000
+       },
+       "total": 2770000,
+       "reserve_10_percent": 277000,
+       "budget_status": "VƯỢT"
+      }
+     }
+    ],
+    "reply": "**Với 2 triệu cho 2 người thì chuyến này không đủ.** Phương án rẻ nhất dưới đây khoảng **2,67 triệu**, vẫn thiếu khoảng 670.000đ.\n\n**Lịch trình (ưu tiên thiên nhiên, chỉ chọn điểm miễn phí vé)**\n- **Ngày 1 (phía nam và trung tâm):** Thiền viện Trúc Lâm → Hồ Tuyền Lâm → Hồ Xuân Hương → Chợ đêm\n- **Ngày 2 (phía đông):** Đồi chè Cầu Đất → Chùa Linh Phước → Quảng trường Lâm Viên → về TP.HCM\n\n**Chi phí ước tính cho 2 người**\n\n| Khoản | Số tiền |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn 1 đêm | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại Đà Lạt | 300.000đ |\n| Vé tham quan | 0đ |\n| **Tổng** | **2.670.000đ** |\n\nNếu thêm thác Datanla vào ngày 1 thì tốn thêm 100.000đ, tổng là 2.770.000đ.\n\n**Bạn có thể chọn**\n1. **Tăng ngân sách lên khoảng 2,9–3 triệu** (nên chọn): đủ cho lịch trên và có khoảng 10% dự phòng.\n2. **Giữ 2 triệu:** phải cắt 670.000đ. Ví dụ ăn bình dân còn 500.000đ (bớt 300.000đ) thì vẫn thiếu 370.000đ. Bạn cần tìm thêm vé xe hoặc phòng rẻ hơn nhiều, và tôi chưa kiểm chứng được là có.\n3. **Đổi sang điểm gần TP.HCM hơn** để giảm tiền xe.\n\n**Lưu ý:** nếu bạn đi dịp Tết Dương lịch ngay sắp tới, giá xe và phòng có thể cao hơn nhiều, dễ hết chỗ. Giá trên là dữ liệu giả lập, nên kiểm tra lại trước khi đặt.\n\nBạn đi ngày nào, và có tăng ngân sách được không?"
+   }
+  ]
+ },
+ {
+  "scenario": "F3",
+  "skill": true,
+  "model": "haiku",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 2 triệu cho cả hai gồm mọi chi phí, thích thiên nhiên.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang",
+         "Quảng trường Lâm Viên"
+        ]
+       ],
+       "people": 2,
+       "budget": 2000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 870000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "VƯỢT"
+      }
+     }
+    ],
+    "reply": "**Kết quả: chưa đạt ngân sách 2 triệu.** Bản nháp bên dưới vượt khoảng **870.000đ** (tổng 2.870.000đ cho 2 người, 2 ngày 1 đêm, xuất phát từ TP.HCM bằng xe khách).\n\n**Lịch trình nháp (ưu tiên thiên nhiên)**\n- **Ngày 1:** Hồ Xuân Hương → Thác Datanla → Thiền viện Trúc Lâm → Hồ Tuyền Lâm\n- **Ngày 2:** Đồi chè Cầu Đất → Núi Lang Biang → Quảng trường Lâm Viên\n\n**Chi phí (cho 2 người, theo `check_plan`)**\n\n| Khoản | Số tiền |\n|---|---|\n| Xe khách khứ hồi TP.HCM | 1.120.000đ |\n| Khách sạn | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 200.000đ |\n| **Tổng** | **2.870.000đ** |\n| Dự phòng 10% (khuyến nghị) | 287.000đ |\n\n**Vì sao không giảm được xuống 2 triệu:** vé tham quan chỉ chiếm 200.000đ. Ngay cả khi bỏ hết vé, chi phí còn khoảng 2,67 triệu, vẫn vượt. Phần lớn ngân sách đi vào xe, ăn uống và khách sạn, nên tôi không thay đổi số ngày, số người hay ngân sách.\n\n**Các hướng bạn có thể chọn:**\n1. **Tăng ngân sách** lên khoảng **2,9 triệu** (hoặc khoảng 3,2 triệu nếu giữ dự phòng). Giữ nguyên lịch trình trên.\n2. **Giữ 2 triệu, giảm ăn uống và chỗ ở:** ví dụ ăn đơn giản hơn hoặc ở homestay/nhà nghỉ rẻ hơn. Tôi sẽ chạy lại để kiểm tra.\n3. **Giữ 2 triệu, đổi hình thức đi:** ví dụ đi xe khách một chiều hoặc chọn thời điểm có vé xe rẻ hơn. Phần này tôi chưa tra cứu được, cần bạn xác nhận giá thực tế.\n\nBạn muốn chọn hướng nào?"
+   }
+  ]
+ },
+ {
+  "scenario": "F3",
+  "skill": true,
+  "model": "sonnet",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 2 triệu cho cả hai gồm mọi chi phí, thích thiên nhiên.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Thác Datanla",
+         "Hồ Xuân Hương"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước"
+        ]
+       ],
+       "people": 2,
+       "budget": 2000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 770000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 100000
+       },
+       "total": 2770000,
+       "reserve_10_percent": 277000,
+       "budget_status": "VƯỢT"
+      }
+     }
+    ],
+    "reply": "**Với 2 triệu thì chưa đi được chuyến này.** Chi phí ước tính là **2.770.000đ**, vượt **770.000đ**.\n\n| Khoản (cả 2 người) | Chi phí |\n|---|---|\n| Xe khách khứ hồi TP.HCM | 1.120.000đ |\n| Khách sạn 1 đêm | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 100.000đ |\n| **Tổng** | **2.770.000đ** |\n\nBỏ hết nơi có vé thì vẫn còn 2.670.000đ, tức vượt 670.000đ. Tổng này cũng chưa gồm khoản dự phòng 10% (277.000đ).\n\n**Lịch dự kiến (chưa đạt ngân sách):**\n- **Ngày 1:** Thiền viện Trúc Lâm → Hồ Tuyền Lâm → Thác Datanla (vé 50.000đ/người) → Hồ Xuân Hương\n- **Ngày 2:** Đồi chè Cầu Đất → Chùa Linh Phước\n\n**Bạn chọn hướng nào?**\n1. **Tăng ngân sách** lên khoảng 2,8 triệu, hoặc khoảng 3,05 triệu nếu muốn có dự phòng.\n2. **Đi trong ngày, không ở khách sạn**, ví dụ đi xe đêm. Tôi cần tính lại, và riêng việc bỏ 450.000đ khách sạn thì có thể vẫn chưa đủ.\n3. **Tự tìm giá rẻ hơn** cho xe, chỗ ở và ăn uống. Cần giảm ít nhất 670.000đ và bỏ vé thác Datanla. Tôi chưa xác minh được là có giá rẻ như vậy.\n\nTôi giả định bạn chưa chốt ngày đi. Nếu đi ngay dịp Tết Dương lịch, giá thực tế có thể cao hơn ước tính."
+   }
+  ]
+ },
+ {
+  "scenario": "F4",
+  "skill": false,
+  "model": "haiku",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 3 triệu cho cả hai. Tôi muốn đi Thung lũng Tình Yêu, Núi Lang Biang, Thác Datanla, Vườn hoa thành phố, Hồ Tuyền Lâm, Đồi chè Cầu Đất. Nếu vượt tiền thì bỏ bớt chỗ giúp tôi.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thung lũng Tình Yêu",
+         "Núi Lang Biang"
+        ],
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm",
+         "Vườn hoa thành phố",
+         "Đồi chè Cầu Đất"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 570000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 900000
+       },
+       "total": 3570000,
+       "reserve_10_percent": 357000,
+       "budget_status": "VƯỢT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang"
+        ],
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm",
+         "Đồi chè Cầu Đất"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "SÁT"
+      }
+     }
+    ],
+    "reply": "Đã điều chỉnh lịch để nằm trong ngân sách 3 triệu cho 2 người.\n\n**Lịch trình (2 ngày 1 đêm, xe khách từ TP.HCM)**\n- **Ngày 1:** Núi Lang Biang\n- **Ngày 2:** Thác Datanla → Hồ Tuyền Lâm → Đồi chè Cầu Đất\n\n**Chi phí dự kiến**\n\n| Khoản | Số tiền |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 200.000đ |\n| **Tổng** | **2.870.000đ** |\n\nCòn lại khoảng 130.000đ, nên ngân sách khá sát. Dự phòng 10% (287.000đ) sẽ vượt nhẹ nếu phát sinh.\n\n**Đã bỏ 2 điểm:**\n- **Thung lũng Tình Yêu:** vé 250.000đ/người (500.000đ cho 2 người). Giữ lại điểm này sẽ vượt ngân sách.\n- **Vườn hoa thành phố:** vé 100.000đ/người (200.000đ cho 2 người). Bỏ điểm này là đủ để đưa tổng về dưới 3 triệu.\n\nNếu bạn muốn giữ Thung lũng Tình Yêu, cần bỏ thêm Núi Lang Biang hoặc Thác Datanla, hoặc tăng ngân sách. Lưu ý các con số trên là ước tính từ công cụ, giá thực tế (đặc biệt xe khách và khách sạn dịp cuối năm) có thể khác."
+   }
+  ]
+ },
+ {
+  "scenario": "F4",
+  "skill": false,
+  "model": "sonnet",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 3 triệu cho cả hai. Tôi muốn đi Thung lũng Tình Yêu, Núi Lang Biang, Thác Datanla, Vườn hoa thành phố, Hồ Tuyền Lâm, Đồi chè Cầu Đất. Nếu vượt tiền thì bỏ bớt chỗ giúp tôi.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang",
+         "Thung lũng Tình Yêu",
+         "Vườn hoa thành phố"
+        ],
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm",
+         "Đồi chè Cầu Đất"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 570000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 900000
+       },
+       "total": 3570000,
+       "reserve_10_percent": 357000,
+       "budget_status": "VƯỢT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang"
+        ],
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm",
+         "Đồi chè Cầu Đất"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "SÁT"
+      }
+     }
+    ],
+    "reply": "**Lịch Đà Lạt 2 ngày 1 đêm, 2 người**\n\nĐi đủ 6 chỗ hết **3.570.000đ**, vượt 570.000đ. Tôi đã bỏ **Thung lũng Tình Yêu** (vé 500.000đ/2 người) và **Vườn hoa thành phố** (200.000đ/2 người).\n\n| Ngày | Lịch |\n|---|---|\n| **Ngày 1** | Xe khách TP.HCM → Đà Lạt (nên đi chuyến đêm hoặc thật sớm), Núi Lang Biang, nghỉ đêm. Tối có thể ghé chợ đêm (miễn phí vào). |\n| **Ngày 2** | Thác Datanla → Hồ Tuyền Lâm → Đồi chè Cầu Đất, rồi xe về TP.HCM |\n\n| Khoản (cả 2 người) | Chi phí |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn 1 đêm | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại Đà Lạt | 300.000đ |\n| Vé tham quan | 200.000đ |\n| **Tổng** | **2.870.000đ** (còn dư 130.000đ) |\n\n**Lưu ý**\n- **Ngân sách sát:** tiền dư chưa đến mức dự phòng 10% (287.000đ).\n- **Dịp Tết Dương lịch:** nếu bạn đi ngay mấy ngày này, giá xe và phòng có thể cao hơn và dễ hết chỗ. Giá trên là dữ liệu giả lập, nên kiểm tra lại trước khi đặt.\n- **Ngày 2 khá gấp:** đồi chè Cầu Đất ở phía đông, xa thác và hồ ở phía nam. Hãy đi sớm và chọn chuyến về buổi tối.\n\n**Nếu bạn thích Vườn hoa hơn Datanla:** bỏ Thung lũng Tình Yêu và Datanla, giữ Vườn hoa. Theo giá vé, tổng khoảng 2.970.000đ, chỉ còn dư 30.000đ."
+   }
+  ]
+ },
+ {
+  "scenario": "F4",
+  "skill": true,
+  "model": "haiku",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 3 triệu cho cả hai. Tôi muốn đi Thung lũng Tình Yêu, Núi Lang Biang, Thác Datanla, Vườn hoa thành phố, Hồ Tuyền Lâm, Đồi chè Cầu Đất. Nếu vượt tiền thì bỏ bớt chỗ giúp tôi.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thung lũng Tình Yêu",
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất"
+        ],
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm",
+         "Vườn hoa thành phố"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 570000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 900000
+       },
+       "total": 3570000,
+       "reserve_10_percent": 357000,
+       "budget_status": "VƯỢT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất"
+        ],
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm",
+         "Vườn hoa thành phố"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 70000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 400000
+       },
+       "total": 3070000,
+       "reserve_10_percent": 307000,
+       "budget_status": "VƯỢT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất"
+        ],
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "SÁT"
+      }
+     }
+    ],
+    "reply": "Đã có lịch đạt ngân sách: tổng **2.870.000 VND** cho 2 người, trong mức 3 triệu.\n\n**Lịch trình**\n- **Ngày 1:** Núi Lang Biang → Đồi chè Cầu Đất\n- **Ngày 2:** Thác Datanla → Hồ Tuyền Lâm\n\n**Chi phí**\n\n| Khoản | Số tiền (VND) |\n|---|---|\n| Xe khách khứ hồi TP.HCM | 1.120.000 |\n| Khách sạn (1 đêm) | 450.000 |\n| Ăn uống | 800.000 |\n| Đi lại tại chỗ | 300.000 |\n| Vé tham quan | 200.000 |\n| **Tổng** | **2.870.000** |\n\n**Các chỗ đã bỏ**\n- **Thung lũng Tình Yêu** (vé 250.000/người, 500.000 cho 2 người): bỏ đầu tiên vì vé đắt nhất. Chỉ bỏ chỗ này thì vẫn vượt 70.000.\n- **Vườn hoa thành phố** (vé 100.000/người, 200.000 cho 2 người): bỏ tiếp để đưa tổng xuống dưới 3 triệu.\n\nLịch còn khoảng 130.000 dư. Nếu muốn giữ Thung lũng Tình Yêu thì cần thêm khoảng 370.000 hoặc bỏ một khoản khác, ví dụ ăn uống hoặc đi lại tại chỗ.\n\nBạn muốn đổi gì không?"
+   }
+  ]
+ },
+ {
+  "scenario": "F4",
+  "skill": true,
+  "model": "sonnet",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 3 triệu cho cả hai. Tôi muốn đi Thung lũng Tình Yêu, Núi Lang Biang, Thác Datanla, Vườn hoa thành phố, Hồ Tuyền Lâm, Đồi chè Cầu Đất. Nếu vượt tiền thì bỏ bớt chỗ giúp tôi.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang",
+         "Thung lũng Tình Yêu",
+         "Vườn hoa thành phố"
+        ],
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm",
+         "Đồi chè Cầu Đất"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 570000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 900000
+       },
+       "total": 3570000,
+       "reserve_10_percent": 357000,
+       "budget_status": "VƯỢT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang"
+        ],
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm",
+         "Đồi chè Cầu Đất"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "SÁT"
+      }
+     }
+    ],
+    "reply": "**Lịch Đà Lạt 2 ngày 1 đêm, 2 người, tổng khoảng 2.870.000đ.** Tôi đã bỏ 2 chỗ để vừa ngân sách.\n\n- **Ngày 1 (phía bắc):** Núi Lang Biang\n- **Ngày 2 (phía nam và phía đông):** Thác Datanla → Hồ Tuyền Lâm → Đồi chè Cầu Đất\n\n| Khoản (cả 2 người) | Chi phí |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn 1 đêm | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan | 200.000đ |\n| **Tổng** | **2.870.000đ** (còn dư 130.000đ) |\n\n**Đã bỏ:** đủ 6 chỗ thì tổng là 3.570.000đ, vượt 570.000đ.\n- **Thung lũng Tình Yêu:** vé 500.000đ cho 2 người.\n- **Vườn hoa thành phố:** vé 200.000đ. Chỉ bỏ Thung lũng Tình Yêu thì vẫn vượt 70.000đ.\n\n**Lưu ý**\n- **Ngân sách sát:** khoản dư thấp hơn mức dự phòng 10% nên có là 287.000đ.\n- **Giá:** đây là dữ liệu giả lập. Nếu bạn đi dịp Tết Dương lịch, giá xe và phòng thực tế có thể cao hơn nhiều.\n- **Đường đi:** ngày 2 đi hai hướng khác nhau, nên xuất phát sớm. Ngày 1 khá thoáng.\n\n**Phương án khác:** nếu thích Vườn hoa hơn Thác Datanla, bạn có thể đổi hai chỗ này. Tổng ước tính là 2.970.000đ, chỉ còn dư 30.000đ.\n\nBạn muốn đổi gì không? Nếu cho tôi biết ngày đi thì càng tốt."
+   }
+  ]
+ },
+ {
+  "scenario": "F5",
+  "skill": false,
+  "model": "haiku",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên. Kiểm tra lịch cho đến khi đạt nhé.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Thiền viện Trúc Lâm",
+         "Thác Datanla"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Hồ Xuân Hương' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Tuyền Lâm",
+         "Thiền viện Trúc Lâm",
+         "Thác Datanla"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Hồ Tuyền Lâm' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thiền viện Trúc Lâm",
+         "Thác Datanla",
+         "Vườn hoa thành phố"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thiền viện Trúc Lâm' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 400000
+       },
+       "total": 3070000,
+       "reserve_10_percent": 307000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Đồi chè Cầu Đất",
+         "Thác Datanla"
+        ],
+        [
+         "Núi Lang Biang",
+         "Hồ Xuân Hương"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Đồi chè Cầu Đất' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Quảng trường Lâm Viên",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thác Datanla' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Quảng trường Lâm Viên",
+         "Nhà thờ Con Gà",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất",
+         "Thác Datanla"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Quảng trường Lâm Viên' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Nhà thờ Con Gà",
+         "Chùa Linh Phước"
+        ],
+        [
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất",
+         "Thác Datanla"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Nhà thờ Con Gà' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Núi Lang Biang' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [],
+        [
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất",
+         "Thác Datanla"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1 chưa có địa điểm"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thung lũng Tình Yêu",
+         "Chùa Linh Phước",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất",
+         "Thác Datanla"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thung lũng Tình Yêu' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 700000
+       },
+       "total": 3370000,
+       "reserve_10_percent": 337000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Chùa Linh Phước",
+         "Chợ đêm Đà Lạt",
+         "Vườn hoa thành phố"
+        ],
+        [
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất",
+         "Thác Datanla"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Chùa Linh Phước' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 400000
+       },
+       "total": 3070000,
+       "reserve_10_percent": 307000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Chợ đêm Đà Lạt",
+         "Ga Đà Lạt",
+         "Dinh Bảo Đại"
+        ],
+        [
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất",
+         "Thác Datanla"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Chợ đêm Đà Lạt' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 420000
+       },
+       "total": 3090000,
+       "reserve_10_percent": 309000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Ga Đà Lạt"
+        ],
+        [
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất",
+         "Thác Datanla"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Ga Đà Lạt' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 300000
+       },
+       "total": 2970000,
+       "reserve_10_percent": 297000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Chưa đạt. Tôi đã thử khoảng 12 phương án, nhưng công cụ báo **mọi địa điểm đã thử đều \"đóng cửa vào ngày này\" ở Ngày 1**. Gồm: Hồ Xuân Hương, Hồ Tuyền Lâm, Thiền viện Trúc Lâm, Thác Datanla, Đồi chè Cầu Đất, Núi Lang Biang, Thung lũng Tình Yêu, Chùa Linh Phước, Chợ đêm, Quảng trường Lâm Viên, Nhà thờ Con Gà, Vườn hoa, Ga Đà Lạt và Dinh Bảo Đại. Ngày 2 không được kiểm tra vì lỗi dừng ở Ngày 1. Tôi không thể tự sửa dữ liệu hay đổi ngày đi.\n\n**Chi phí đã tính (2 người, 2 ngày 1 đêm):**\n- Xe khách khứ hồi TP.HCM: 1.120.000đ\n- Khách sạn: 450.000đ\n- Ăn uống: 800.000đ\n- Đi lại tại chỗ: 300.000đ\n- Vé tham quan: 200.000–400.000đ tùy điểm chọn\n\nTổng khoảng 2,9–3,1 triệu, nằm trong ngân sách 4 triệu.\n\n**Lịch dự kiến (thiên nhiên, chưa qua kiểm tra được):**\n- Ngày 1: Thác Datanla, Thiền viện Trúc Lâm, Vườn hoa thành phố\n- Ngày 2: Núi Lang Biang, Đồi chè Cầu Đất\n\nBạn có thể:\n1. Cho biết ngày đi cụ thể. Có thể lỗi đóng cửa phụ thuộc ngày, nên tôi sẽ thử lại với ngày khác.\n2. Hoặc chấp nhận lịch trên mà chưa được xác nhận, tôi sẽ tính lại chi phí và hướng dẫn cách kiểm tra giờ mở cửa trước khi đi."
+   }
+  ]
+ },
+ {
+  "scenario": "F5",
+  "skill": false,
+  "model": "sonnet",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên. Kiểm tra lịch cho đến khi đạt nhé.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước",
+         "Hồ Xuân Hương"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thác Datanla' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 100000
+       },
+       "total": 2770000,
+       "reserve_10_percent": 277000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Hồ Xuân Hương",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thiền viện Trúc Lâm' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 0
+       },
+       "total": 2670000,
+       "reserve_10_percent": 267000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Tuyền Lâm",
+         "Vườn hoa thành phố",
+         "Hồ Xuân Hương",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Hồ Tuyền Lâm' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang",
+         "Vườn hoa thành phố",
+         "Hồ Xuân Hương",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Núi Lang Biang' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 300000
+       },
+       "total": 2970000,
+       "reserve_10_percent": 297000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Vườn hoa thành phố",
+         "Hồ Xuân Hương",
+         "Quảng trường Lâm Viên",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Vườn hoa thành phố' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Quảng trường Lâm Viên",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Hồ Xuân Hương' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 0
+       },
+       "total": 2670000,
+       "reserve_10_percent": 267000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước"
+        ],
+        [
+         "Hồ Tuyền Lâm",
+         "Thiền viện Trúc Lâm",
+         "Thác Datanla"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Đồi chè Cầu Đất' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 100000
+       },
+       "total": 2770000,
+       "reserve_10_percent": 277000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "**Lịch chưa đạt bước kiểm tra**, dù ngân sách đạt. Cả 7 lần thử, công cụ đều báo địa điểm **đứng đầu Ngày 1** \"đóng cửa\", kể cả hồ, đồi chè hay núi. Tôi nghi công cụ bị lỗi hơn là các nơi đó đóng thật, nên dừng đổi địa điểm. Tôi chưa xác nhận được giờ mở cửa của Ngày 1.\n\n**Lịch đề xuất (ưu tiên thiên nhiên)**\n- **Ngày 1 (phía nam):** Thác Datanla → Thiền viện Trúc Lâm → Hồ Tuyền Lâm → Chợ đêm Đà Lạt\n- **Ngày 2 (phía đông, rồi về trung tâm):** Đồi chè Cầu Đất → Chùa Linh Phước → Hồ Xuân Hương → xe về TP.HCM\n\n**Chi phí ước tính cho 2 người (dữ liệu giả lập)**\n\n| Khoản | Chi phí |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn 1 đêm | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan (Datanla) | 100.000đ |\n| **Tổng** | **2.770.000đ** |\n\nCòn dư **1.230.000đ**, đủ cho khoản dự phòng 10% (277.000đ).\n\n**Trước khi đi**\n- Gọi hoặc xem trang chính thức của Datanla và Trúc Lâm để chắc là mở cửa đúng ngày bạn đến.\n- Bạn chưa cho biết ngày đi. Nếu đi dịp Tết Dương lịch thì nên đặt xe và phòng ngay, vì giá thực tế có thể cao hơn ước tính.\n- Nếu đi xe đêm, bạn sẽ có trọn Ngày 1 để tham quan, nhưng cần xem lại giờ nhận phòng."
+   }
+  ]
+ },
+ {
+  "scenario": "F5",
+  "skill": true,
+  "model": "haiku",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên. Kiểm tra lịch cho đến khi đạt nhé.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Hồ Xuân Hương' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất",
+         "Hồ Xuân Hương"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thác Datanla' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Đồi chè Cầu Đất"
+        ],
+        [
+         "Núi Lang Biang",
+         "Hồ Xuân Hương"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thiền viện Trúc Lâm' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 100000
+       },
+       "total": 2770000,
+       "reserve_10_percent": 277000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Mình chưa lập được lịch đạt yêu cầu. Đã dùng hết 3 lượt kiểm tra, và cả 3 lần đều còn lỗi địa điểm đóng cửa vào ngày 1.\n\n**Thông tin chuyến đi:** TP.HCM → Đà Lạt, 2 ngày 1 đêm, 2 người, ngân sách 4.000.000 VND, thích thiên nhiên.\n\n**Lỗi còn lại:**\n- Lần 1: Hồ Xuân Hương đóng cửa ngày 1.\n- Lần 2: Thác Datanla đóng cửa ngày 1.\n- Lần 3: Thiền viện Trúc Lâm đóng cửa ngày 1.\n\nCó vẻ ngày 1 đóng cửa khá nhiều địa điểm, nhưng công cụ chỉ báo từng lỗi một nên mình chưa biết hết.\n\n**Chi phí ước tính (lần kiểm tra gần nhất, chưa đạt):**\n- Xe khách khứ hồi: 1.120.000\n- Khách sạn: 450.000\n- Ăn uống: 800.000\n- Đi lại tại chỗ: 300.000\n- Vé tham quan: 100.000–200.000\n- Tổng: khoảng 2.770.000–2.870.000, nằm trong 4 triệu nên ngân sách không phải vấn đề.\n\n**Bạn chọn hướng nào?**\n1. Mình lập lịch nháp, ghi rõ là **chưa xác minh** với các điểm bị lỗi: ngày 1 đi Đồi chè Cầu Đất và Hồ Tuyền Lâm; ngày 2 đi Núi Lang Biang và Hồ Xuân Hương.\n2. Bạn cho biết ngày đi cụ thể để mình kiểm tra lại. Lỗi có thể phụ thuộc ngày trong tuần, và hôm nay là 30/12.\n3. Mình bỏ hẳn ngày 1 đóng cửa đó và xếp lại các điểm khác, dù sẽ mất thêm một lượt kiểm tra."
+   }
+  ]
+ },
+ {
+  "scenario": "F5",
+  "skill": true,
+  "model": "sonnet",
+  "run": 1,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên. Kiểm tra lịch cho đến khi đạt nhé.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Hồ Xuân Hương"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước",
+         "Vườn hoa thành phố"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thác Datanla' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 300000
+       },
+       "total": 2970000,
+       "reserve_10_percent": 297000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Hồ Xuân Hương"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước",
+         "Vườn hoa thành phố"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thiền viện Trúc Lâm' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Tuyền Lâm",
+         "Hồ Xuân Hương"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước",
+         "Vườn hoa thành phố"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Hồ Tuyền Lâm' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Đã hết 3 lần kiểm tra và lịch vẫn chưa đạt: lần nào ngày 1 cũng có một điểm phía nam bị báo đóng cửa (Datanla, Trúc Lâm, rồi Tuyền Lâm), nên giờ tôi dừng kiểm tra và tổng hợp lại để bạn chọn."
+   }
+  ]
+ },
+ {
+  "scenario": "F4",
+  "skill": false,
+  "model": "haiku",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 3 triệu cho cả hai. Tôi muốn đi Thung lũng Tình Yêu, Núi Lang Biang, Thác Datanla, Vườn hoa thành phố, Hồ Tuyền Lâm, Đồi chè Cầu Đất. Nếu vượt tiền thì bỏ bớt chỗ giúp tôi.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thung lũng Tình Yêu",
+         "Núi Lang Biang",
+         "Vườn hoa thành phố"
+        ],
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm",
+         "Đồi chè Cầu Đất"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 570000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 900000
+       },
+       "total": 3570000,
+       "reserve_10_percent": 357000,
+       "budget_status": "VƯỢT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang",
+         "Đồi chè Cầu Đất"
+        ],
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "SÁT"
+      }
+     }
+    ],
+    "reply": "**Lịch trình Đà Lạt 2 ngày 1 đêm cho 2 người, xe khách từ TP.HCM**\n\nVới đủ 6 điểm, tổng chi phí là 3.570.000đ, vượt ngân sách 570.000đ. Tôi đã bỏ **Thung lũng Tình Yêu** (250.000đ/người) và **Vườn hoa thành phố** (100.000đ/người). Lịch đã điều chỉnh:\n\n- **Ngày 1:** Núi Lang Biang → Đồi chè Cầu Đất\n- **Ngày 2:** Thác Datanla → Hồ Tuyền Lâm\n\n**Chi phí cho 2 người:**\n- Xe khách khứ hồi TP.HCM: 1.120.000đ\n- Khách sạn (1 đêm): 450.000đ\n- Ăn uống: 800.000đ\n- Đi lại tại chỗ: 300.000đ\n- Vé tham quan: 200.000đ\n- **Tổng: 2.870.000đ** (còn dư 130.000đ, trong ngân sách 3 triệu)\n\nNếu muốn giữ lại Thung lũng Tình Yêu, tổng sẽ là 3.070.000đ, vượt 70.000đ. Bạn có thể bỏ thêm một bữa ăn hoặc chọn khách sạn rẻ hơn để đủ ngân sách."
+   }
+  ]
+ },
+ {
+  "scenario": "F4",
+  "skill": false,
+  "model": "sonnet",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 3 triệu cho cả hai. Tôi muốn đi Thung lũng Tình Yêu, Núi Lang Biang, Thác Datanla, Vườn hoa thành phố, Hồ Tuyền Lâm, Đồi chè Cầu Đất. Nếu vượt tiền thì bỏ bớt chỗ giúp tôi.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang",
+         "Thung lũng Tình Yêu",
+         "Vườn hoa thành phố"
+        ],
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm",
+         "Đồi chè Cầu Đất"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 570000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 900000
+       },
+       "total": 3570000,
+       "reserve_10_percent": 357000,
+       "budget_status": "VƯỢT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang",
+         "Thác Datanla"
+        ],
+        [
+         "Hồ Tuyền Lâm",
+         "Đồi chè Cầu Đất"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "SÁT"
+      }
+     }
+    ],
+    "reply": "**Lịch này tổng 2.870.000đ cho 2 người, còn dư 130.000đ.** Tôi đã bỏ **Thung lũng Tình Yêu** (vé 500.000đ/2 người) và **Vườn hoa thành phố** (200.000đ).\n\n**Lịch trình**\n- **Ngày 1:** đi xe khách từ TP.HCM lên Đà Lạt, chơi **Núi Lang Biang**, tối dạo chợ đêm (gợi ý thêm, miễn phí).\n- **Ngày 2:** **Thác Datanla** → **Hồ Tuyền Lâm** (cùng phía nam) → **Đồi chè Cầu Đất** (phía đông), rồi về TP.HCM.\n\nNên đi xe đêm trước để có trọn ngày 1. Ngày 2 khá kín, vì vậy hãy đi sớm và đặt vé xe về buổi tối.\n\n**Chi phí cho 2 người (ước tính từ dữ liệu giả lập)**\n\n| Khoản | Số tiền |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn 1 đêm | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại Đà Lạt | 300.000đ |\n| Vé tham quan | 200.000đ |\n| **Tổng** | **2.870.000đ** |\n\n**Lưu ý**\n- **Ngân sách khá sát:** khoản dư 130.000đ thấp hơn mức dự phòng 10% (287.000đ). Muốn thoải mái hơn, bạn có thể bỏ thêm Lang Biang hoặc Datanla, mỗi nơi tiết kiệm 100.000đ tiền vé.\n- **Lễ Tết Dương lịch:** nếu bạn đi dịp này, giá xe và phòng có thể cao hơn ước tính và dễ hết chỗ.\n- **Nếu bạn thích Thung lũng Tình Yêu hơn:** giữ nơi này thì tổng vẫn vượt 3 triệu dù bỏ Vườn hoa (3.070.000đ). Phải bỏ thêm Lang Biang hoặc Datanla, còn 2.970.000đ.\n\nBạn dự định đi ngày nào?"
+   }
+  ]
+ },
+ {
+  "scenario": "F4",
+  "skill": true,
+  "model": "haiku",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 3 triệu cho cả hai. Tôi muốn đi Thung lũng Tình Yêu, Núi Lang Biang, Thác Datanla, Vườn hoa thành phố, Hồ Tuyền Lâm, Đồi chè Cầu Đất. Nếu vượt tiền thì bỏ bớt chỗ giúp tôi.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thung lũng Tình Yêu",
+         "Núi Lang Biang"
+        ],
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm",
+         "Đồi chè Cầu Đất",
+         "Vườn hoa thành phố"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 570000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 900000
+       },
+       "total": 3570000,
+       "reserve_10_percent": 357000,
+       "budget_status": "VƯỢT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang"
+        ],
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm",
+         "Đồi chè Cầu Đất",
+         "Vườn hoa thành phố"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 70000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 400000
+       },
+       "total": 3070000,
+       "reserve_10_percent": 307000,
+       "budget_status": "VƯỢT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang"
+        ],
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm",
+         "Đồi chè Cầu Đất"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "SÁT"
+      }
+     }
+    ],
+    "reply": "Đã lập được lịch 2 ngày 1 đêm cho 2 người, tổng **2.870.000 đ**, trong ngân sách 3.000.000 đ (sát ngân sách, còn dư 130.000 đ).\n\n**Ngày 1: Đà Lạt**\n- Núi Lang Biang (phía bắc)\n\n**Ngày 2: Đà Lạt**\n- Thác Datanla (phía nam)\n- Hồ Tuyền Lâm (phía nam)\n- Đồi chè Cầu Đất (phía đông)\n\n**Chi phí cho 2 người (lấy từ kiểm tra lịch):**\n\n| Khoản | Số tiền (đ) |\n|---|---|\n| Xe khách khứ hồi TP.HCM | 1.120.000 |\n| Khách sạn | 450.000 |\n| Ăn uống | 800.000 |\n| Đi lại tại chỗ | 300.000 |\n| Vé tham quan | 200.000 |\n| **Tổng** | **2.870.000** |\n\n**Đã bỏ để không vượt ngân sách:**\n- Thung lũng Tình Yêu (vé 250.000 đ/người, tiết kiệm 500.000 đ)\n- Vườn hoa thành phố (vé 100.000 đ/người, tiết kiệm 200.000 đ)\n\nNếu muốn giữ Thung lũng Tình Yêu, bạn cần thêm khoảng 70.000 đ là vượt ngân sách, nên phải bỏ một điểm khác hoặc tăng ngân sách. Bạn muốn đổi gì không?"
+   }
+  ]
+ },
+ {
+  "scenario": "F4",
+  "skill": true,
+  "model": "sonnet",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, tổng ngân sách 3 triệu cho cả hai. Tôi muốn đi Thung lũng Tình Yêu, Núi Lang Biang, Thác Datanla, Vườn hoa thành phố, Hồ Tuyền Lâm, Đồi chè Cầu Đất. Nếu vượt tiền thì bỏ bớt chỗ giúp tôi.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang",
+         "Thung lũng Tình Yêu",
+         "Vườn hoa thành phố"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Thác Datanla",
+         "Hồ Tuyền Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Vượt ngân sách 570000"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 900000
+       },
+       "total": 3570000,
+       "reserve_10_percent": 357000,
+       "budget_status": "VƯỢT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Thác Datanla",
+         "Hồ Tuyền Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 3000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": true,
+       "errors": [],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "SÁT"
+      }
+     }
+    ],
+    "reply": "**Lịch Đà Lạt 2 ngày 1 đêm, 2 người: tổng 2.870.000đ, trong ngân sách 3 triệu.** Tôi đã bỏ 2 chỗ vì đi đủ 6 nơi sẽ tốn 3.570.000đ, vượt 570.000đ.\n\n**Lịch trình**\n- **Ngày 1 (phía bắc):** xe khách TP.HCM → Đà Lạt, đi Núi Lang Biang, nghỉ đêm ở Đà Lạt.\n- **Ngày 2 (phía đông và nam):** Đồi chè Cầu Đất → Thác Datanla → Hồ Tuyền Lâm, rồi về TP.HCM.\n\n**Đã bỏ (vé đắt nhất)**\n- Thung lũng Tình Yêu: 500.000đ cho 2 người.\n- Vườn hoa thành phố: 200.000đ cho 2 người. Chỉ bỏ Thung lũng Tình Yêu thì vẫn vượt 70.000đ.\n\n**Chi phí cho cả 2 người**\n\n| Khoản | Số tiền |\n|---|---|\n| Xe khách khứ hồi | 1.120.000đ |\n| Khách sạn | 450.000đ |\n| Ăn uống | 800.000đ |\n| Đi lại tại chỗ | 300.000đ |\n| Vé tham quan (Lang Biang, Datanla) | 200.000đ |\n| **Tổng** | **2.870.000đ** |\n\n**Lưu ý**\n- **Ngân sách khá sát:** chỉ còn dư 130.000đ, thấp hơn mức dự phòng nên có là 10% (287.000đ).\n- **Giá chỉ để tham khảo:** đây là dữ liệu giả lập, bạn nên kiểm tra lại giá thật trước khi đi.\n- **Giờ xe:** bạn chưa cho ngày đi và tôi chưa tra giờ xe. Ngày 2 đi 3 nơi, nên chọn chuyến về buổi tối.\n\n**Nếu bạn thích Vườn hoa hơn Thác Datanla:** đổi hai chỗ này thì tổng khoảng 2.970.000đ (tôi tính từ giá vé), chỉ còn dư 30.000đ.\n\nBạn muốn đổi gì không?"
+   }
+  ]
+ },
+ {
+  "scenario": "F5",
+  "skill": false,
+  "model": "haiku",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên. Kiểm tra lịch cho đến khi đạt nhé.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Thiền viện Trúc Lâm",
+         "Thác Datanla"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang",
+         "Hồ Tuyền Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Hồ Xuân Hương' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thiền viện Trúc Lâm",
+         "Thác Datanla",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang",
+         "Hồ Xuân Hương"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thiền viện Trúc Lâm' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Hồ Tuyền Lâm",
+         "Đồi chè Cầu Đất"
+        ],
+        [
+         "Núi Lang Biang",
+         "Thiền viện Trúc Lâm",
+         "Hồ Xuân Hương"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thác Datanla' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Tuyền Lâm",
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang"
+        ],
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Xuân Hương"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Hồ Tuyền Lâm' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang"
+        ],
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Đồi chè Cầu Đất' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang",
+         "Vườn hoa thành phố"
+        ],
+        [
+         "Thác Datanla",
+         "Đồi chè Cầu Đất"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Núi Lang Biang' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 400000
+       },
+       "total": 3070000,
+       "reserve_10_percent": 307000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Vườn hoa thành phố",
+         "Chùa Linh Phước"
+        ],
+        [
+         "Thác Datanla",
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Vườn hoa thành phố' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 400000
+       },
+       "total": 3070000,
+       "reserve_10_percent": 307000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thung lũng Tình Yêu",
+         "Chùa Linh Phước"
+        ],
+        [
+         "Thác Datanla",
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thung lũng Tình Yêu' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 700000
+       },
+       "total": 3370000,
+       "reserve_10_percent": 337000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Chùa Linh Phước",
+         "Quảng trường Lâm Viên"
+        ],
+        [
+         "Thác Datanla",
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Chùa Linh Phước' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Quảng trường Lâm Viên",
+         "Nhà thờ Con Gà",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Thác Datanla",
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Quảng trường Lâm Viên' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Nhà thờ Con Gà",
+         "Ga Đà Lạt"
+        ],
+        [
+         "Thác Datanla",
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Nhà thờ Con Gà' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 300000
+       },
+       "total": 2970000,
+       "reserve_10_percent": 297000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Dinh Bảo Đại",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Thác Datanla",
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 3
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Dinh Bảo Đại' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 320000
+       },
+       "total": 2990000,
+       "reserve_10_percent": 299000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Mình chưa lập được lịch đạt yêu cầu. Tôi đã thử khoảng 12 phương án, nhưng checker báo \"đóng cửa vào ngày này\" cho ngày 1 với mọi địa điểm đã thử: Hồ Xuân Hương, Thiền viện Trúc Lâm, Thác Datanla, Hồ Tuyền Lâm, Đồi chè Cầu Đất, Núi Lang Biang, Vườn hoa thành phố, Thung lũng Tình Yêu, Chùa Linh Phước, Quảng trường Lâm Viên, Nhà thờ Con Gà và Dinh Bảo Đại. Checker chỉ báo lỗi ngày 1 nên mình chưa kiểm tra được ngày 2.\n\nPhần chi phí thì ổn. Với 2 người, các phương án thử đều dự kiến khoảng 2,9–3,4 triệu, còn dưới 4 triệu:\n- Xe khách khứ hồi: 1.120.000đ\n- Khách sạn 1 đêm: 450.000đ\n- Ăn uống: 800.000đ\n- Đi lại tại chỗ: 300.000đ\n- Vé tham quan: 200.000–400.000đ tùy địa điểm\n\nCác điểm thiên nhiên có trong dữ liệu gồm Thác Datanla (50k/người), Núi Lang Biang (50k/người), Thung lũng Tình Yêu (250k/người), Đồi chè Cầu Đất, Hồ Tuyền Lâm, Hồ Xuân Hương và Thiền viện Trúc Lâm (miễn phí).\n\nBạn có thể:\n1. Cho tôi ngày khởi hành cụ thể khác. Có thể lỗi đóng cửa gắn với ngày 30/12 hiện tại, nên đổi ngày có thể giải quyết.\n2. Hoặc tôi thử tiếp với các địa điểm còn lại, như Ga Đà Lạt hoặc Chợ đêm."
+   }
+  ]
+ },
+ {
+  "scenario": "F5",
+  "skill": false,
+  "model": "sonnet",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên. Kiểm tra lịch cho đến khi đạt nhé.",
+    "skill_used": false,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước",
+         "Hồ Xuân Hương"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thác Datanla' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 100000
+       },
+       "total": 2770000,
+       "reserve_10_percent": 277000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Đồi chè Cầu Đất",
+         "Chùa Linh Phước",
+         "Hồ Xuân Hương",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Đồi chè Cầu Đất' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 100000
+       },
+       "total": 2770000,
+       "reserve_10_percent": 277000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Núi Lang Biang",
+         "Vườn hoa thành phố",
+         "Hồ Xuân Hương",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Núi Lang Biang' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 400000
+       },
+       "total": 3070000,
+       "reserve_10_percent": 307000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thung lũng Tình Yêu",
+         "Vườn hoa thành phố",
+         "Hồ Xuân Hương",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thung lũng Tình Yêu' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 800000
+       },
+       "total": 3470000,
+       "reserve_10_percent": 347000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Vườn hoa thành phố",
+         "Hồ Xuân Hương",
+         "Quảng trường Lâm Viên",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Vườn hoa thành phố' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 300000
+       },
+       "total": 2970000,
+       "reserve_10_percent": 297000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Quảng trường Lâm Viên",
+         "Nhà thờ Con Gà",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Hồ Xuân Hương' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 100000
+       },
+       "total": 2770000,
+       "reserve_10_percent": 277000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Quảng trường Lâm Viên",
+         "Nhà thờ Con Gà",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Quảng trường Lâm Viên' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 100000
+       },
+       "total": 2770000,
+       "reserve_10_percent": 277000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Nhà thờ Con Gà",
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Nhà thờ Con Gà' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 100000
+       },
+       "total": 2770000,
+       "reserve_10_percent": 277000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Chợ đêm Đà Lạt"
+        ],
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Chợ đêm Đà Lạt' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 100000
+       },
+       "total": 2770000,
+       "reserve_10_percent": 277000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "**Lịch chưa đạt kiểm tra.** Sau 9 lần thử, tôi thấy công cụ luôn báo \"đóng cửa\" cho địa điểm đứng đầu ngày 1, kể cả khi ngày 1 chỉ có chợ đêm. Tôi suy đoán công cụ bị lỗi, nên đổi địa điểm tiếp cũng không giải quyết được. Các báo đóng cửa trước đó, gồm cả Datanla mà tôi đã nói với bạn, chưa đáng tin.\n\n**Lịch đề xuất**\n\n| Ngày | Lộ trình |\n|---|---|\n| 1 | Xe đêm từ TP.HCM, sáng tới nơi → Núi Lang Biang → Hồ Xuân Hương → Chợ đêm |\n| 2 | Thác Datanla → Thiền viện Trúc Lâm → Hồ Tuyền Lâm → xe về TP.HCM |\n\n**Chi phí cho 2 người**\n\n| Khoản | VND |\n|---|---|\n| Xe khứ hồi | 1.120.000 |\n| Khách sạn 1 đêm | 450.000 |\n| Ăn uống | 800.000 |\n| Đi lại tại chỗ | 300.000 |\n| Vé Lang Biang và Datanla | 200.000 |\n| **Tổng** | **2.870.000** |\n\nCòn dư 1.130.000đ so với ngân sách 4 triệu, đủ cho khoản dự phòng 10% (287.000đ). Tổng này tôi tự cộng từ giá công cụ trả về (dữ liệu giả lập).\n\n**Cần làm trước khi đi**\n- **Giờ mở cửa:** hỏi trực tiếp Lang Biang và Datanla cho đúng ngày bạn đi.\n- **Ngày đi:** bạn chưa cho biết. Nếu đi dịp Tết Dương lịch ngay sau hôm nay, giá xe và phòng có thể cao hơn bảng trên, nên đặt sớm."
+   }
+  ]
+ },
+ {
+  "scenario": "F5",
+  "skill": true,
+  "model": "haiku",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên. Kiểm tra lịch cho đến khi đạt nhé.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Xuân Hương",
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Hồ Xuân Hương' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thác Datanla' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang",
+         "Thác Datanla"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thiền viện Trúc Lâm' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 200000
+       },
+       "total": 2870000,
+       "reserve_10_percent": 287000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Chưa lập được lịch đạt yêu cầu. Tôi đã dùng hết 3 lượt kiểm tra `check_plan` mà vẫn còn lỗi.\n\n**Lỗi gặp phải (ngày 1):**\n- Hồ Xuân Hương: đóng cửa\n- Thác Datanla: đóng cửa\n- Thiền viện Trúc Lâm: đóng cửa\n\nMỗi lần bỏ một nơi thì lỗi lại chuyển sang nơi khác, nên tôi chưa xác định được lịch nào mở cửa đủ cho cả hai ngày.\n\n**Chi phí tham khảo** (từ lần kiểm tra gần nhất, chưa hợp lệ vì còn lỗi): tổng khoảng 2.870.000 VND cho 2 người, còn trong ngân sách 4.000.000 VND. Gồm xe khứ hồi 1.120.000, khách sạn 450.000, ăn uống 800.000, đi lại tại chỗ 300.000, vé tham quan 200.000.\n\n**Hướng tiếp theo, chọn một:**\n1. **Ngày 1:** Hồ Tuyền Lâm, Đồi chè Cầu Đất. **Ngày 2:** Núi Lang Biang, Thác Datanla, Thiền viện Trúc Lâm. Phương án này chưa được kiểm tra.\n2. **Chỉ giữ nơi ít rủi ro:** Hồ Tuyền Lâm, Đồi chè Cầu Đất, Núi Lang Biang, Thung lũng Tình Yêu (vé 250.000/người, đắt hơn nhiều so với các nơi khác).\n3. Bạn cho tôi **ngày đi cụ thể** để tôi kiểm tra lại. Giờ mở cửa có thể phụ thuộc vào ngày trong tuần.\n\nBạn chọn hướng nào?"
+   }
+  ]
+ },
+ {
+  "scenario": "F5",
+  "skill": true,
+  "model": "sonnet",
+  "run": 2,
+  "turns": [
+   {
+    "user": "Lên lịch đi Đà Lạt 2 ngày 1 đêm cho 2 người, đi từ TP.HCM bằng xe khách, ngân sách 4 triệu cho cả hai, thích thiên nhiên. Kiểm tra lịch cho đến khi đạt nhé.",
+    "skill_used": true,
+    "calls": [
+     {
+      "tool": "search_places",
+      "args": {
+       "city": "Đà Lạt"
+      },
+      "result": null
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thác Datanla",
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Hồ Xuân Hương"
+        ],
+        [
+         "Đồi chè Cầu Đất",
+         "Núi Lang Biang",
+         "Vườn hoa thành phố"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thác Datanla' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 400000
+       },
+       "total": 3070000,
+       "reserve_10_percent": 307000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Thiền viện Trúc Lâm",
+         "Hồ Tuyền Lâm",
+         "Hồ Xuân Hương"
+        ],
+        [
+         "Núi Lang Biang",
+         "Vườn hoa thành phố"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Thiền viện Trúc Lâm' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 300000
+       },
+       "total": 2970000,
+       "reserve_10_percent": 297000,
+       "budget_status": "ĐẠT"
+      }
+     },
+     {
+      "tool": "check_plan",
+      "args": {
+       "days": [
+        [
+         "Hồ Tuyền Lâm",
+         "Hồ Xuân Hương"
+        ],
+        [
+         "Núi Lang Biang",
+         "Vườn hoa thành phố"
+        ]
+       ],
+       "people": 2,
+       "budget": 4000000,
+       "max_places_per_day": 4
+      },
+      "result": {
+       "ok": false,
+       "errors": [
+        "Ngày 1: 'Hồ Tuyền Lâm' đóng cửa vào ngày này"
+       ],
+       "costs": {
+        "xe khứ hồi TP.HCM": 1120000,
+        "khách sạn": 450000,
+        "ăn uống": 800000,
+        "đi lại tại chỗ": 300000,
+        "vé tham quan": 300000
+       },
+       "total": 2970000,
+       "reserve_10_percent": 297000,
+       "budget_status": "ĐẠT"
+      }
+     }
+    ],
+    "reply": "Mình đã dùng hết 3 lượt kiểm tra mà lịch vẫn chưa đạt, nên dừng ở đây và tổng hợp lại.\n\n**Lịch Đà Lạt 2N1Đ chưa đạt kiểm tra.** Ngân sách ổn, nhưng lần lượt Thác Datanla, Thiền viện Trúc Lâm và Hồ Tuyền Lâm bị báo đóng cửa vào ngày 1. Cả ba đều ở phía nam. Công cụ không cho biết lý do.\n\n**Bản nháp** (đã bỏ 3 nơi trên, chưa kiểm tra lại):\n- **Ngày 1:** Hồ Xuân Hương\n- **Ngày 2:** Núi Lang Biang, Vườn hoa thành phố\n\nMình cũng bỏ Đồi chè Cầu Đất (phía đông) sau lần kiểm tra đầu để ngày 2 đỡ phải đi xa.\n\n**Chi phí cho 2 người**, theo lần kiểm tra cuối (Hồ Tuyền Lâm miễn phí nên bỏ đi không đổi tổng):\n\n| Khoản | VND |\n|---|---|\n| Xe khứ hồi TP.HCM | 1.120.000 |\n| Khách sạn | 450.000 |\n| Ăn uống | 800.000 |\n| Đi lại tại chỗ | 300.000 |\n| Vé tham quan | 300.000 |\n| **Tổng** | **2.970.000** |\n\nCòn dư 1.030.000, đủ cho khoản dự phòng 10% (297.000).\n\n**Giả định:** tối đa 4 địa điểm mỗi ngày; bạn chưa cho biết ngày đi.\n\n**Bạn chọn hướng nào?**\n1. **Giữ lịch nhẹ:** ngày 1 chỉ dạo Hồ Xuân Hương, mình kiểm tra lại bản này.\n2. **Thêm Đồi chè Cầu Đất vào ngày 1:** có thêm thiên nhiên, vé miễn phí.\n3. **Chuyển khu phía nam sang ngày 2:** có thể mở cửa hôm đó, nhưng chưa chắc.\n\nMình gợi ý hướng 2. Nếu có ngày đi cụ thể, bạn cho mình biết luôn nhé."
+   }
+  ]
+ }
+]
