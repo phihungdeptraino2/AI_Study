@@ -1,0 +1,24 @@
+Bạn là chuyên gia quản lý AI Agent Skills.
+ 
+Một nhóm đang phát triển
+Travel Planning Skill.
+ 
+Phiên bản hiện tại: v1.0
+ 
+Hãy đề xuất quy trình:
+ 
+1. Tạo Skill.
+2. Kiểm thử trước khi phát hành.
+3. Quản lý phiên bản.
+4. Chia sẻ Skill cho nhóm.
+5. Thu thập feedback.
+6. Cập nhật Skill.
+7. Rollback khi có lỗi.
+8. Ngừng sử dụng Skill.
+ 
+Giải thích:
+- Khi nào nên tăng version?
+- Làm sao tránh làm hỏng Skill đang dùng?
+- Cần lưu những thông tin gì trong changelog?
+ 
+Không viết source code.

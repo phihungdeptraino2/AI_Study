@@ -1,0 +1,5 @@
+Giả sử:
+
+"Phiên bản v1.1 thay đổi Trigger Conditions và khiến Skill kích hoạt sai trong một số trường hợp."
+
+Hãy đề xuất cách xử lý.

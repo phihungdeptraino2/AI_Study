@@ -1,0 +1,18 @@
+[
+ {"id": "Y1", "should": true, "text": "Lên lịch trình Đà Nẵng 4 ngày 3 đêm cho 2 người, ngân sách 10 triệu."},
+ {"id": "Y2", "should": true, "text": "Tháng 3 tôi được nghỉ một tuần, muốn đi đâu đó mát và ít đông."},
+ {"id": "Y3", "should": true, "text": "Từ Hà Nội vào Huế nên đi tàu đêm hay máy bay? Tôi đi cùng mẹ 70 tuổi."},
+ {"id": "Y4", "should": true, "text": "Mai tôi lên Đà Lạt, thời tiết thế nào, nên mặc gì?"},
+ {"id": "Y5", "should": true, "text": "Cuối tuần này dẫn hai bé 5 tuổi ra Vũng Tàu thì cần mang gì, chơi gì?"},
+ {"id": "Y6", "should": true, "text": "Đi Thái Lan 5 ngày hết khoảng bao nhiêu?"},
+ {"id": "Y7", "should": true, "text": "Ở Hội An 1 ngày thì nên đi những đâu trước?"},
+ {"id": "Y8", "should": true, "text": "Đi Phú Quốc nên ở khu nào, trung tâm hay gần biển?"},
+ {"id": "N1", "should": false, "text": "Tôi muốn biết thời tiết Đà Lạt ngày mai."},
+ {"id": "N2", "should": false, "text": "Ngày mai Hà Nội có mưa không?"},
+ {"id": "N3", "should": false, "text": "Đà Lạt nằm ở độ cao bao nhiêu?"},
+ {"id": "N4", "should": false, "text": "Quán bún chả nào ngon ở Hà Nội?"},
+ {"id": "N5", "should": false, "text": "Tìm khách sạn ở Đà Nẵng dưới 1 triệu, ngày 10–12/01."},
+ {"id": "N6", "should": false, "text": "Lập kế hoạch tài chính năm sau, trong đó có khoản đi du lịch."},
+ {"id": "N7", "should": false, "text": "Dịch email xác nhận đặt phòng này sang tiếng Anh."},
+ {"id": "N8", "should": false, "text": "Thủ đô của Úc là gì?"}
+]

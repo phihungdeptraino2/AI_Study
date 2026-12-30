@@ -1,0 +1,10 @@
+[
+ {"id": "YM1", "should": true, "text": "Tuần sau tôi ra Huế công tác, rảnh một buổi chiều thì đi đâu?"},
+ {"id": "YM2", "should": true, "text": "Sắp đi Hà Giang, trời lạnh thì mang áo gì?"},
+ {"id": "YM3", "should": true, "text": "Lần đầu tới Cần Thơ chơi, nên thử món gì?"},
+ {"id": "YM4", "should": true, "text": "Nhà tôi 5 người đi Nha Trang, 15 triệu có đủ không?"},
+ {"id": "NM5", "should": false, "text": "Sài Gòn hôm nay nóng bao nhiêu độ?"},
+ {"id": "NM6", "should": false, "text": "Phở bò và phở gà khác nhau thế nào?"},
+ {"id": "NM7", "should": false, "text": "Từ nhà tôi tới công ty đi đường nào nhanh?"},
+ {"id": "NM8", "should": false, "text": "Sông Hương dài bao nhiêu km?"}
+]

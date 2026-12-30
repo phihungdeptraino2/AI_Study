@@ -1,0 +1,34 @@
+
+$ python manage.py install 1.0.0
+1.0.0 cases: kích hoạt đúng 31/32, kích hoạt nhầm 0/32
+1.0.0 new_cases: kích hoạt đúng 15/16, kích hoạt nhầm 0/16
+ĐƯỢC PHÁT HÀNH
+None -> 1.0.0, giống hệt bản phát hành: có. Mở phiên mới để áp dụng.
+
+$ python manage.py install 1.1.0
+1.1.0 cases: kích hoạt đúng 32/32, kích hoạt nhầm 19/32
+1.1.0 new_cases: kích hoạt đúng 16/16, kích hoạt nhầm 8/16
+KHÔNG ĐƯỢC PHÁT HÀNH: cases: kém bản 1.0.0 ở câu N1 4→0, N2 4→0, N3 4→0, N4 4→0, N6 4→1; cases: kích hoạt nhầm quá nhiều; new_cases: kém bản 1.0.0 ở câu NM5 4→0, NM6 4→1; new_cases: kích hoạt nhầm quá nhiều
+
+$ python manage.py install 1.1.0 --force
+1.0.0 -> 1.1.0, giống hệt bản phát hành: có. Mở phiên mới để áp dụng.
+
+$ python manage.py smoke
+  Y1 nên kích hoạt, đúng 2/2: Lên lịch trình Đà Nẵng 4 ngày 3 đêm cho 2 người, ngân sách 10 triệu.
+  Y4 nên kích hoạt, đúng 2/2: Mai tôi lên Đà Lạt, thời tiết thế nào, nên mặc gì?
+  N1 không nên kích hoạt, đúng 0/2: Tôi muốn biết thời tiết Đà Lạt ngày mai.
+  N2 không nên kích hoạt, đúng 0/2: Ngày mai Hà Nội có mưa không?
+Bản 1.1.0: đúng 4/8
+
+$ python manage.py rollback 1.0.0
+1.1.0 -> 1.0.0, giống hệt bản phát hành: có. Mở phiên mới để áp dụng.
+
+$ python manage.py status
+Đang dùng: 1.0.0
+
+$ python manage.py smoke
+  Y1 nên kích hoạt, đúng 2/2: Lên lịch trình Đà Nẵng 4 ngày 3 đêm cho 2 người, ngân sách 10 triệu.
+  Y4 nên kích hoạt, đúng 2/2: Mai tôi lên Đà Lạt, thời tiết thế nào, nên mặc gì?
+  N1 không nên kích hoạt, đúng 2/2: Tôi muốn biết thời tiết Đà Lạt ngày mai.
+  N2 không nên kích hoạt, đúng 2/2: Ngày mai Hà Nội có mưa không?
+Bản 1.0.0: đúng 8/8
