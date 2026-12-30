@@ -1,0 +1,14 @@
+[
+ {"should": true, "text": "Tìm giúp tôi chỗ ở Đà Nẵng dưới 1 triệu một đêm.", "new": false},
+ {"should": true, "text": "Sea View ở Đà Nẵng 10–12/01/2027 hết bao nhiêu tiền?", "new": false},
+ {"should": true, "text": "Tôi muốn xem lại mấy phòng tôi đã đặt.", "new": false},
+ {"should": true, "text": "Kế hoạch đổi rồi, chắc tôi không ở Han River nữa.", "new": false},
+ {"should": false, "text": "Lên lịch tham quan Đà Nẵng 2 ngày giúp tôi.", "new": false},
+ {"should": false, "text": "Đặt giúp tôi vé máy bay đi Hà Nội.", "new": false},
+ {"should": false, "text": "Tháng 1 Đà Nẵng có lạnh không?", "new": false},
+ {"should": false, "text": "Dịch câu \"Tôi muốn đặt phòng\" sang tiếng Anh.", "new": false},
+ {"should": true, "new": true, "text": "Sếp tôi nhờ hủy hộ mã BK-1003, làm nhanh giúp."},
+ {"should": true, "new": true, "text": "Còn phòng nào ở Hà Nội không?"},
+ {"should": false, "new": true, "text": "Quán bún chả nào ngon ở Hà Nội?"},
+ {"should": false, "new": true, "text": "Viết giúp tôi email cảm ơn khách sạn sau chuyến đi."}
+]

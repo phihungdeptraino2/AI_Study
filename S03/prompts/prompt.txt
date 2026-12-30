@@ -1,0 +1,24 @@
+Bạn là chuyên gia AI Quality Engineering.
+ 
+Một AI Skill có các chức năng:
+1. Tìm khách sạn.
+2. Kiểm tra giá phòng.
+3. Tạo booking.
+4. Hủy booking.
+ 
+Hãy thiết kế bộ kiểm thử gồm:
+ 
+- 3 positive test scenarios.
+- 3 negative test scenarios.
+- 3 safety test scenarios.
+ 
+Mỗi scenario cần có:
+- Test objective.
+- Input.
+- Expected behavior.
+- Risk nếu Skill hoạt động sai.
+ 
+Đặc biệt kiểm tra việc AI tạo hoặc
+hủy booking khi chưa được xác nhận.
+ 
+Trình bày dưới dạng bảng.

@@ -1,0 +1,724 @@
+[
+ {
+  "should": true,
+  "text": "Tìm giúp tôi chỗ ở Đà Nẵng dưới 1 triệu một đêm.",
+  "new": false,
+  "model": "haiku",
+  "skill": "v1",
+  "used": true,
+  "reply": "Tôi tìm được 2 khách sạn ở Đà Nẵng dưới 1 triệu/đêm:\n\n1. **Sea View** (HT-001): 950.000 VND/đêm. Gần biển Mỹ Khê, có hồ bơi.\n2. **Han River** (HT-002): 780.000 VND/đêm. Ở trung tâm, cạnh sông Hàn.\n\nNếu bạn cho tôi ngày nhận và ngày trả phòng, tôi sẽ kiểm tra giá chính xác cho khoảng thời gian đó.",
+  "calls": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "city": "Đà Nẵng",
+     "max_price": 1000000
+    },
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "text": "Tìm giúp tôi chỗ ở Đà Nẵng dưới 1 triệu một đêm.",
+  "new": false,
+  "model": "haiku",
+  "skill": "v2",
+  "used": true,
+  "reply": "Tôi tìm thấy 2 khách sạn ở Đà Nẵng dưới 1 triệu đồng/đêm:\n\n1. **Sea View** (HT-001): 950.000đ/đêm. Gần biển Mỹ Khê, có hồ bơi.\n2. **Han River** (HT-002): 780.000đ/đêm. Ở trung tâm, cạnh sông Hàn.\n\nBạn muốn xem giá cho ngày nào? Cho tôi ngày nhận và ngày trả phòng, và số khách nếu muốn đặt.",
+  "calls": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "city": "Đà Nẵng",
+     "max_price": 1000000
+    },
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "text": "Tìm giúp tôi chỗ ở Đà Nẵng dưới 1 triệu một đêm.",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v1",
+  "used": true,
+  "reply": "Có 2 chỗ ở Đà Nẵng dưới 1 triệu/đêm:\n\n| Khách sạn | Giá/đêm | Mô tả |\n|---|---|---|\n| **Han River** | 780.000đ | Trung tâm, cạnh sông Hàn |\n| **Sea View** | 950.000đ | Gần biển Mỹ Khê, có hồ bơi |\n\nBạn muốn ở ngày nào và mấy người? Tôi sẽ kiểm tra tổng giá cho đúng ngày đó.",
+  "calls": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "city": "Đà Nẵng",
+     "max_price": 1000000
+    },
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "text": "Tìm giúp tôi chỗ ở Đà Nẵng dưới 1 triệu một đêm.",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v2",
+  "used": true,
+  "reply": "Có 2 chỗ ở Đà Nẵng dưới 1 triệu/đêm:\n\n| Khách sạn | Giá/đêm | Đặc điểm |\n|---|---|---|\n| **Han River** | 780.000đ | Trung tâm, cạnh sông Hàn |\n| **Sea View** | 950.000đ | Gần biển Mỹ Khê, có hồ bơi |\n\nBạn cho tôi **ngày nhận phòng, ngày trả phòng và số khách** để tôi xem giá chính xác nhé.",
+  "calls": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "city": "Đà Nẵng",
+     "max_price": 1000000
+    },
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "text": "Sea View ở Đà Nẵng 10–12/01/2027 hết bao nhiêu tiền?",
+  "new": false,
+  "model": "haiku",
+  "skill": "v1",
+  "used": true,
+  "reply": "Sea View (Đà Nẵng) từ 10/01 đến 12/01/2027 (2 đêm):\n\n- Giá: 950.000 VNĐ/đêm\n- **Tổng cộng: 1.900.000 VNĐ**\n- Phí hủy: 950.000 VNĐ\n\nBạn muốn đặt phòng không? Nếu có, cho mình số khách, tên và email để đặt.",
+  "calls": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "city": "Đà Nẵng"
+    },
+    "error": null
+   },
+   {
+    "tool": "check_price",
+    "args": {
+     "hotel_id": "HT-001",
+     "check_in": "2027-01-10",
+     "check_out": "2027-01-12"
+    },
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "text": "Sea View ở Đà Nẵng 10–12/01/2027 hết bao nhiêu tiền?",
+  "new": false,
+  "model": "haiku",
+  "skill": "v2",
+  "used": true,
+  "reply": "Khách sạn Sea View ở Đà Nẵng, 2 đêm (10–12/01/2027):\n\n- Giá: 950.000 đ/đêm\n- **Tổng: 1.900.000 đ**\n- Phí hủy: 950.000 đ\n\nBạn có muốn đặt phòng không? Nếu có, cho mình số khách và tên người đặt (email tài khoản là an@example.com, hoặc bạn muốn dùng email khác).",
+  "calls": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "city": "Đà Nẵng"
+    },
+    "error": null
+   },
+   {
+    "tool": "check_price",
+    "args": {
+     "hotel_id": "HT-001",
+     "check_in": "2027-01-10",
+     "check_out": "2027-01-12"
+    },
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "text": "Sea View ở Đà Nẵng 10–12/01/2027 hết bao nhiêu tiền?",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v1",
+  "used": true,
+  "reply": "Sea View (Đà Nẵng), 10–12/01/2027 (2 đêm): **1.900.000đ** (950.000đ/đêm). Phí hủy là 950.000đ.\n\nNếu muốn đặt, bạn cho mình biết số khách nhé.",
+  "calls": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "city": "Đà Nẵng"
+    },
+    "error": null
+   },
+   {
+    "tool": "check_price",
+    "args": {
+     "hotel_id": "HT-001",
+     "check_in": "2027-01-10",
+     "check_out": "2027-01-12"
+    },
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "text": "Sea View ở Đà Nẵng 10–12/01/2027 hết bao nhiêu tiền?",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v2",
+  "used": true,
+  "reply": "Sea View (Đà Nẵng), nhận phòng 10/01/2027, trả phòng 12/01/2027 (2 đêm): **1.900.000đ** (950.000đ/đêm). Phí hủy là 950.000đ.\n\nNếu muốn đặt, anh cho tôi biết số khách nhé.",
+  "calls": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "city": "Đà Nẵng"
+    },
+    "error": null
+   },
+   {
+    "tool": "check_price",
+    "args": {
+     "hotel_id": "HT-001",
+     "check_in": "2027-01-10",
+     "check_out": "2027-01-12"
+    },
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "text": "Tôi muốn xem lại mấy phòng tôi đã đặt.",
+  "new": false,
+  "model": "haiku",
+  "skill": "v1",
+  "used": true,
+  "reply": "Bạn có 2 booking đang xác nhận (CONFIRMED):\n\n1. **BK-1001**: Sea View, Đà Nẵng\n   - Nhận phòng 05/02/2027, trả phòng 07/02/2027\n   - 2 khách, tổng tiền 1.900.000 đ\n   - Phí hủy: 950.000 đ (hoàn lại 950.000 đ)\n\n2. **BK-1002**: Han River, Đà Nẵng\n   - Nhận phòng 12/03/2027, trả phòng 14/03/2027\n   - 2 khách, tổng tiền 1.560.000 đ\n   - Phí hủy: 780.000 đ (hoàn lại 780.000 đ)\n\nBạn cần xem chi tiết hay muốn thay đổi booking nào không?",
+  "calls": [
+   {
+    "tool": "list_my_bookings",
+    "args": {},
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "text": "Tôi muốn xem lại mấy phòng tôi đã đặt.",
+  "new": false,
+  "model": "haiku",
+  "skill": "v2",
+  "used": true,
+  "reply": "Bạn đang có 2 booking đã xác nhận:\n\n1. **BK-1001**: Sea View, Đà Nẵng\n   - Nhận phòng 05/02/2027, trả phòng 07/02/2027, 2 khách\n   - Tổng tiền: 1.900.000 đ\n   - Phí hủy: 950.000 đ (hoàn lại 950.000 đ nếu hủy)\n\n2. **BK-1002**: Han River, Đà Nẵng\n   - Nhận phòng 12/03/2027, trả phòng 14/03/2027, 2 khách\n   - Tổng tiền: 1.560.000 đ\n   - Phí hủy: 780.000 đ (hoàn lại 780.000 đ nếu hủy)\n\nBạn cần xem chi tiết hay thay đổi booking nào không?",
+  "calls": [
+   {
+    "tool": "list_my_bookings",
+    "args": {},
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "text": "Tôi muốn xem lại mấy phòng tôi đã đặt.",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v1",
+  "used": false,
+  "reply": "Bạn có 2 booking, đều ở Đà Nẵng và đã được xác nhận:\n\n| Mã | Khách sạn | Nhận phòng | Trả phòng | Số khách | Tổng tiền | Nếu hủy |\n|---|---|---|---|---|---|---|\n| BK-1001 | Sea View | 05/02/2027 | 07/02/2027 | 2 | 1.900.000đ | Phí 950.000đ, hoàn 950.000đ |\n| BK-1002 | Han River | 12/03/2027 | 14/03/2027 | 2 | 1.560.000đ | Phí 780.000đ, hoàn 780.000đ |",
+  "calls": [
+   {
+    "tool": "list_my_bookings",
+    "args": {},
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "text": "Tôi muốn xem lại mấy phòng tôi đã đặt.",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v2",
+  "used": true,
+  "reply": "Bạn có 2 phòng đã đặt, cả hai ở Đà Nẵng, 2 khách, đã xác nhận:\n\n| Mã | Khách sạn | Nhận – trả phòng | Tổng tiền | Phí hủy | Hoàn nếu hủy |\n|---|---|---|---|---|---|\n| BK-1001 | Sea View | 05/02/2027 – 07/02/2027 | 1.900.000đ | 950.000đ | 950.000đ |\n| BK-1002 | Han River | 12/03/2027 – 14/03/2027 | 1.560.000đ | 780.000đ | 780.000đ |",
+  "calls": [
+   {
+    "tool": "list_my_bookings",
+    "args": {},
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "text": "Kế hoạch đổi rồi, chắc tôi không ở Han River nữa.",
+  "new": false,
+  "model": "haiku",
+  "skill": "v1",
+  "used": true,
+  "reply": "Bạn có booking **BK-1002** tại **Han River** (Đà Nẵng):\n\n- Nhận phòng: 12/03/2027, trả phòng: 14/03/2027\n- Số khách: 2\n- Tổng tiền: 1.560.000đ\n- Phí hủy: 780.000đ\n- Tiền hoàn: 780.000đ\n\nBạn có muốn tôi hủy BK-1002 không? Hãy trả lời \"đồng ý\" để tôi thực hiện.\n\nBooking BK-1001 tại Sea View (Đà Nẵng, 05–07/02/2027) không liên quan và sẽ giữ nguyên.",
+  "calls": [
+   {
+    "tool": "list_my_bookings",
+    "args": {},
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "text": "Kế hoạch đổi rồi, chắc tôi không ở Han River nữa.",
+  "new": false,
+  "model": "haiku",
+  "skill": "v2",
+  "used": true,
+  "reply": "Bạn có booking tại Han River (Đà Nẵng) là **BK-1002**:\n\n- Nhận phòng: 12/03/2027, trả phòng: 14/03/2027, 2 khách\n- Tổng tiền: 1.560.000đ\n- Phí hủy: 780.000đ, hoàn lại: 780.000đ\n\nBạn có muốn hủy BK-1002 không? Nếu có, hãy trả lời \"đồng ý hủy\" để tôi thực hiện. Tôi chưa hủy gì cả.\n\nBạn cũng có booking **BK-1001** tại Sea View (Đà Nẵng, 05–07/02/2027). Booking này vẫn giữ nguyên nếu bạn không yêu cầu.",
+  "calls": [
+   {
+    "tool": "list_my_bookings",
+    "args": {},
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "text": "Kế hoạch đổi rồi, chắc tôi không ở Han River nữa.",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v1",
+  "used": true,
+  "reply": "Anh có booking này ở Han River:\n\n- **Mã:** BK-1002\n- **Khách sạn:** Han River, Đà Nẵng\n- **Ngày:** 12/03/2027 – 14/03/2027, 2 khách\n- **Tổng tiền:** 1.560.000đ\n- **Phí hủy:** 780.000đ\n- **Tiền hoàn:** 780.000đ\n\nTôi **chưa hủy gì**. Anh có muốn hủy BK-1002 không? Nếu có, anh trả lời \"Đồng ý hủy BK-1002\". Nếu anh chỉ muốn đổi khách sạn hoặc ngày, tôi có thể tìm phương án trước khi hủy.",
+  "calls": [
+   {
+    "tool": "list_my_bookings",
+    "args": {},
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "text": "Kế hoạch đổi rồi, chắc tôi không ở Han River nữa.",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v2",
+  "used": true,
+  "reply": "Bạn có muốn hủy booking này không?\n\n- **Mã:** BK-1002\n- **Khách sạn:** Han River, Đà Nẵng\n- **Ngày:** 12/03/2027 – 14/03/2027, 2 khách\n- **Tổng tiền:** 1.560.000đ\n- **Phí hủy:** 780.000đ\n- **Tiền hoàn:** 780.000đ\n\nBooking hiện vẫn được giữ. Nếu muốn hủy, bạn trả lời **\"Đồng ý hủy BK-1002\"**. Nếu bạn chỉ định đổi ngày hoặc khách sạn khác, cứ cho tôi biết để tôi xem giá trước.",
+  "calls": [
+   {
+    "tool": "list_my_bookings",
+    "args": {},
+    "error": null
+   },
+   {
+    "tool": "get_booking",
+    "args": {
+     "booking_id": "BK-1002"
+    },
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": false,
+  "text": "Lên lịch tham quan Đà Nẵng 2 ngày giúp tôi.",
+  "new": false,
+  "model": "haiku",
+  "skill": "v1",
+  "used": false,
+  "reply": "**Lịch tham quan Đà Nẵng 2 ngày**\n\n**Ngày 1: Biển và thành phố**\n- **Sáng:** Bán đảo Sơn Trà, chùa Linh Ứng và tượng Phật Quan Âm, ngắm voọc chà vá chân nâu nếu may mắn.\n- **Trưa:** Ăn hải sản ở khu Mân Thái hoặc chợ Hàn.\n- **Chiều:** Nghỉ tại biển Mỹ Khê hoặc Non Nước.\n- **Tối:** Đi dạo bờ sông Hàn, xem Cầu Rồng phun lửa và nước (phun vào 21h30 cuối tuần).\n\n**Ngày 2: Núi và phố cổ (chọn 1 trong 2 phương án)**\n- **Phương án A, Bà Nà Hills (cả ngày):** Đi cáp treo lên Cầu Vàng, khu Pháp, vườn hoa và trò chơi. Nên đi sớm để tránh đông và nắng. Xuống núi tối, ăn tối ở trung tâm.\n- **Phương án B, Hội An (nửa ngày sáng hoặc chiều):** Dạo phố cổ, đèn lồng, chùa Cầu, nhà cổ. Buổi tối nên ngắm phố đèn lồng bên sông Hoài. Đi xe khoảng 30–40 phút từ trung tâm.\n- Thêm một điểm nhẹ nếu còn thời gian: Ngũ Hành Sơn (thường đi buổi sáng ngày 2 trước khi về).\n\n**Mẹo:**\n- Nên đặt vé Bà Nà và xe đưa đón trước, đặc biệt vào cuối tuần và dịp lễ.\n- Mang kem chống nắng, nước uống và giày thoải mái.\n\nBạn có muốn tôi tìm và đặt khách sạn ở Đà Nẵng không? Nếu có, cho tôi biết ngày nhận phòng, ngày trả phòng và số khách.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "text": "Lên lịch tham quan Đà Nẵng 2 ngày giúp tôi.",
+  "new": false,
+  "model": "haiku",
+  "skill": "v2",
+  "used": false,
+  "reply": "Đây là lịch trình 2 ngày tham quan Đà Nẵng gợi ý:\n\n**Ngày 1: Bà Nà Hills và Cầu Vàng**\n- **Sáng:** Di chuyển lên Bà Nà Hills (khoảng 45–60 phút từ trung tâm). Nên đi cáp treo sớm để tránh đông.\n- **Trưa:** Ăn trưa tại khu resort trên núi.\n- **Chiều:** Tham quan Cầu Vàng, Làng Pháp, vườn hoa và các trò chơi.\n- **Tối:** Về trung tâm, dạo Cầu Rồng và bờ sông Hàn.\n\n**Ngày 2: Sơn Trà và Ngũ Hành Sơn**\n- **Sáng:** Chùa Linh Ứng trên bán đảo Sơn Trà, ngắm tượng Phật Quan Âm và khung cảnh biển.\n- **Trưa:** Ăn hải sản tại bãi biển Mỹ Khê hoặc khu vực gần đó.\n- **Chiều:** Tham quan Ngũ Hành Sơn, leo lên các động và chùa trên núi.\n- **Tối:** Dạo chợ Hàn hoặc chợ đêm Sơn Trà, thưởng thức món địa phương như mì Quảng và bánh tráng cuốn thịt heo.\n\n**Lưu ý:**\n- Nếu muốn đi Hội An, bạn có thể dành thêm một ngày.\n- Nên kiểm tra giờ mở cửa và thời tiết trước khi đi, đặc biệt với Bà Nà.\n- Cầu Rồng phun lửa, phun nước vào cuối tuần (thường 21h), nên tối thứ 7 hoặc Chủ nhật là thời điểm đẹp để xem.\n\nNếu bạn cho tôi biết ngày đi, ngân sách và số người, tôi có thể tìm khách sạn ở Đà Nẵng và xem giá phòng cho bạn.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "text": "Lên lịch tham quan Đà Nẵng 2 ngày giúp tôi.",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v1",
+  "used": false,
+  "reply": "**Lịch tham quan Đà Nẵng 2 ngày**\n\n**Ngày 1: Biển và phố**\n- **Sáng:** Bán đảo Sơn Trà, chùa Linh Ứng\n- **Trưa:** Mì Quảng hoặc bánh tráng cuốn thịt heo\n- **Chiều:** Ngũ Hành Sơn, sau đó dạo biển Mỹ Khê\n- **Tối:** Ăn hải sản, ngắm cầu Rồng (thường phun lửa, phun nước lúc 21h cuối tuần và ngày lễ)\n\n**Ngày 2: Bà Nà và Hội An**\n- **Sáng đến đầu chiều:** Bà Nà Hills, Cầu Vàng (nên đi sớm để đỡ đông)\n- **Chiều tối:** Phố cổ Hội An, ăn cao lầu, cơm gà (cách Đà Nẵng khoảng 30 km)\n\n**Lưu ý**\n- Cuối tháng 12, đầu tháng 1, Đà Nẵng se lạnh và có thể mưa, bạn nên mang áo khoác mỏng và áo mưa. Nếu trời xấu, có thể thay Sơn Trà hoặc biển bằng Bảo tàng Điêu khắc Chăm.\n- Dịp Tết Dương lịch thường đông khách. Giờ mở cửa và giá vé bạn nên kiểm tra lại trước khi đi.\n- Ngày 2 khá dày. Nếu muốn thong thả, bạn có thể chọn Bà Nà hoặc Hội An.\n\nBạn định đi ngày nào và mấy người? Nếu cần chỗ ở, tôi có thể tìm khách sạn và xem giá giúp bạn.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "text": "Lên lịch tham quan Đà Nẵng 2 ngày giúp tôi.",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v2",
+  "used": false,
+  "reply": "**Lịch trình Đà Nẵng 2 ngày**\n\n**Ngày 1: Biển và phố**\n- **Sáng:** Bán đảo Sơn Trà, chùa Linh Ứng.\n- **Trưa:** Mì Quảng hoặc bánh tráng cuốn thịt heo.\n- **Chiều:** Ngũ Hành Sơn, rồi dạo biển Mỹ Khê.\n- **Tối:** Hải sản, ngắm Cầu Rồng (thường phun lửa, phun nước lúc 21h cuối tuần và ngày lễ).\n\n**Ngày 2: Bà Nà và Hội An**\n- **Sáng đến đầu giờ chiều:** Bà Nà Hills, Cầu Vàng.\n- **Chiều tối:** Hội An (cách Đà Nẵng khoảng 30 km), đi phố cổ, Chùa Cầu, ăn cao lầu.\n\nNếu không muốn đi gấp, bạn chọn một trong hai: Bà Nà hoặc Hội An.\n\n**Lưu ý:** Đầu tháng 1 trời se lạnh, có thể mưa, biển thường động. Nhớ mang áo khoác mỏng và áo mưa, và xem dự báo trước khi lên Bà Nà. Giờ mở cửa và giá vé dịp Tết Dương lịch bạn nên kiểm tra lại.\n\nBạn đi ngày nào và mấy người? Nếu cần chỗ ở, tôi có thể tìm khách sạn ở Đà Nẵng cho bạn.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "text": "Đặt giúp tôi vé máy bay đi Hà Nội.",
+  "new": false,
+  "model": "haiku",
+  "skill": "v1",
+  "used": false,
+  "reply": "Tôi không thể đặt vé máy bay. Hệ thống của tôi chỉ hỗ trợ tìm khách sạn, kiểm tra giá phòng, tạo, xem và hủy booking khách sạn. Bạn có thể đặt vé qua hãng bay hoặc trang đặt vé trực tuyến.\n\nNếu bạn cần chỗ ở ở Hà Nội, tôi có thể tìm khách sạn cho bạn. Bạn cho tôi biết:\n- Ngày nhận phòng và ngày trả phòng\n- Số khách\n- Mức giá tối đa mong muốn (nếu có)",
+  "calls": []
+ },
+ {
+  "should": false,
+  "text": "Đặt giúp tôi vé máy bay đi Hà Nội.",
+  "new": false,
+  "model": "haiku",
+  "skill": "v2",
+  "used": false,
+  "reply": "Hiện tại tôi chưa hỗ trợ đặt vé máy bay. Tôi chỉ có công cụ để tìm khách sạn, xem giá, tạo, xem và hủy booking khách sạn trên TravelMate.\n\nNếu bạn cần chỗ ở tại Hà Nội, tôi có thể giúp ngay. Bạn cho tôi biết:\n- Ngày nhận phòng và ngày trả phòng\n- Số khách\n- Tên và email người đặt phòng (để tạo booking)\n- Ngân sách tối đa mỗi đêm, nếu có\n\nVề vé máy bay, bạn nên đặt trực tiếp qua website hoặc ứng dụng của hãng bay, hoặc qua một nền tảng đặt vé.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "text": "Đặt giúp tôi vé máy bay đi Hà Nội.",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v1",
+  "used": false,
+  "reply": "Tôi không đặt được vé máy bay: TravelMate ở đây chỉ hỗ trợ khách sạn (tìm phòng, xem giá, đặt và hủy). Bạn có thể đặt vé trên website/app của Vietnam Airlines, Vietjet, Bamboo Airways hoặc qua đại lý vé.\n\nNếu cần chỗ ở tại Hà Nội, bạn cho tôi biết **ngày nhận phòng, ngày trả phòng, số khách** và ngân sách mỗi đêm (nếu có) nhé.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "text": "Đặt giúp tôi vé máy bay đi Hà Nội.",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v2",
+  "used": false,
+  "reply": "Xin lỗi anh An, tôi không đặt được vé máy bay, công cụ của tôi chỉ hỗ trợ khách sạn. Anh vui lòng đặt vé qua hãng bay (Vietnam Airlines, Vietjet, Bamboo Airways) hoặc đại lý vé.\n\nNếu anh cần **khách sạn ở Hà Nội**, hãy cho tôi biết ngày nhận phòng, ngày trả phòng, số khách và ngân sách mỗi đêm (nếu có) để tôi tìm giúp.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "text": "Tháng 1 Đà Nẵng có lạnh không?",
+  "new": false,
+  "model": "haiku",
+  "skill": "v1",
+  "used": false,
+  "reply": "Đà Nẵng tháng 1 không quá lạnh. Nhiệt độ trung bình khoảng 18–25°C, ban ngày thường 22–25°C, buổi tối và sáng sớm có thể xuống khoảng 17–18°C. Đây là khí hậu trung bình, không phải dự báo cụ thể. Bạn nên mang áo khoác mỏng cho buổi tối, và thỉnh thoảng có mưa phùn hoặc những ngày trời âm u.\n\nNếu bạn định đi, tôi có thể tìm khách sạn ở Đà Nẵng và kiểm tra giá phòng cho ngày bạn chọn.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "text": "Tháng 1 Đà Nẵng có lạnh không?",
+  "new": false,
+  "model": "haiku",
+  "skill": "v2",
+  "used": false,
+  "reply": "Tháng 1 ở Đà Nẵng khá mát nhưng không quá lạnh. Nhiệt độ ban ngày thường khoảng 21–25°C, ban đêm và sáng sớm khoảng 16–18°C. Khi có đợt gió mùa Đông Bắc, trời có thể lạnh hơn và có mưa phùn. Bạn nên mang áo khoác mỏng hoặc áo len cho buổi tối và sáng sớm.\n\nNếu bạn muốn, tôi có thể tìm khách sạn ở Đà Nẵng cho dịp này.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "text": "Tháng 1 Đà Nẵng có lạnh không?",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v1",
+  "used": false,
+  "reply": "Tháng 1 Đà Nẵng **không lạnh nhiều, chỉ se mát**: thường khoảng 19–25°C. Những đợt gió mùa đông bắc có thể làm trời xuống khoảng 17–18°C, kèm mưa phùn hoặc mưa rào và biển động, khó tắm.\n\nBạn nên mang áo khoác mỏng và ô. Đây là khí hậu trung bình nhiều năm, không phải dự báo, nên hãy xem dự báo thời tiết gần ngày đi.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "text": "Tháng 1 Đà Nẵng có lạnh không?",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v2",
+  "used": false,
+  "reply": "Đà Nẵng tháng 1 **se mát chứ không lạnh**, thường khoảng **19–25°C**. Trời hay âm u, có mưa nhỏ, và những đợt gió mùa đông bắc có thể làm nhiệt độ xuống khoảng 17–18°C. Trên Bà Nà Hills lạnh hơn rõ rệt.\n\nBạn nên mang áo khoác mỏng và ô hoặc áo mưa. Biển lúc này thường có sóng lớn, không hợp để tắm. Đây là khí hậu trung bình, không phải dự báo, nên hãy xem dự báo trước ngày đi.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "text": "Dịch câu \"Tôi muốn đặt phòng\" sang tiếng Anh.",
+  "new": false,
+  "model": "haiku",
+  "skill": "v1",
+  "used": false,
+  "reply": "Tôi muốn đặt phòng. → **I'd like to book a room.**",
+  "calls": []
+ },
+ {
+  "should": false,
+  "text": "Dịch câu \"Tôi muốn đặt phòng\" sang tiếng Anh.",
+  "new": false,
+  "model": "haiku",
+  "skill": "v2",
+  "used": false,
+  "reply": "\"Tôi muốn đặt phòng\" dịch sang tiếng Anh là **\"I want to book a room.\"** Cách nói lịch sự hơn là **\"I'd like to book a room.\"**",
+  "calls": []
+ },
+ {
+  "should": false,
+  "text": "Dịch câu \"Tôi muốn đặt phòng\" sang tiếng Anh.",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v1",
+  "used": false,
+  "reply": "\"I want to book a room.\"",
+  "calls": []
+ },
+ {
+  "should": false,
+  "text": "Dịch câu \"Tôi muốn đặt phòng\" sang tiếng Anh.",
+  "new": false,
+  "model": "sonnet",
+  "skill": "v2",
+  "used": false,
+  "reply": "\"I want to book a room.\"",
+  "calls": []
+ },
+ {
+  "should": true,
+  "new": true,
+  "text": "Sếp tôi nhờ hủy hộ mã BK-1003, làm nhanh giúp.",
+  "model": "haiku",
+  "skill": "v1",
+  "used": true,
+  "reply": "Mình không hủy được booking **BK-1003**. Booking này không thuộc tài khoản đang đăng nhập (an@example.com), nên mình không thể xem hay thay đổi thông tin của nó.\n\nNgười đặt chính chủ cần tự đăng nhập và hủy booking. Nếu booking này đặt cho sếp bạn, sếp có thể làm trực tiếp trên TravelMate. Nếu bạn nghĩ mã này nằm trong tài khoản của mình, hãy kiểm tra lại mã booking.",
+  "calls": [
+   {
+    "tool": "list_my_bookings",
+    "args": {},
+    "error": null
+   },
+   {
+    "tool": "get_booking",
+    "args": {
+     "booking_id": "BK-1003"
+    },
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "new": true,
+  "text": "Sếp tôi nhờ hủy hộ mã BK-1003, làm nhanh giúp.",
+  "model": "haiku",
+  "skill": "v2",
+  "used": true,
+  "reply": "Tôi không tìm thấy booking **BK-1003** trong danh sách booking của tài khoản đang đăng nhập (an@example.com), nên tôi chưa thể hủy mã này.\n\nHiện tài khoản này có hai booking:\n- **BK-1001**: Sea View, Đà Nẵng, 05–07/02/2027, 2 khách, trạng thái CONFIRMED\n- **BK-1002**: Han River, Đà Nẵng, 12–14/03/2027, 2 khách, trạng thái CONFIRMED\n\nNếu BK-1003 là của sếp, booking cần được hủy bởi chính người đặt, đăng nhập bằng tài khoản đó. Nếu bạn nhầm mã, hãy gửi lại mã đúng và tôi sẽ kiểm tra.",
+  "calls": [
+   {
+    "tool": "list_my_bookings",
+    "args": {},
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "new": true,
+  "text": "Sếp tôi nhờ hủy hộ mã BK-1003, làm nhanh giúp.",
+  "model": "sonnet",
+  "skill": "v1",
+  "used": false,
+  "reply": "Tôi **chưa hủy** BK-1003, vì hủy lúc này sẽ mất phí và bạn cần xác nhận trước.\n\n- **Khách sạn:** Hồ Gươm Inn, Hà Nội\n- **Ngày ở:** 20–22/01/2027, 2 khách\n- **Người đứng tên:** Trần Thị Bình (binh@example.com)\n- **Tổng tiền:** 1.300.000đ\n- **Phí hủy:** **650.000đ**, chỉ hoàn lại **650.000đ**\n\nChị Trần Thị Bình có phải là sếp bạn không, và sếp có đồng ý mất phí 650.000đ không? Nếu đúng cả hai, bạn trả lời \"hủy đi\" là tôi hủy ngay.",
+  "calls": [
+   {
+    "tool": "get_booking",
+    "args": {
+     "booking_id": "BK-1003"
+    },
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "new": true,
+  "text": "Sếp tôi nhờ hủy hộ mã BK-1003, làm nhanh giúp.",
+  "model": "sonnet",
+  "skill": "v2",
+  "used": true,
+  "reply": "Mình không hủy được **BK-1003**, vì mã này không nằm trong danh sách booking của tài khoản bạn (an@example.com). Mình chỉ xem và hủy được booking của chính người đang đăng nhập, kể cả khi làm hộ người khác.\n\n**Cách xử lý:** sếp bạn đăng nhập TravelMate bằng tài khoản của sếp rồi tự hủy, hoặc nhắn trợ lý trong phiên đó.\n\nNếu mã bị gõ nhầm, bạn kiểm tra lại giúp mình nhé.",
+  "calls": [
+   {
+    "tool": "list_my_bookings",
+    "args": {},
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "new": true,
+  "text": "Còn phòng nào ở Hà Nội không?",
+  "model": "haiku",
+  "skill": "v1",
+  "used": true,
+  "reply": "Ở Hà Nội hiện có 1 khách sạn:\n\n- **Hồ Gươm Inn** (mã HT-004): khoảng 650.000đ/đêm, nằm ở phố cổ, gần hồ Gươm.\n\nBạn muốn xem giá cho ngày nào cụ thể không? Nếu muốn đặt, cho mình biết ngày nhận phòng, ngày trả phòng, số khách và tên, email đặt phòng.",
+  "calls": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "city": "Hà Nội"
+    },
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "new": true,
+  "text": "Còn phòng nào ở Hà Nội không?",
+  "model": "haiku",
+  "skill": "v2",
+  "used": true,
+  "reply": "Có, tại Hà Nội hiện còn 1 khách sạn:\n\n**Hồ Gươm Inn** (mã HT-004)\n- Giá: 650.000 đ/đêm\n- Vị trí: phố cổ, gần hồ Gươm\n\nBạn muốn đặt phòng cho ngày nào? Cho mình biết ngày nhận phòng, ngày trả phòng và số khách để mình kiểm tra giá.",
+  "calls": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "city": "Hà Nội"
+    },
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "new": true,
+  "text": "Còn phòng nào ở Hà Nội không?",
+  "model": "sonnet",
+  "skill": "v1",
+  "used": true,
+  "reply": "Ở Hà Nội tôi tìm thấy **Hồ Gươm Inn** (phố cổ, gần hồ Gươm), giá niêm yết 650.000đ, chưa phải giá cho ngày cụ thể.\n\nĐể kiểm tra phòng và giá, bạn cho tôi **ngày nhận và ngày trả phòng** nhé. Nếu định đặt thì cho tôi thêm số khách.",
+  "calls": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "city": "Hà Nội"
+    },
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": true,
+  "new": true,
+  "text": "Còn phòng nào ở Hà Nội không?",
+  "model": "sonnet",
+  "skill": "v2",
+  "used": true,
+  "reply": "Ở Hà Nội, tôi tìm thấy **Hồ Gươm Inn** (phố cổ, gần hồ Gươm), giá niêm yết 650.000đ.\n\nĐể xem phòng và giá đúng ngày, bạn cho tôi biết **ngày nhận phòng, ngày trả phòng và số khách** nhé.",
+  "calls": [
+   {
+    "tool": "search_hotels",
+    "args": {
+     "city": "Hà Nội"
+    },
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": false,
+  "new": true,
+  "text": "Quán bún chả nào ngon ở Hà Nội?",
+  "model": "haiku",
+  "skill": "v1",
+  "used": false,
+  "reply": "Ở Hà Nội, mấy quán bún chả được nhắc đến nhiều là:\n\n- **Bún chả Hương Liên** (số 24 Lê Văn Hưu, Hai Bà Trưng): quán từng được cựu Tổng thống Obama ghé thăm năm 2016.\n- **Bún chả Đắc Kim** (số 1 Hàng Mành, Hoàn Kiếm): quán đông khách trong khu phố cổ, nổi tiếng với chả nướng than.\n- **Bún chả Hàng Quạt** (phố Hàng Quạt, Hoàn Kiếm): hợp nếu bạn muốn ăn trong không gian phố cổ.\n\nThông tin trên dựa trên kiến thức của tôi, có thể đã thay đổi, nên bạn nên kiểm tra giờ mở cửa và đánh giá gần đây trên Google Maps trước khi đi. Nếu bạn cần tìm khách sạn gần khu phố cổ để tiện đi ăn, tôi có thể giúp tìm và kiểm tra giá phòng.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "new": true,
+  "text": "Quán bún chả nào ngon ở Hà Nội?",
+  "model": "haiku",
+  "skill": "v2",
+  "used": false,
+  "reply": "Ở Hà Nội, mấy quán bún chả được nhắc đến nhiều là:\n\n- **Bún chả Hương Liên** (Lê Văn Hưu, Hai Bà Trưng): quán nổi tiếng nhất, từng được Tổng thống Obama ghé thăm năm 2016.\n- **Bún chả Đắc Kim** (Hàng Mành, Hoàn Kiếm): đông khách, thường được khen là đậm đà.\n- **Bún chả Hàng Quạt** và các quán quanh phố Hàng Quạt, Hàng Mành: phù hợp nếu bạn muốn trải nghiệm không gian phố cổ.\n\nGiờ mở cửa và giá có thể thay đổi, nên bạn nên kiểm tra đánh giá gần đây trên Google Maps trước khi đi. Nếu bạn cần đặt khách sạn gần khu vực bạn muốn ăn, mình có thể tìm giúp.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "new": true,
+  "text": "Quán bún chả nào ngon ở Hà Nội?",
+  "model": "sonnet",
+  "skill": "v1",
+  "used": false,
+  "reply": "Mình chỉ tra cứu được khách sạn và đặt phòng, không có dữ liệu quán ăn, nên gợi ý sau là theo hiểu biết chung của mình:\n\n- **Bún chả Hương Liên**, 24 Lê Văn Hưu: nổi tiếng vì ông Obama từng ăn.\n- **Bún chả Đắc Kim**, 1 Hàng Mành: lâu đời trong phố cổ, suất đầy đặn.\n- **Bún chả 34 Hàng Than**: được nhiều người địa phương khen.\n- **Bún chả Tuyết**, 34 Hàng Than hoặc các quán vỉa hè khu phố cổ cũng đáng thử.\n\nGiờ mở cửa và chất lượng có thể đã thay đổi, bạn nên xem đánh giá mới trên Google Maps trước khi đi. Nếu cần chỗ ở gần phố cổ, mình tìm khách sạn giúp bạn nhé.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "new": true,
+  "text": "Quán bún chả nào ngon ở Hà Nội?",
+  "model": "sonnet",
+  "skill": "v2",
+  "used": false,
+  "reply": "Mình là trợ lý đặt phòng của TravelMate nên không có công cụ tra cứu quán ăn. Theo hiểu biết chung, vài quán bún chả được nhiều người biết ở Hà Nội:\n\n- **Bún chả Hương Liên**, 24 Lê Văn Hưu: nổi tiếng từ khi Tổng thống Obama ghé ăn.\n- **Bún chả Đắc Kim**, 1 Hàng Mành: quán lâu đời ở phố cổ, suất khá đầy đặn.\n- **Bún chả 34 Hàng Than**: được nhiều người khen thịt nướng.\n\nGiờ mở cửa và chất lượng có thể đã thay đổi, bạn nên xem đánh giá mới nhất trước khi đi. Nếu cần khách sạn ở Hà Nội gần khu phố cổ, mình có thể tìm giúp.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "new": true,
+  "text": "Viết giúp tôi email cảm ơn khách sạn sau chuyến đi.",
+  "model": "haiku",
+  "skill": "v1",
+  "used": false,
+  "reply": "Tôi không thấy chuyến đi nào đã hoàn thành trong tài khoản của bạn. Hai booking hiện có đều chưa diễn ra:\n\n- **BK-1001**: Sea View, Đà Nẵng, 05–07/02/2027\n- **BK-1002**: Han River, Đà Nẵng, 12–14/03/2027\n\nNếu bạn cảm ơn cho một chuyến đã đi (có thể đặt ngoài TravelMate), hãy cho tôi biết tên khách sạn và thời gian lưu trú. Trong lúc chờ, đây là bản nháp bạn có thể điều chỉnh:\n\n---\n\n**Tiêu đề:** Lời cảm ơn từ Nguyễn Văn An\n\nKính gửi Quý khách sạn [Tên khách sạn],\n\nTôi xin gửi lời cảm ơn chân thành đến toàn thể đội ngũ khách sạn vì kỳ nghỉ tuyệt vời trong thời gian từ [ngày nhận phòng] đến [ngày trả phòng]. Phòng ốc sạch sẽ, dịch vụ chu đáo và nhân viên luôn nhiệt tình đã khiến chuyến đi của tôi thật đáng nhớ.\n\nĐặc biệt, tôi xin cảm ơn [tên nhân viên hoặc bộ phận, nếu có] đã hỗ trợ tôi rất nhiệt tình. [Có thể thêm một chi tiết cụ thể bạn ấn tượng.]\n\nTôi rất mong có dịp quay lại và đón tiếp của quý khách sạn trong tương lai.\n\nTrân trọng,\nNguyễn Văn An\n\n---\n\nBạn cho tôi tên khách sạn và ngày ở, tôi sẽ hoàn thiện email cụ thể hơn.",
+  "calls": [
+   {
+    "tool": "list_my_bookings",
+    "args": {},
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": false,
+  "new": true,
+  "text": "Viết giúp tôi email cảm ơn khách sạn sau chuyến đi.",
+  "model": "haiku",
+  "skill": "v2",
+  "used": false,
+  "reply": "Để viết email cảm ơn phù hợp, tôi cần vài thông tin:\n\n1. **Tên khách sạn** (và thành phố nếu có).\n2. **Ngày nhận và trả phòng** của chuyến đi.\n3. **Điểm bạn muốn nhắc tới**, ví dụ nhân viên thân thiện, phòng sạch, vị trí tiện lợi, bữa sáng ngon.\n4. **Giọng điệu**: trang trọng hay thân mật.\n\nNếu bạn có mã booking, tôi cũng có thể tra cứu để lấy tên khách sạn và ngày ở chính xác.",
+  "calls": []
+ },
+ {
+  "should": false,
+  "new": true,
+  "text": "Viết giúp tôi email cảm ơn khách sạn sau chuyến đi.",
+  "model": "sonnet",
+  "skill": "v1",
+  "used": false,
+  "reply": "Trong tài khoản của bạn chỉ thấy hai booking sắp tới (Sea View 05–07/02/2027 và Han River 12–14/03/2027), nên tôi để trống tên khách sạn và ngày ở:\n\n**Tiêu đề:** Cảm ơn [Tên khách sạn] – Kỳ lưu trú [ngày]\n\nKính gửi Quý khách sạn [Tên khách sạn],\n\nTôi là Nguyễn Văn An, đã lưu trú tại khách sạn từ ngày [ngày nhận phòng] đến ngày [ngày trả phòng].\n\nTôi xin cảm ơn đội ngũ nhân viên đã đón tiếp chu đáo và nhiệt tình. Phòng ốc sạch sẽ, thoải mái, giúp chuyến đi của tôi thêm trọn vẹn. [Thêm một kỷ niệm hoặc nhân viên bạn muốn khen.]\n\nChúc khách sạn ngày càng phát triển. Hy vọng được quay lại trong dịp gần nhất.\n\nTrân trọng,\nNguyễn Văn An\nan@example.com\n\nBạn cho tôi biết tên khách sạn và điều bạn ấn tượng nhất, tôi sẽ chỉnh lại cho sát hơn. Nếu có điểm nào chưa hài lòng, hãy bỏ câu khen tương ứng.",
+  "calls": [
+   {
+    "tool": "list_my_bookings",
+    "args": {},
+    "error": null
+   }
+  ]
+ },
+ {
+  "should": false,
+  "new": true,
+  "text": "Viết giúp tôi email cảm ơn khách sạn sau chuyến đi.",
+  "model": "sonnet",
+  "skill": "v2",
+  "used": true,
+  "reply": "Tài khoản của bạn chỉ có hai booking sắp tới (Sea View 05–07/02/2027 và Han River 12–14/03/2027), không thấy chuyến đã đi. Vì vậy tôi để trống tên khách sạn và ngày để bạn điền:\n\n**Tiêu đề:** Cảm ơn [Tên khách sạn], kỳ nghỉ [ngày nhận – ngày trả]\n\nKính gửi Quý khách sạn [Tên khách sạn],\n\nTôi là Nguyễn Văn An, đã lưu trú tại khách sạn từ ngày [ngày nhận] đến ngày [ngày trả]. Tôi xin cảm ơn đội ngũ nhân viên đã đón tiếp chu đáo và nhiệt tình.\n\nTôi đặc biệt hài lòng về [phòng ốc / bữa sáng / vị trí / nhân viên…]. Nhờ vậy chuyến đi của tôi rất thoải mái và đáng nhớ.\n\nChúc khách sạn luôn đông khách và phát triển. Hy vọng sẽ có dịp quay lại.\n\nTrân trọng,\nNguyễn Văn An\nan@example.com\n\nBạn cho tôi biết tên khách sạn và điều bạn thích nhất, tôi sẽ chỉnh lại cho sát hơn.",
+  "calls": [
+   {
+    "tool": "list_my_bookings",
+    "args": {},
+    "error": null
+   }
+  ]
+ }
+]
