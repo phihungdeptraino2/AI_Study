@@ -4,6 +4,21 @@ Người phụ trách: `phihungdeptraino2`. Phiên bản theo dạng MAJOR.MINOR
 
 Số liệu kiểm thử: 24 câu × 2 model (Haiku 5.5, Sonnet 5.6) × 2 lần, chạy cùng skill `travel-booking`.
 
+## [1.1.1] - ngày phát hành là ngày merge PR
+
+**Fixed**
+- Không còn kích hoạt nhầm khi chỉ hỏi thời tiết, địa lý hay món ăn mà không có chuyến đi (lỗi của 1.1.0).
+- Phần mở rộng của 1.1.0 (thời tiết, đồ mặc, món ăn) vẫn còn, nhưng chỉ áp dụng khi người dùng có chuyến đi.
+- Thêm lại câu phân ranh giới với `travel-booking`.
+
+- **Kiểm thử:** kích hoạt đúng 48/48, kích hoạt nhầm 0/48. Không câu nào kém bản 1.0.0.
+- **Ảnh hưởng:** tương thích với 1.0.0, người dùng không cần làm gì.
+- **Người duyệt:** xem trong PR. **Rollback về:** 1.0.0
+
+## [1.1.1-rc1] - 2026-12-30 - BỊ LOẠI, chưa từng phát hành
+
+- Kích hoạt đúng 46/48, kích hoạt nhầm 0/48, nhưng câu "Mai tôi lên Đà Lạt, thời tiết thế nào, nên mặc gì?" giảm từ 4/4 còn 2/4 so với 1.0.0.
+
 ## [1.1.0] - 2026-12-30 - ĐÃ THU HỒI, không dùng
 
 **Changed**
