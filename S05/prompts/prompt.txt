@@ -1,0 +1,23 @@
+Bạn là chuyên gia AI Agent Engineering.
+ 
+Hãy phân tích môi trường thực thi
+của một Travel Booking Skill.
+ 
+Skill có thể:
+- Tìm khách sạn.
+- Đọc thông tin giá phòng.
+- Tính tổng chi phí.
+- Tạo booking giả lập.
+ 
+Hãy giải thích:
+ 
+1. Tools cần thiết.
+2. Scripts có thể sử dụng.
+3. Permissions cần cấp.
+4. Runtime Environment.
+5. Những hành động cần user approval.
+6. Rủi ro khi cấp quá nhiều quyền.
+ 
+Trình bày dưới dạng bảng.
+ 
+Không viết source code.
