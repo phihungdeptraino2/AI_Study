@@ -36,6 +36,6 @@ python client.py http        # cửa sổ 2 (nhớ bật .venv): client nối t�
 
 **Dùng trong Claude Code:** bật `.venv`, gõ `claude` ngay trong thư mục này rồi đồng ý dùng server `issues` khai báo trong [.mcp.json](.mcp.json). Hỏi thử: *"Có lỗi nào đang mở liên quan tới đặt phòng không?"*, hoặc gõ `/mcp__issues__triage_issue TM-1`.
 
-**Dùng MCP Inspector** (cần Node 22.23.4 trở lên): `npx @modelcontextprotocol/inspector python server.py`
+**Dùng MCP Inspector** (nhà phát triển yêu cầu Node 22.23.4+, 24.22.1+ hoặc 26.12.1+; máy tôi dùng Node 22.14.0 vẫn nối được): `npx @modelcontextprotocol/inspector python server.py`
 
 Server chỉ nghe trên máy cá nhân và chưa có đăng nhập. Không mở ra mạng khi chưa thêm xác thực và HTTPS.
