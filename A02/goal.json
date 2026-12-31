@@ -1,0 +1,10 @@
+{
+  "goal": "Gom mọi đoạn định dạng tiền và ngày đang bị chép lặp trong src/ về một file chung src/formatting.py, rồi cho các file khác dùng lại.",
+  "constraints": [
+    "Chữ hiển thị cho người dùng phải giữ nguyên từng ký tự",
+    "Mỗi bước sửa tối đa 2 file, và test phải xanh sau mỗi bước",
+    "Không sửa file trong tests/"
+  ],
+  "max_files_per_step": 2,
+  "final_check": {"pattern": ":,|strftime", "only_in": "src/formatting.py"}
+}

@@ -1,0 +1,86 @@
+{
+  "goal": "Gom mọi đoạn định dạng tiền và ngày đang bị chép lặp trong src/ về một file chung src/formatting.py, rồi cho các file khác dùng lại.",
+  "constraints": [
+    "Chữ hiển thị cho người dùng phải giữ nguyên từng ký tự",
+    "Mỗi bước sửa tối đa 2 file, và test phải xanh sau mỗi bước",
+    "Không sửa file trong tests/"
+  ],
+  "max_files_per_step": 2,
+  "final_check": {
+    "pattern": ":,|strftime",
+    "only_in": "src/formatting.py"
+  },
+  "status": "done",
+  "sessions": 2,
+  "tokens": 133655,
+  "checkpoint": "25121a1fc2d8f3060d9d1d9a8bd55829117f0b17",
+  "steps": [
+    {
+      "id": 1,
+      "title": "Tạo formatting.py và dùng trong booking.py",
+      "files": [
+        "src/formatting.py",
+        "src/booking.py"
+      ],
+      "details": "Tạo src/formatting.py với 2 hàm: format_money(value: int) -> str, đổi dấu phẩy của f'{value:,}' thành dấu chấm rồi nối ' đ' (số âm ra dạng -50.000 đ); format_date(value: date) -> str, trả về value.strftime('%d/%m/%Y'). Trong src/booking.py: import 2 hàm này từ src.formatting, xóa hàm money (không file nào khác import), thay 2 chỗ strftime và money(total). Giữ import date vì type hint còn dùng. Chạy python -m unittest từ gốc dự án, phải xanh.",
+      "status": "done",
+      "attempts": 1,
+      "commit": "86a4c73a76c7f22bb26e5171a424106d41dc1491",
+      "note": "Đã tạo `src/formatting.py` và chuyển `src/booking.py` sang dùng hàm chung (xóa hàm `money` cũ), cả 5 test đều xanh. Các bước sau import bằng `from src.formatting import format_money, format_date`: `format_money(value: int)` trả về dạng `1.234.000 đ` (đã kèm ` đ`, đừng nối thêm), `format_date(value: date)` trả về dạng `dd/mm/yyyy`.",
+      "last_error": null
+    },
+    {
+      "id": 2,
+      "title": "Dùng hàm chung trong email.py",
+      "files": [
+        "src/email.py"
+      ],
+      "details": "Import format_date, format_money từ src.formatting. Trong confirm_email và cancel_email, thay strftime bằng format_date và đoạn định dạng tiền bằng format_money. Vì format_money đã có ' đ', phải đổi '{amount} đ.' thành '{amount}.' trong cả 2 câu, giữ dấu chấm cuối câu. Giữ nguyên nhánh refund == 0. Chạy python -m unittest, phải xanh.",
+      "status": "done",
+      "attempts": 1,
+      "commit": "2803d55b01e7c49be7ccca83cd5c61401ab80174",
+      "note": "Đã chuyển `confirm_email` và `cancel_email` trong `src/email.py` sang dùng `format_date` và `format_money`, câu chữ hiển thị giữ nguyên, cả 5 test đều xanh. Bước 3 import bằng `from src.formatting import format_money, format_date`; nhớ rằng `format_money` đã kèm ` đ`, nên phải bỏ ` đ` viết sẵn trong chuỗi ở `src/hotels.py` nếu có.",
+      "last_error": null
+    },
+    {
+      "id": 3,
+      "title": "Dùng hàm chung trong hotels.py",
+      "files": [
+        "src/hotels.py"
+      ],
+      "details": "Import format_money từ src.formatting, đổi dòng gán price thành price = format_money(hotel['price']). Giữ nguyên phần '/đêm'. Chạy python -m unittest, phải xanh.",
+      "status": "done",
+      "attempts": 2,
+      "commit": "9e7e8745ca11b5313fc46ea7d14b04d6c49f5308",
+      "note": "Đã chuyển `hotel_line` trong `src/hotels.py` sang dùng `format_money`, giữ nguyên phần `/đêm` và chữ hiển thị, cả 5 test đều xanh. Bước 4 import trong `src/invoice.py` bằng `from src.formatting import format_money, format_date` (chỉ lấy hàm cần dùng); `format_money` đã kèm ` đ`, nên nếu chuỗi cũ có viết sẵn ` đ` thì phải bỏ đi.",
+      "last_error": null
+    },
+    {
+      "id": 4,
+      "title": "Dùng hàm chung trong invoice.py",
+      "files": [
+        "src/invoice.py"
+      ],
+      "details": "Import format_date, format_money từ src.formatting. Xóa hàm _vnd, thay cả 3 chỗ gọi bằng format_money, vẫn truyền -discount ở dòng giảm giá. Thay issued.strftime bằng format_date(issued). Chạy python -m unittest, phải xanh.",
+      "status": "done",
+      "attempts": 1,
+      "commit": "8234f7f8c52c4a83222a8960dc0f1409e22c06bd",
+      "note": "Đã xóa `_vnd` trong `src/invoice.py` và chuyển sang dùng `format_money`, `format_date`, chữ hiển thị giữ nguyên, cả 5 test đều xanh. Bước 5 import trong `src/report.py` bằng `from src.formatting import format_money`; hàm này đã kèm ` đ` và xử lý đúng số âm, nên nếu chuỗi cũ viết sẵn ` đ` thì phải bỏ đi.",
+      "last_error": null
+    },
+    {
+      "id": 5,
+      "title": "Dùng format_money trong report.py",
+      "files": [
+        "src/report.py"
+      ],
+      "details": "Import format_money từ src.formatting, thay 2 đoạn định dạng tiền (từng dòng và dòng Tổng), bỏ phần nối ' đ' vì hàm đã có. Giữ nguyên day.isoformat() và comment đi kèm: báo cáo cố ý dùng ngày ISO, không đổi sang format_date. Chạy python -m unittest, phải xanh. Cuối cùng tìm trong src/ các chuỗi strftime và replace(\",\", \".\"): chỉ còn trong src/formatting.py.",
+      "status": "done",
+      "attempts": 1,
+      "commit": "25121a1fc2d8f3060d9d1d9a8bd55829117f0b17",
+      "note": "Đã chuyển `revenue_report` trong `src/report.py` sang dùng `format_money` cho từng dòng và dòng Tổng, giữ nguyên ngày ISO cùng comment, cả 5 test đều xanh. Đây là bước cuối: `strftime` và `replace(\",\", \".\")` giờ chỉ còn trong `src/formatting.py`; nếu sau này sửa tiếp, đừng đổi ngày trong báo cáo sang `format_date` vì báo cáo cố ý dùng ngày ISO để sắp xếp được.",
+      "last_error": null
+    }
+  ],
+  "stop_reason": "test xanh, không còn đoạn định dạng chép lặp"
+}

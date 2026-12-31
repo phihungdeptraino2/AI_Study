@@ -18,16 +18,16 @@ class ApiModel:
 
     RETRIES = 3  # SDK tự thử lại lỗi tạm thời (429, 5xx, mất mạng), chờ lâu dần
 
-    def __init__(self, tools: list[dict], model: str = MODEL, client=None):
+    def __init__(self, tools: list[dict], model: str = MODEL, client=None, system: str = SYSTEM):
         import anthropic
-        self.sdk, self.tools, self.model = anthropic, tools, model
+        self.sdk, self.tools, self.model, self.system = anthropic, tools, model, system
         self.client = client or anthropic.Anthropic()
 
     def call(self, messages: list[dict], max_tokens: int, timeout: float) -> dict:
         # Chia thời gian còn lại cho mọi lần thử, để thử lại cũng không vượt hạn chót
         client = self.client.with_options(timeout=max(1, timeout / (self.RETRIES + 1)), max_retries=self.RETRIES)
         try:
-            reply = client.messages.create(model=self.model, max_tokens=max_tokens, system=SYSTEM, tools=self.tools,
+            reply = client.messages.create(model=self.model, max_tokens=max_tokens, system=self.system, tools=self.tools,
                                            messages=messages, output_config={"effort": "medium"})
         except self.sdk.APITimeoutError as e:
             raise TimeoutError from e
@@ -46,9 +46,9 @@ class ClaudeCodeModel:
         "tool_calls": {"type": "array", "items": {"type": "object", "required": ["name", "input"], "properties": {
             "name": {"type": "string"}, "input": {"type": "object"}}}}}}
 
-    def __init__(self, tools: list[dict], model: str = MODEL):
+    def __init__(self, tools: list[dict], model: str = MODEL, system: str = SYSTEM):
         self.model, self.count = model, 0
-        self.system = (f"{SYSTEM}\n\nBạn nhận hội thoại dạng JSON và trả về lượt tiếp theo của mình. Muốn dùng tool thì điền tool_calls, "
+        self.system = (f"{system}\n\nBạn nhận hội thoại dạng JSON và trả về lượt tiếp theo của mình. Muốn dùng tool thì điền tool_calls, "
                        f"có thể gọi nhiều tool cùng lúc. Xong việc thì để tool_calls rỗng.\nCác tool:\n{json.dumps(tools, ensure_ascii=False)}")
 
     def call(self, messages: list[dict], max_tokens: int, timeout: float) -> dict:

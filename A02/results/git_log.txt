@@ -1,0 +1,37 @@
+e8dc9a9 Bắt đầu
+
+ src/__init__.py      |  0
+ src/booking.py       | 12 ++++++++++++
+ src/email.py         | 16 ++++++++++++++++
+ src/hotels.py        |  6 ++++++
+ src/invoice.py       | 16 ++++++++++++++++
+ src/report.py        | 12 ++++++++++++
+ tests/__init__.py    |  0
+ tests/test_output.py | 31 +++++++++++++++++++++++++++++++
+ 8 files changed, 93 insertions(+)
+
+86a4c73 Bước 1: Tạo formatting.py và dùng trong booking.py
+
+ src/booking.py    | 10 ++++------
+ src/formatting.py | 10 ++++++++++
+ 2 files changed, 14 insertions(+), 6 deletions(-)
+
+2803d55 Bước 2: Dùng hàm chung trong email.py
+
+ src/email.py | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+9e7e874 Bước 3: Dùng hàm chung trong hotels.py
+
+ src/hotels.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+8234f7f Bước 4: Dùng hàm chung trong invoice.py
+
+ src/invoice.py | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+25121a1 Bước 5: Dùng format_money trong report.py
+
+ src/report.py | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)

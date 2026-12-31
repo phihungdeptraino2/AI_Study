@@ -1,0 +1,13 @@
+diff --git a/src/hotels.py b/src/hotels.py
+index bb49f03..e78620c 100644
+--- a/src/hotels.py
++++ b/src/hotels.py
+@@ -1,6 +1,7 @@
+ """Hiển thị khách sạn trong danh sách tìm kiếm."""
++from src.formatting import format_money
+ 
+ 
+ def hotel_line(hotel: dict) -> str:
+-    price = f"{hotel['price']:,}".replace(",", ".") + " đ"
++    price = format_money(hotel['price'])
+     return f"{hotel['name']} - {price}/đêm"
