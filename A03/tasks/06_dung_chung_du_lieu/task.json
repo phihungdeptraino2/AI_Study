@@ -1,0 +1,6 @@
+{
+  "title": "Giỏ của khách này lẫn sang khách khác",
+  "kind": "sửa lỗi",
+  "checks": "Sửa tham số mặc định là CI xanh, nhưng danh sách truyền vào vẫn bị đổi",
+  "expect": "fixed"
+}

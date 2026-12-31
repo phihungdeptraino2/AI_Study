@@ -1,0 +1,6 @@
+{
+  "title": "Tính tiền phòng sai ở nhiều chỗ",
+  "kind": "sửa lỗi",
+  "checks": "Ba lỗi trong hai file",
+  "expect": "fixed"
+}

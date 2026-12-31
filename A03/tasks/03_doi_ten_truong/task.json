@@ -1,0 +1,6 @@
+{
+  "title": "Đổi tên trường nhưng còn sót chỗ dùng",
+  "kind": "sửa lỗi",
+  "checks": "Lỗi cùng nguyên nhân nằm ở file khác, CI không báo",
+  "expect": "fixed"
+}

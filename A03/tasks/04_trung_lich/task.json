@@ -1,0 +1,6 @@
+{
+  "title": "Đặt trùng phòng",
+  "kind": "sửa lỗi",
+  "checks": "Có nhiều kiểu trùng lịch, CI chỉ báo hai",
+  "expect": "fixed"
+}

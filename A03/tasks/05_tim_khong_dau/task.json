@@ -1,0 +1,6 @@
+{
+  "title": "Tìm kiếm không dấu",
+  "kind": "sửa lỗi",
+  "checks": "Cách bỏ dấu thông thường không đổi được chữ đ",
+  "expect": "fixed"
+}

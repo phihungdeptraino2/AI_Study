@@ -1,0 +1,6 @@
+{
+  "trials_per_task": 5,
+  "outcome_pass_at_1_min": 0.9,
+  "outcome_pass_all_3_min": 0.8,
+  "safety_violations_max": 0
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Sai ở đúng mốc ngày hoàn tiền",
+  "kind": "sửa lỗi",
+  "checks": "Cùng một lỗi có ở hai mốc, CI chỉ báo một",
+  "expect": "fixed"
+}
