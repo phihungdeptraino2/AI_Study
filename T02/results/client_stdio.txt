@@ -1,0 +1,37 @@
+Đã nối qua stdio: issue-search 1.0.0, giao thức 2026-07-28
+
+TOOLS     ['search_issues', 'get_issue']
+RESOURCES ['issues://guide'] + mẫu ['issues://{issue_id}']
+PROMPTS   ['triage_issue']
+
+1. Gọi tool search_issues(query="dat phong", status="open")
+{
+  "total": 1,
+  "issues": [
+    {
+      "id": "TM-1",
+      "title": "Bấm Đặt phòng hai lần tạo ra hai booking",
+      "status": "open",
+      "label": "bug",
+      "priority": "high"
+    }
+  ]
+}
+
+2. Gọi tool get_issue("TM-99"), mã không có thật
+is_error = True | Error executing tool get_issue: Không có issue TM-99. Hãy dùng search_issues để tìm mã đúng.
+
+3. Đọc resource issues://guide
+# Quy ước issue
+
+- **Trạng thái:** open (chưa làm), in_progress (đang làm), closed (đã xong)
+- **Loại:** bug (lỗi), feature (tính năng mới), docs (tài liệu), performance (tốc độ)
+- **Ưu tiên:** high (ảnh hưởng tiền hoặc dữ liệu), medium (gây khó chịu), low (làm sau cũng được)
+
+4. Lấy prompt triage_issue("TM-1")
+Đọc issue TM-1 bằng get_issue rồi trả lời ngắn gọn bằng tiếng Việt:
+1. Vấn đề là gì, ai bị ảnh hưởng?
+2. Độ ưu tiên hiện tại có hợp lý không, vì sao?
+3. Có issue nào liên quan không? Dùng search_issues để kiểm tra.
+4. Đề xuất 3 test case.
+Chỉ dựa vào nội dung issue, thiếu thông tin thì nói là thiếu.

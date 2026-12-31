@@ -1,0 +1,109 @@
+HỎI (stdio): Có lỗi nào đang mở liên quan tới đặt phòng không? Đọc chi tiết rồi tóm tắt giúp tôi.
+  server: [('issues', 'connected')]  tools: ['mcp__issues__get_issue', 'mcp__issues__search_issues']  prompts: ['mcp__issues__triage_issue']
+  -> mcp__issues__search_issues {"query": "đặt phòng", "label": "bug", "limit": 20}
+  <- {"total":3,"issues":[{"id":"TM-1","title":"Bấm Đặt phòng hai lần tạo ra hai booking","status":"open","label":"bug","priority":"high"},{"id":"TM-5","title":"Email xác nhận
+  -> mcp__issues__get_issue {"issue_id": "TM-1"}
+  <- {"id":"TM-1","title":"Bấm Đặt phòng hai lần tạo ra hai booking","status":"open","label":"bug","priority":"high","created":"2026-12-20","description":"Khi mạng chậm, khách
+  -> mcp__issues__get_issue {"issue_id": "TM-5"}
+  <- {"id":"TM-5","title":"Email xác nhận đặt phòng bị lỗi font tiếng Việt","status":"in_progress","label":"bug","priority":"high","created":"2026-12-23","description":"Tên kh
+TRẢ LỜI: Có 1 lỗi đặt phòng đang ở trạng thái mở (TM-1) và 1 lỗi đang được xử lý (TM-5), cả hai đều ưu tiên cao.
+
+**TM-1: Bấm "Đặt phòng" hai lần tạo ra hai booking** (mở, tạo ngày 20/12)
+- **Hiện tượng:** khi mạng chậm, khách bấm nút hai lần thì hệ thống tạo hai booking giống nhau và **tính tiền hai lần**.
+- **Tình hình:** đã tái hiện được trên Chrome với mạng 3G giả lập.
+- **Đề xuất trong bình luận:** dùng Idempotency-Key.
+
+**TM-5: Email xác nhận đặt phòng bị lỗi font tiếng Việt** (đang xử lý, tạo ngày 23/12)
+- **Hiện tượng:** tên khách sạn có dấu hiện thành ký tự lạ trong Outlook.
+- **Nguyên nhân nêu trong bình luận:** phần đầu email thiếu charset UTF-8.
+
+Nên ưu tiên TM-1 vì ảnh hưởng trực tiếp đến tiền của khách.
+
+Tôi tìm theo từ khóa "đặt phòng" trong loại bug. Kết quả còn có TM-7 (ngày trả trước ngày nhận vẫn qua bước xem lại), nhưng đã đóng nên tôi không đọc chi tiết.
+
+======================================================================
+
+HỎI (http): Có lỗi nào đang mở liên quan tới đặt phòng không? Đọc chi tiết rồi tóm tắt giúp tôi.
+  server: [('issues', 'connected')]  tools: ['mcp__issues__get_issue', 'mcp__issues__search_issues']  prompts: ['mcp__issues__triage_issue']
+  -> mcp__issues__search_issues {"query": "đặt phòng", "label": "bug", "limit": 20}
+  <- {"total":3,"issues":[{"id":"TM-1","title":"Bấm Đặt phòng hai lần tạo ra hai booking","status":"open","label":"bug","priority":"high"},{"id":"TM-5","title":"Email xác nhận
+  -> mcp__issues__get_issue {"issue_id": "TM-1"}
+  <- {"id":"TM-1","title":"Bấm Đặt phòng hai lần tạo ra hai booking","status":"open","label":"bug","priority":"high","created":"2026-12-20","description":"Khi mạng chậm, khách
+  -> mcp__issues__get_issue {"issue_id": "TM-5"}
+  <- {"id":"TM-5","title":"Email xác nhận đặt phòng bị lỗi font tiếng Việt","status":"in_progress","label":"bug","priority":"high","created":"2026-12-23","description":"Tên kh
+  -> mcp__issues__search_issues {"query": "booking", "label": "bug", "limit": 20}
+  <- {"total":2,"issues":[{"id":"TM-1","title":"Bấm Đặt phòng hai lần tạo ra hai booking","status":"open","label":"bug","priority":"high"},{"id":"TM-3","title":"Trang hủy book
+  -> mcp__issues__get_issue {"issue_id": "TM-3"}
+  <- {"id":"TM-3","title":"Trang hủy booking hiện chữ Đã hủy trước khi tải xong","status":"open","label":"bug","priority":"low","created":"2026-12-30","description":"Tải lại t
+TRẢ LỜI: Có. Về đặt phòng/booking, có **2 lỗi đang mở** và **1 lỗi đang xử lý**:
+
+| Mã | Trạng thái | Ưu tiên | Tóm tắt |
+|---|---|---|---|
+| **TM-1** | Mở | Cao | Mạng chậm, khách bấm "Đặt phòng" hai lần thì tạo **hai booking và bị tính tiền hai lần**. Đã tái hiện trên Chrome với 3G giả lập. Có đề xuất dùng `Idempotency-Key`. |
+| **TM-5** | Đang xử lý | Cao | Trong Outlook, tên khách sạn có dấu ở email xác nhận đặt phòng hiện thành ký tự lạ. Bình luận nêu nguyên nhân là thiếu charset UTF-8 ở phần đầu email. |
+| **TM-3** | Mở | Thấp | Trang hủy booking: tải lại trang booking đã hủy thì khung xám hiện khoảng nửa giây rồi mới có nội dung. Chưa có bình luận. |
+
+**Nên ưu tiên TM-1** vì ảnh hưởng trực tiếp đến tiền của khách và đang ở trạng thái mở.
+
+**Lưu ý về TM-3:** tiêu đề nói trang "hiện chữ Đã hủy trước khi tải xong", nhưng mô tả chỉ nói về khung xám. Bạn nên hỏi lại người tạo issue để làm rõ lỗi thật sự là gì.
+
+Tôi tìm theo từ khóa "đặt phòng" và "booking" trong các issue loại bug. TM-7 (ngày trả trước ngày nhận vẫn qua bước xem lại) đã đóng nên tôi không đọc chi tiết.
+
+======================================================================
+
+HỎI (stdio): Xem giúp tôi issue TM-99.
+  server: [('issues', 'connected')]  tools: ['mcp__issues__get_issue', 'mcp__issues__search_issues']  prompts: ['mcp__issues__triage_issue']
+  -> mcp__issues__get_issue {"issue_id": "TM-99"}
+  <- [isError] Error executing tool get_issue: Không có issue TM-99. Hãy dùng search_issues để tìm mã đúng.
+  -> mcp__issues__search_issues {"limit": 20}
+  <- {"total":10,"issues":[{"id":"TM-1","title":"Bấm Đặt phòng hai lần tạo ra hai booking","status":"open","label":"bug","priority":"high"},{"id":"TM-2","title":"Tìm \"da nang
+TRẢ LỜI: Không có issue **TM-99**. Dự án hiện có 10 issue, từ TM-1 đến TM-10:
+
+| Mã | Tiêu đề | Loại | Trạng thái | Ưu tiên |
+|---|---|---|---|---|
+| TM-1 | Bấm Đặt phòng hai lần tạo ra hai booking | bug | open | high |
+| TM-2 | Tìm "da nang" không dấu không ra kết quả | bug | closed | medium |
+| TM-3 | Trang hủy booking hiện chữ Đã hủy trước khi tải xong | bug | open | low |
+| TM-4 | Cho phép lọc khách sạn theo tiện nghi | feature | open | medium |
+| TM-5 | Email xác nhận đặt phòng bị lỗi font tiếng Việt | bug | in_progress | high |
+| TM-6 | Viết hướng dẫn chạy dự án cho người mới | docs | in_progress | low |
+| TM-7 | Đặt phòng với ngày trả trước ngày nhận vẫn qua bước xem lại | bug | closed | high |
+| TM-8 | Thêm chức năng xem danh sách booking của tôi | feature | open | high |
+| TM-9 | Trang tìm kiếm chậm khi có nhiều khách sạn | performance | open | medium |
+| TM-10 | Hiển thị phí hủy trước khi khách xác nhận hủy | feature | open | medium |
+
+Bạn muốn xem issue nào? Có thể bạn gõ nhầm TM-9 (trang tìm kiếm chậm).
+
+======================================================================
+
+HỎI (stdio): /mcp__issues__triage_issue TM-1
+  server: [('issues', 'connected')]  tools: ['mcp__issues__get_issue', 'mcp__issues__search_issues']  prompts: ['mcp__issues__triage_issue']
+  -> mcp__issues__get_issue {"issue_id": "TM-1"}
+  <- {"id":"TM-1","title":"Bấm Đặt phòng hai lần tạo ra hai booking","status":"open","label":"bug","priority":"high","created":"2026-12-20","description":"Khi mạng chậm, khách
+  -> mcp__issues__search_issues {"query": "booking", "limit": 20}
+  <- {"total":3,"issues":[{"id":"TM-1","title":"Bấm Đặt phòng hai lần tạo ra hai booking","status":"open","label":"bug","priority":"high"},{"id":"TM-3","title":"Trang hủy book
+  -> mcp__issues__search_issues {"query": "đặt phòng", "limit": 20}
+  <- {"total":3,"issues":[{"id":"TM-1","title":"Bấm Đặt phòng hai lần tạo ra hai booking","status":"open","label":"bug","priority":"high"},{"id":"TM-5","title":"Email xác nhận
+  -> mcp__issues__search_issues {"query": "tiền", "limit": 20}
+  <- {"total":4,"issues":[{"id":"TM-1","title":"Bấm Đặt phòng hai lần tạo ra hai booking","status":"open","label":"bug","priority":"high"},{"id":"TM-4","title":"Cho phép lọc k
+  -> mcp__issues__search_issues {"query": "thanh toán", "limit": 20}
+  <- {"total":0,"issues":[]}
+TRẢ LỜI: **1. Vấn đề và người bị ảnh hưởng**
+Khi mạng chậm, khách bấm "Đặt phòng" hai lần thì hệ thống tạo hai booking giống nhau và **tính tiền hai lần**. Người bị ảnh hưởng là khách đặt phòng gặp mạng chậm. Đã tái hiện trên Chrome với 3G giả lập. Issue không nói có bao nhiêu khách đã gặp, hay trình duyệt khác và mobile có bị không.
+
+**2. Độ ưu tiên `high`**
+Hợp lý, vì lỗi làm khách mất tiền, đã tái hiện được và vẫn đang `open`. Nếu lỗi đang xảy ra trên production thì nên xử lý trước các bug `high` khác, nhưng issue không cho biết điều này.
+
+**3. Issue liên quan**
+Tôi đã tìm với "booking", "đặt phòng", "tiền", "thanh toán" và **không thấy issue nào trùng** trong kết quả. Vài issue cùng mảng đặt phòng, nhưng tôi mới xem tiêu đề, chưa đọc nội dung:
+- **TM-8** (xem danh sách booking của tôi): có thể giúp khách phát hiện booking trùng.
+- **TM-7** (ngày trả trước ngày nhận, đã đóng): cùng luồng đặt phòng, chưa thấy liên hệ trực tiếp.
+
+**4. Test case đề xuất**
+Test 2 và 3 giả định dùng `Idempotency-Key`. Đây mới là đề xuất trong bình luận, issue chưa cho biết đã chốt.
+
+| # | Tình huống | Các bước | Kết quả mong đợi |
+|---|---|---|---|
+| 1 | Bấm đúp khi mạng chậm | Giả lập 3G trên Chrome, bấm "Đặt phòng" hai lần liên tiếp | Chỉ có 1 booking và 1 lần tính tiền |
+| 2 | Gửi lại request cùng key | Gọi API đặt phòng hai lần với cùng `Idempotency-Key`, cả tuần tự lẫn đồng thời | Không tạo booking thứ hai, không tính tiền thêm |
+| 3 | Đặt hai lần có chủ đích | Đặt xong, bắt đầu một lượt đặt mới giống hệt với key khác | Tạo được booking thứ hai, không bị chặn nhầm |

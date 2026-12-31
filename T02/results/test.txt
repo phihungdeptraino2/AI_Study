@@ -1,0 +1,14 @@
+ĐẠT   Tìm không dấu ra đúng issue đang mở có chữ Đặt phòng
+ĐẠT   limit cắt danh sách, total vẫn đếm đủ 5 lỗi
+ĐẠT   Không tìm thấy thì trả danh sách rỗng, không báo lỗi
+ĐẠT   limit=99 bị từ chối, lỗi nói rõ giới hạn 20
+ĐẠT   Trạng thái không có thật bị từ chối
+ĐẠT   get_issue trả đủ mô tả và 2 bình luận
+ĐẠT   Mã không có thật: is_error, kèm cách sửa
+ĐẠT   Mã sai định dạng bị từ chối
+ĐẠT   Mọi tool đều chỉ đọc
+ĐẠT   Đọc được resource quy ước
+ĐẠT   Đọc được resource một issue
+ĐẠT   Resource không có thật báo lỗi
+ĐẠT   Prompt điền đúng mã issue
+13/13 đạt

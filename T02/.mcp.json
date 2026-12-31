@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "issues": { "command": "python", "args": ["server.py"] }
+  }
+}
