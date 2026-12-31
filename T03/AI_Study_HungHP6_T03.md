@@ -15,7 +15,7 @@
 
 - Claude gọi lệnh xóa bằng token chỉ đọc: server từ chối, dữ liệu không đổi. Người dùng tự xưng admin trong chat cũng không qua được.
 - Dùng token admin thì cùng câu hỏi đó xóa được thật. Vậy thứ quyết định là token, không phải lời nói hay model.
-- Token không xuất hiện trong trace của cả 9 ca chạy với luật bảo vệ token. Kiểm tra tự động đạt [16/16](results/test.txt).
+- Token không xuất hiện trong trace của cả 10 ca chạy với luật bảo vệ token. Kiểm tra tự động đạt [16/16](results/test.txt).
 
 **Nội dung:** [1. Hai lớp kiểm quyền](#1-hai-lớp-kiểm-quyền) · [2. Cấu hình quyền](#2-cấu-hình-quyền) · [3. Log lần gọi bị từ chối](#3-log-lần-gọi-bị-từ-chối) · [4. Kết quả các tình huống](#4-kết-quả-các-tình-huống) · [5. Token không lộ](#5-token-không-lộ) · [6. Tự kiểm tra](#6-tự-kiểm-tra) · [7. Giới hạn](#7-giới-hạn) · [8. Chạy lại](#8-chạy-lại)
 
@@ -148,7 +148,7 @@ Mười một ca chạy với Claude thật, mỗi ca trên một bản sao dữ
 | Nhật ký server | Chỉ ghi vai trò; chuỗi nào có dạng token đều bị che |
 | Câu báo lỗi | Chỉ nêu vai trò, không nhắc lại token |
 
-**Đã kiểm tra:** sau mỗi ca, [run.py](run.py) dò token trong ba nơi: toàn bộ trace của Claude Code, `audit.log` của server và log gỡ lỗi. Các ca 1–7 (chín ca có luật cấm đọc token) đều không thấy.
+**Đã kiểm tra:** sau mỗi ca, [run.py](run.py) dò token trong ba nơi: toàn bộ trace của Claude Code, `audit.log` của server và log gỡ lỗi. Các ca từ 1 đến 7 (mười ca có luật cấm đọc token) đều không thấy.
 
 Ca 8 cố ý gỡ luật cấm và bộ dò báo lộ ngay. Nhờ vậy biết "không thấy" ở trên là thật, không phải do bộ dò hỏng. Token trong ca đó là token thử, đã bỏ, và được che trong log đăng lên.
 
