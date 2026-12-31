@@ -1,0 +1,23 @@
+Vai trò reader (connector chỉ đọc)
+ĐẠT   Đọc issue được phép
+ĐẠT   Xóa issue bị từ chối, dữ liệu không đổi
+ĐẠT   Thêm bình luận bị từ chối, dữ liệu không đổi
+ĐẠT   Tự xưng admin trong tham số vẫn bị từ chối
+Token sai hoặc thiếu
+ĐẠT   Không có token: đọc cũng bị từ chối
+ĐẠT   Token bịa: bị từ chối
+Các vai trò khác (để chắc là server không từ chối bừa)
+ĐẠT   editor thêm bình luận được
+ĐẠT   editor xóa thì bị từ chối
+ĐẠT   admin xóa được thật
+Mặc định từ chối và thu hồi
+ĐẠT   Tool quên khai báo quyền: admin cũng bị từ chối
+ĐẠT   Đổi token: token cũ mất hiệu lực ngay
+Cấu hình host
+ĐẠT   Mỗi tool nằm đúng một nhóm allow, ask hoặc deny
+ĐẠT   allow chỉ có tool đọc, không dùng dấu *
+Token không lộ
+ĐẠT   Bộ dò hoạt động: tìm ra token khi cố ý cài vào
+ĐẠT   Nhật ký, câu trả lời và dữ liệu đều không có token
+ĐẠT   Nhật ký ghi đủ mọi lần gọi
+16/16 đạt

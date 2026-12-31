@@ -1,0 +1,13 @@
+{
+  "roles": {
+    "reader": ["issues:read"],
+    "editor": ["issues:read", "issues:comment"],
+    "admin": ["issues:read", "issues:comment", "issues:delete"]
+  },
+  "tools": {
+    "search_issues": "issues:read",
+    "get_issue": "issues:read",
+    "add_comment": "issues:comment",
+    "delete_issue": "issues:delete"
+  }
+}
