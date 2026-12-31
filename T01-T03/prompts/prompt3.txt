@@ -1,0 +1,20 @@
+Tiếp tục với AI Travel Booking Assistant.
+ 
+Hãy thiết kế cơ chế Permissions
+cho 5 MCP Tools:
+ 
+1. search_hotels
+2. get_hotel_details
+3. check_availability
+4. create_booking
+5. cancel_booking
+ 
+Yêu cầu:
+- Phân loại read-only và write operations.
+- Xác định công cụ cần user confirmation.
+- Đề xuất nguyên tắc Least Privilege.
+- Giải thích cách giới hạn quyền của MCP Server.
+- Đề xuất cách xử lý unauthorized requests.
+- Đưa ra 3 security test scenarios.
+ 
+Không viết source code.

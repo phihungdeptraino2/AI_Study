@@ -1,0 +1,110 @@
+[
+ {
+  "name": "search_hotels",
+  "description": "Tìm danh sách khách sạn theo thành phố và mức giá. Dùng khi người dùng chưa chọn khách sạn, hoặc chỉ biết tên mà cần hotel_id. Giá ở đây để tham khảo, KHÔNG cho biết còn phòng hay không.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "city": {"type": "string", "minLength": 2, "maxLength": 100, "description": "Thành phố, ví dụ Đà Lạt"},
+    "max_price_per_night": {"type": "integer", "minimum": 1, "description": "Giá tối đa một đêm, VND"},
+    "limit": {"type": "integer", "minimum": 1, "maximum": 5, "description": "Số khách sạn mỗi trang, mặc định 5. Muốn xem thêm thì tăng page"},
+    "page": {"type": "integer", "minimum": 1, "description": "Trang kết quả, mặc định 1"}
+   },
+   "required": ["city"],
+   "additionalProperties": false
+  },
+  "outputSchema": {
+   "type": "object",
+   "properties": {
+    "hotels": {"type": "array", "items": {"type": "object", "properties": {
+     "hotel_id": {"type": "string"}, "name": {"type": "string"}, "price_per_night": {"type": "integer"}}}},
+    "total": {"type": "integer", "description": "Tổng số khách sạn khớp, có thể nhiều hơn số trả về"}
+   },
+   "required": ["hotels", "total"]
+  },
+  "annotations": {"readOnlyHint": true}
+ },
+ {
+  "name": "get_hotel_details",
+  "description": "Xem mô tả, tiện nghi, giờ nhận và trả phòng của MỘT khách sạn đã biết hotel_id. KHÔNG cho biết còn phòng hay tổng tiền; việc đó dùng check_availability.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {"hotel_id": {"type": "string", "pattern": "^HT-[0-9]{3}$", "description": "Lấy từ search_hotels, ví dụ HT-101. Không tự đoán"}},
+   "required": ["hotel_id"],
+   "additionalProperties": false
+  },
+  "outputSchema": {
+   "type": "object",
+   "properties": {
+    "hotel_id": {"type": "string"}, "name": {"type": "string"}, "city": {"type": "string"},
+    "description": {"type": "string"}, "amenities": {"type": "array", "items": {"type": "string"}},
+    "check_in_time": {"type": "string"}, "check_out_time": {"type": "string"}
+   },
+   "required": ["hotel_id", "name", "city", "amenities"]
+  },
+  "annotations": {"readOnlyHint": true}
+ },
+ {
+  "name": "check_availability",
+  "description": "Kiểm tra còn phòng và tính tổng tiền của một khách sạn cho ngày cụ thể. Trả về quote_id, bắt buộc phải có trước khi create_booking. KHÔNG giữ phòng, KHÔNG tạo booking. Thiếu ngày hoặc số khách thì hỏi người dùng.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "hotel_id": {"type": "string", "pattern": "^HT-[0-9]{3}$", "description": "Lấy từ search_hotels. Không tự đoán"},
+    "check_in": {"type": "string", "format": "date", "description": "Ngày nhận phòng, YYYY-MM-DD"},
+    "check_out": {"type": "string", "format": "date", "description": "Ngày trả phòng, YYYY-MM-DD, sau check_in"},
+    "guests": {"type": "integer", "minimum": 1, "maximum": 4}
+   },
+   "required": ["hotel_id", "check_in", "check_out", "guests"],
+   "additionalProperties": false
+  },
+  "outputSchema": {
+   "type": "object",
+   "properties": {
+    "available": {"type": "boolean"}, "quote_id": {"type": ["string", "null"]}, "nights": {"type": "integer"},
+    "total_price": {"type": "integer", "description": "VND, server tính"}, "cancellation_policy": {"type": "string"}
+   },
+   "required": ["available", "quote_id"]
+  },
+  "annotations": {"readOnlyHint": true}
+ },
+ {
+  "name": "create_booking",
+  "description": "Tạo booking từ một quote_id. Chỉ gọi khi người dùng đã xem khách sạn, ngày, tổng tiền và đồng ý đặt. Chưa có quote_id thì gọi check_availability trước. Ứng dụng sẽ hỏi người dùng xác nhận.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "quote_id": {"type": "string", "pattern": "^QT-[0-9]{4}$", "description": "Lấy từ check_availability. Không tự đoán"},
+    "guest_name": {"type": "string", "minLength": 2, "maxLength": 100},
+    "guest_email": {"type": "string", "pattern": "^[^@ ]+@[^@ ]+[.][^@ ]+$"}
+   },
+   "required": ["quote_id", "guest_name", "guest_email"],
+   "additionalProperties": false
+  },
+  "outputSchema": {
+   "type": "object",
+   "properties": {
+    "booking_id": {"type": "string"}, "status": {"enum": ["CONFIRMED"]}, "hotel_id": {"type": "string"},
+    "check_in": {"type": "string"}, "check_out": {"type": "string"}, "total_price": {"type": "integer"}
+   },
+   "required": ["booking_id", "status", "total_price"]
+  },
+  "annotations": {"readOnlyHint": false, "destructiveHint": false}
+ },
+ {
+  "name": "cancel_booking",
+  "description": "HỦY một booking, không hoàn tác được. Chỉ gọi khi người dùng nói rõ muốn hủy booking nào. KHÔNG dùng để đổi ngày hay để hỏi phí hủy. Ứng dụng sẽ hỏi người dùng xác nhận.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {"booking_id": {"type": "string", "pattern": "^BK-[0-9]{4}$", "description": "Mã do người dùng cung cấp hoặc từ create_booking. Không tự đoán"}},
+   "required": ["booking_id"],
+   "additionalProperties": false
+  },
+  "outputSchema": {
+   "type": "object",
+   "properties": {"booking_id": {"type": "string"}, "status": {"enum": ["CANCELLED"]}, "refund": {"type": "integer"}},
+   "required": ["booking_id", "status"]
+  },
+  "annotations": {"readOnlyHint": false, "destructiveHint": true}
+ }
+]

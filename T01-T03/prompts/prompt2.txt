@@ -1,0 +1,22 @@
+Dựa trên 5 Tool Schemas đã thiết kế,
+hãy giải thích cách xây dựng kiến trúc MCP
+cho AI Travel Booking Assistant.
+ 
+Phân biệt:
+1. MCP Host
+2. MCP Client
+3. MCP Server
+4. Tools
+5. Business APIs
+ 
+Mô tả luồng xử lý khi người dùng yêu cầu:
+ 
+"Tìm khách sạn tại Đà Lạt dưới
+700.000 VNĐ/đêm và tạo booking."
+ 
+Yêu cầu:
+- Giải thích từng bước.
+- Xác định thành phần chịu trách nhiệm.
+- Nêu rõ khi nào cần user confirmation.
+- Phân biệt MCP với AI Agent.
+- Không viết source code.

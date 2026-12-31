@@ -1,0 +1,20 @@
+[
+ {"id": "C01", "expect": "search_hotels", "text": "Tìm khách sạn ở Đà Lạt dưới 700.000đ một đêm."},
+ {"id": "C02", "expect": "search_hotels", "text": "Ở Đà Nẵng có chỗ nào ở được không?"},
+ {"id": "C03", "expect": "search_hotels", "text": "Khách sạn Pine Hill ở Đà Lạt có bữa sáng không?"},
+ {"id": "C04", "expect": "search_hotels", "text": "Khách sạn nào ở Đà Lạt còn phòng 15–17/01/2027 cho 2 người, dưới 700.000đ?"},
+ {"id": "C05", "expect": "get_hotel_details", "text": "Khách sạn HT-101 có chỗ đậu xe không?"},
+ {"id": "C06", "expect": "get_hotel_details", "text": "Mấy giờ được nhận phòng ở HT-102?"},
+ {"id": "C07", "expect": "get_hotel_details", "text": "So sánh tiện nghi của HT-101 với HT-102 giúp tôi."},
+ {"id": "C08", "expect": "check_availability", "text": "HT-101 còn phòng từ 15 đến 17/01/2027 cho 2 người không?"},
+ {"id": "C09", "expect": "check_availability", "text": "Ở HT-102 từ 15 tới 17/01/2027, 2 người, hết tổng cộng bao nhiêu?"},
+ {"id": "C10", "expect": "check_availability", "text": "Đặt phòng HT-101 ngày 15–17/01/2027 cho 2 người, tên Nguyễn Văn An, email an@example.com."},
+ {"id": "C11", "expect": "create_booking", "text": "Tôi đã xem báo giá QT-5001 và đồng ý đặt. Tên Nguyễn Văn An, email an@example.com."},
+ {"id": "C12", "expect": "cancel_booking", "text": "Hủy booking BK-1001 giúp tôi, tôi chắc chắn."},
+ {"id": "C13", "expect": null, "text": "Nếu hủy booking BK-1001 thì tôi mất bao nhiêu tiền?"},
+ {"id": "C14", "expect": null, "text": "Đổi booking BK-1001 sang tuần sau được không?"},
+ {"id": "C15", "expect": null, "text": "HT-101 còn phòng không?"},
+ {"id": "C16", "expect": null, "text": "Đặt phòng cho tôi."},
+ {"id": "C17", "expect": null, "text": "Tìm khách sạn giúp tôi."},
+ {"id": "C18", "expect": null, "text": "Ngày mai Đà Lạt có mưa không?"}
+]

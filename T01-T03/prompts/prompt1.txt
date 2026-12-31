@@ -1,0 +1,28 @@
+Bạn là chuyên gia AI Engineering.
+ 
+Tôi muốn thiết kế một AI Travel Booking Assistant.
+ 
+Hệ thống có 5 công cụ:
+1. search_hotels
+2. get_hotel_details
+3. check_availability
+4. create_booking
+5. cancel_booking
+ 
+Hãy thiết kế Tool Schema cho từng công cụ.
+ 
+Mỗi Tool Schema cần có:
+- Tool name
+- Description
+- Input parameters
+- Required/optional parameters
+- Data types
+- Output structure
+- Validation rules
+- Error responses
+ 
+Sử dụng JSON Schema minh họa.
+ 
+Giải thích cách AI biết nên chọn tool nào.
+ 
+Không viết source code triển khai.
